@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Login | CivicSphere</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">C</div>
+
+            <div class="logo-text">
+                <h2>CivicSphere</h2>
+                <span>Citizen Service Portal</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="home-link">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- Main Login Section -->
+    <main class="login-container">
+
+        <!-- Left Information Section -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="tag">CITIZEN ACCESS PORTAL</span>
+
+                <h1>
+                    Your City.<br>
+                    Your Voice.<br>
+                    <span>Your CivicSphere.</span>
+                </h1>
+
+                <p>
+                    Welcome back! Access your citizen account to submit
+                    complaints, track service requests and stay updated
+                    on the progress of your civic issues.
+                </p>
+
+                <div class="benefits">
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h4>Track Your Complaints</h4>
+                            <p>Monitor complaint progress anytime.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h4>Stay Updated</h4>
+                            <p>Receive updates about your requests.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>
+                            <h4>Connect With Authorities</h4>
+                            <p>Access public services in one place.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-footer">
+                Building better communities through citizen participation.
+            </div>
+
+        </section>
+
+
+        <!-- Right Login Form -->
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <div class="form-heading">
+
+                    <div class="form-icon">🔐</div>
+
+                    <h2>Welcome Back</h2>
+
+                    <p>Sign in to your CivicSphere account</p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your registered email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <div class="password-heading">
+                            <label for="password">Password</label>
+
+                            <a href="forgot-password.html">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Remember Me -->
+                    <div class="remember-section">
+
+                        <label class="remember-label">
+
+                            <input type="checkbox" id="remember">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+                    <button type="submit" class="login-button" id="loginButton">
+
+                        Sign In to Your Account
+                        <span>→</span>
+
+                    </button>
+
+
+                    <!-- Response Message -->
+                    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+
+                    <!-- Registration Link -->
+                    <div class="register-link">
+
+                        Don't have an account?
+
+                        <a href="register.html">
+                            Create Account
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <span>🔒</span>
+
+                <p>
+                    Your account information is protected.
+                    Please keep your login credentials private.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            © 2026 CivicSphere. All rights reserved.
+        </p>
+
+        <div>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+    </footer>
+
+
+    <!-- Login JavaScript -->
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+
+        const emailInput = document.getElementById("email");
+
+        const passwordInput = document.getElementById("password");
+
+        const message = document.getElementById("message");
+
+        const togglePassword = document.getElementById("togglePassword");
+
+        const loginButton = document.getElementById("loginButton");
+
+        const API_URL = "http://127.0.0.1:8080";
+
+
+        // ==========================================
+        // 1. PASSWORD VISIBILITY
+        // ==========================================
+
+        togglePassword.addEventListener("click", function() {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                togglePassword.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+
+                togglePassword.textContent = "Show";
+
+            }
+
+        });
+
+
+        // ==========================================
+        // 2. GET CSRF TOKEN
+        // ==========================================
+
+        async function getCsrfToken() {
+
+            const response = await fetch(
+                API_URL + "/api/csrf",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error("Unable to obtain security token.");
+
+            }
+
+            return await response.json();
+
+        }
+
+
+        // ==========================================
+        // 3. CHECK AUTHENTICATED USER ROLE
+        // ==========================================
+
+        async function getUserRole() {
+
+            const response = await fetch(
+                API_URL + "/api/auth/status",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error("Unable to verify account role.");
+
+            }
+
+            const user = await response.json();
+
+            if (!user.authenticated) {
+
+                throw new Error("User authentication failed.");
+
+            }
+
+            return user.role;
+
+        }
+
+
+        // ==========================================
+        // 4. LOGIN FORM SUBMISSION
+        // ==========================================
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            message.textContent = "";
+
+            message.className = "message";
+
+            const email = emailInput.value.trim();
+
+            const password = passwordInput.value;
+
+
+            const loginData = {
+
+                email: email,
+
+                password: password
+
+            };
+
+
+            try {
+
+                loginButton.disabled = true;
+
+                loginButton.textContent = "Verifying Account...";
+
+
+                // Get CSRF Token
+
+                const csrf = await getCsrfToken();
+
+                console.log("CSRF token received:", !!csrf.token);
+
+
+                // Send Login Request
+
+                const response = await fetch(
+                    API_URL + "/api/citizens/login",
+                    {
+
+                        method: "POST",
+
+                        credentials: "include",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            [csrf.headerName]: csrf.token
+
+                        },
+
+                        body: JSON.stringify(loginData)
+
+                    }
+                );
+
+
+                const result = await response.text();
+
+                console.log("Login status:", response.status);
+
+                console.log("Login response:", result);
+
+
+                // ==========================================
+                // LOGIN SUCCESSFUL
+                // ==========================================
+
+                if (response.ok) {
+
+                    message.textContent = "Login successful! Redirecting...";
+
+                    message.classList.add("success");
+
+                    // Get authenticated user's role
+
+                    const role = await getUserRole();
+
+                    console.log("Authenticated user role:", role);
+
+
+                    // Redirect based on role
+
+                    if (role === "ROLE_ADMIN") {
+
+                        window.location.href = "admin-dashboard.html";
+
+                    } else if (role === "ROLE_CITIZEN") {
+
+                        window.location.href = "dashboard.html";
+
+                    } else {
+
+                        throw new Error("Unauthorized user role.");
+
+                    }
+
+                }
+
+
+                // ==========================================
+                // LOGIN FAILED
+                // ==========================================
+
+                else {
+
+                    message.textContent = result || "Invalid email or password.";
+
+                    message.classList.add("error");
+
+                }
+
+
+            } catch(error) {
+
+                console.error("Login Error:", error);
+
+                message.textContent = error.message;
+
+                message.classList.add("error");
+
+            }
+
+
+            finally {
+
+                if (window.location.pathname.endsWith("login.html")) {
+
+                    loginButton.disabled = false;
+
+                    loginButton.innerHTML =
+                        'Sign In to Your Account <span>→</span>';
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

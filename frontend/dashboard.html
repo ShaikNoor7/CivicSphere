@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | CivicSphere</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body style="visibility: hidden;">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-logo">C</div>
+
+            <div class="brand-info">
+                <h2>CivicSphere</h2>
+                <span>Citizen Service Portal</span>
+            </div>
+        </a>
+
+        <nav class="navbar-links">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="submit-complaint.html" class="nav-link">Submit Complaint</a>
+            <a href="track-complaint.html" class="nav-link">Track Complaints</a>
+            <a href="complaint-history.html" class="nav-link">Complaint History</a>
+            <a href="citizen-feedback.html" class="nav-link">Feedback & Rating</a>
+        </nav>
+
+        <div class="navbar-right">
+
+            <div class="current-date" id="currentDate"></div>
+
+            <!-- NOTIFICATION BELL -->
+            <div class="notification-wrapper">
+
+                <button class="notification-button"
+                    id="notificationButton"
+                    type="button"
+                    aria-label="Notifications"
+                    aria-expanded="false">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M10 21h4"></path>
+
+                    </svg>
+
+                    <span class="notification-count" id="notificationCount">0</span>
+
+                </button>
+
+                <!-- NOTIFICATION DROPDOWN -->
+                <div class="notification-dropdown" id="notificationDropdown">
+
+                    <div class="notification-header">
+
+                        <div>
+                            <h3>Notifications</h3>
+                            <p id="notificationHeaderText">Your latest updates</p>
+                        </div>
+
+                        <button type="button" id="markAllReadButton">
+                            Mark all read
+                        </button>
+
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+
+                        <div class="notification-loading">
+                            Loading notifications...
+                        </div>
+
+                    </div>
+
+                    <a href="notifications.html" class="notification-view-all">
+                        View All Notifications →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile-section">
+
+                <div class="profile-avatar" id="profileInitials">C</div>
+
+                <div class="profile-text">
+                    <h4 id="topName">Loading...</h4>
+                    <span id="topEmail">Loading...</span>
+                </div>
+
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <div>
+
+                <div class="breadcrumb">
+                    Citizen Portal <span>/</span> Dashboard
+                </div>
+
+                <span class="page-label">
+                    PUBLIC SERVICE MANAGEMENT
+                </span>
+
+                <h1>Citizen Dashboard</h1>
+
+                <p>
+                    Monitor your complaints, follow their progress
+                    and stay connected with your local administration.
+                </p>
+
+            </div>
+
+            <div class="intro-icon">C</div>
+
+        </section>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <div class="welcome-label">
+                    <span class="live-dot"></span>
+                    CITIZEN SERVICE PORTAL
+                </div>
+
+                <h2>
+                    Welcome back,
+                    <span id="citizenName">Citizen</span>!
+                </h2>
+
+                <p>
+                    Your voice matters. Stay updated on your civic
+                    requests and help us make your community better.
+                </p>
+
+                <a href="submit-complaint.html" class="welcome-button">
+                    <span>＋</span>
+                    Submit a Complaint
+                </a>
+
+            </div>
+
+            <div class="banner-decoration">
+                <div class="circle circle-one"></div>
+                <div class="circle circle-two"></div>
+                <div class="banner-symbol">C</div>
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="section-title">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Here's what's happening with your civic requests.</p>
+            </div>
+
+            <div class="overview-badge">
+                <span></span>
+                Account Overview
+            </div>
+
+        </section>
+
+
+        <!-- COMPLAINT STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-card-header">
+                    <div class="stat-icon total-icon">▤</div>
+                    <span class="stat-label">TOTAL COMPLAINTS</span>
+                </div>
+
+                <div class="stat-value" id="totalCount">0</div>
+
+                <div class="stat-footer">
+                    <span class="stat-description">All submitted requests</span>
+                    <span class="stat-indicator">Total</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-card-header">
+                    <div class="stat-icon pending-icon">◷</div>
+                    <span class="stat-label">PENDING</span>
+                </div>
+
+                <div class="stat-value" id="pendingCount">0</div>
+
+                <div class="stat-footer">
+                    <span class="stat-description">Awaiting attention</span>
+                    <span class="status-dot pending-dot"></span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-card-header">
+                    <div class="stat-icon progress-icon">↻</div>
+                    <span class="stat-label">IN PROGRESS</span>
+                </div>
+
+                <div class="stat-value" id="progressCount">0</div>
+
+                <div class="stat-footer">
+                    <span class="stat-description">Currently being addressed</span>
+                    <span class="status-dot progress-dot"></span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-card-header">
+                    <div class="stat-icon resolved-icon">✓</div>
+                    <span class="stat-label">RESOLVED</span>
+                </div>
+
+                <div class="stat-value" id="resolvedCount">0</div>
+
+                <div class="stat-footer">
+                    <span class="stat-description">Successfully completed</span>
+                    <span class="status-dot resolved-dot"></span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-card-header">
+                    <div class="stat-icon rejected-icon">✕</div>
+                    <span class="stat-label">REJECTED</span>
+                </div>
+
+                <div class="stat-value" id="rejectedCount">0</div>
+
+                <div class="stat-footer">
+                    <span class="stat-description">Requests not approved</span>
+                    <span class="status-dot rejected-dot"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK OVERVIEW -->
+        <section class="feedback-overview-card">
+
+            <div class="feedback-overview-left">
+
+                <div class="feedback-overview-icon">
+                    ★
+                </div>
+
+                <div>
+                    <span class="feedback-overview-label">
+                        YOUR FEEDBACK CONTRIBUTION
+                    </span>
+
+                    <h3>Feedback Overview</h3>
+
+                    <p>
+                        Your ratings help improve public services
+                        and make CivicSphere better.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="feedback-overview-stats">
+
+                <div class="feedback-stat">
+
+                    <span class="feedback-stat-label">
+                        FEEDBACK SUBMITTED
+                    </span>
+
+                    <strong id="dashboardFeedbackCount">0</strong>
+
+                </div>
+
+                <div class="feedback-stat-divider"></div>
+
+                <div class="feedback-stat">
+
+                    <span class="feedback-stat-label">
+                        AVERAGE RATING
+                    </span>
+
+                    <div class="dashboard-rating-value">
+
+                        <strong id="dashboardAverageRating">0.0</strong>
+
+                        <span>/ 5</span>
+
+                    </div>
+
+                    <div class="dashboard-rating-stars"
+                        id="dashboardRatingStars"
+                        aria-label="No ratings yet">
+                        ☆☆☆☆☆
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="citizen-feedback.html" class="feedback-overview-button">
+                View Feedback →
+            </a>
+
+        </section>
+
+
+        <!-- MIDDLE SECTION -->
+        <section class="middle-grid">
+
+            <!-- COMPLAINT SUMMARY -->
+            <div class="content-card status-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Complaint Summary</h3>
+                        <p>Current status of your requests</p>
+                    </div>
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="progress-circle" id="progressCircle">
+
+                        <div class="progress-inner">
+                            <h2 id="summaryTotal">0</h2>
+                            <span>Total</span>
+                        </div>
+
+                    </div>
+
+                    <div class="summary-legend">
+
+                        <div class="legend-item">
+                            <span class="legend-color pending-color"></span>
+                            <div>
+                                <h4>Pending</h4>
+                                <p id="pendingSummary">0 complaints</p>
+                            </div>
+                            <strong id="pendingPercentage">0%</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-color progress-color"></span>
+                            <div>
+                                <h4>In Progress</h4>
+                                <p id="progressSummary">0 complaints</p>
+                            </div>
+                            <strong id="progressPercentage">0%</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-color resolved-color"></span>
+                            <div>
+                                <h4>Resolved</h4>
+                                <p id="resolvedSummary">0 complaints</p>
+                            </div>
+                            <strong id="resolvedPercentage">0%</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-color rejected-color"></span>
+                            <div>
+                                <h4>Rejected</h4>
+                                <p id="rejectedSummary">0 complaints</p>
+                            </div>
+                            <strong id="rejectedPercentage">0%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <div class="content-card quick-actions">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Access citizen services</p>
+                    </div>
+                </div>
+
+                <a href="submit-complaint.html" class="quick-action-item">
+
+                    <div class="quick-icon submit-icon">＋</div>
+
+                    <div class="quick-text">
+                        <h4>Submit New Complaint</h4>
+                        <p>Report a problem in your area</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="track-complaint.html" class="quick-action-item">
+
+                    <div class="quick-icon track-icon">◎</div>
+
+                    <div class="quick-text">
+                        <h4>Track Complaint</h4>
+                        <p>Check your complaint status</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="profile.html" class="quick-action-item">
+
+                    <div class="quick-icon profile-icon">♙</div>
+
+                    <div class="quick-text">
+                        <h4>Update Profile</h4>
+                        <p>Manage your account details</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="citizen-feedback.html" class="quick-action-item">
+
+                    <div class="quick-icon feedback-icon">★</div>
+
+                    <div class="quick-text">
+                        <h4>Feedback & Rating</h4>
+                        <p>Rate resolved complaints and share your experience</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT COMPLAINTS -->
+        <section class="content-card complaints-section">
+
+            <div class="card-heading complaints-heading">
+
+                <div>
+                    <h3>Recent Complaints</h3>
+                    <p>Review your latest submitted requests</p>
+                </div>
+
+                <a href="complaint-history.html" class="view-all">
+                    View All Complaints →
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COMPLAINT ID</th>
+                            <th>COMPLAINT SUBJECT</th>
+                            <th>DEPARTMENT</th>
+                            <th>SUBMITTED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTableBody">
+
+                        <tr>
+                            <td colspan="6" class="loading-message">
+                                Loading your complaints...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM SECTION -->
+        <section class="bottom-grid">
+
+            <div class="content-card activity-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Recent Activity</h3>
+                        <p>Latest updates on your requests</p>
+                    </div>
+                </div>
+
+                <div id="activityContainer">
+
+                    <div class="empty-activity">
+                        Loading recent activity...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="information-card">
+
+                <div class="information-icon">✦</div>
+
+                <span class="information-label">
+                    CITIZEN PARTICIPATION
+                </span>
+
+                <h3>Make Your Community Better</h3>
+
+                <p>
+                    Every complaint helps identify local problems
+                    and improve public services.
+                </p>
+
+                <a href="submit-complaint.html">
+                    Raise Your Concern →
+                </a>
+
+                <div class="information-decoration"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>© 2026 CivicSphere. All rights reserved.</p>
+
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8080";
+
+        let citizenComplaints = [];
+
+        let notificationDropdownOpen = false;
+
+        let notificationRefreshInterval = null;
+
+        let notificationRequestInProgress = false;
+
+
+        // ==========================================
+        // CSRF TOKEN
+        // ==========================================
+
+        async function getCsrfToken() {
+
+            const response = await fetch(
+                API_URL + "/api/csrf",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve security token.");
+            }
+
+            return await response.json();
+
+        }
+
+
+        // ==========================================
+        // VERIFY CITIZEN SESSION
+        // ==========================================
+
+        async function verifyCitizenSession() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/auth/status",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    window.location.replace("login.html");
+                    return false;
+                }
+
+                const data = await response.json();
+
+                if (!data.authenticated ||
+                    data.role !== "ROLE_CITIZEN") {
+
+                    window.location.replace("login.html");
+                    return false;
+                }
+
+                const profileResponse = await fetch(
+                    API_URL + "/api/auth/profile",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!profileResponse.ok) {
+                    throw new Error("Unable to retrieve citizen profile");
+                }
+
+                const profile = await profileResponse.json();
+
+                const fullName = profile.fullName || "Citizen";
+
+                document.getElementById("topName").textContent = fullName;
+                document.getElementById("citizenName").textContent = fullName;
+                document.getElementById("topEmail").textContent = profile.email || "";
+
+                document.getElementById("profileInitials").textContent =
+                    fullName.trim().charAt(0).toUpperCase();
+
+                document.getElementById("currentDate").textContent =
+                    new Date().toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                    });
+
+                document.body.style.visibility = "visible";
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Session verification failed:", error);
+
+                window.location.replace("login.html");
+
+                return false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // NOTIFICATION DATE FORMAT
+        // ==========================================
+
+        function formatNotificationDate(dateValue) {
+
+            if (!dateValue) {
+                return "Recently";
+            }
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return "Recently";
+            }
+
+            return date.toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        }
+
+
+        // ==========================================
+        // LOAD UNREAD NOTIFICATION COUNT
+        // ==========================================
+
+        async function loadUnreadNotificationCount() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/notifications/unread-count",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load notification count.");
+                }
+
+                const data = await response.json();
+
+                const count = Number(data.unreadCount || 0);
+
+                const badge =
+                    document.getElementById("notificationCount");
+
+                badge.textContent = count > 99 ? "99+" : count;
+
+                badge.style.display = count > 0 ? "flex" : "none";
+
+                document.getElementById("notificationHeaderText").textContent =
+                    count > 0
+                        ? count + " unread notification" + (count === 1 ? "" : "s")
+                        : "You're all caught up";
+
+            } catch (error) {
+
+                console.error("Notification count error:", error);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // LOAD NOTIFICATIONS
+        // ==========================================
+
+        async function loadNotifications() {
+
+            if (notificationRequestInProgress) {
+                return;
+            }
+
+            notificationRequestInProgress = true;
+
+            const notificationList =
+                document.getElementById("notificationList");
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/notifications",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load notifications.");
+                }
+
+                const notifications = await response.json();
+
+                notificationList.innerHTML = "";
+
+                if (!Array.isArray(notifications) ||
+                    notifications.length === 0) {
+
+                    notificationList.innerHTML = `
+                        <div class="notification-empty">
+                            <div class="notification-empty-icon">✓</div>
+                            <h4>No notifications yet</h4>
+                            <p>Updates about your complaints will appear here.</p>
+                        </div>
+                    `;
+
+                    await loadUnreadNotificationCount();
+
+                    return;
+
+                }
+
+                notifications.slice(0, 5).forEach(notification => {
+
+                    const item = document.createElement("div");
+
+                    item.className =
+                        "notification-item" +
+                        (notification.read ? "" : " unread");
+
+                    const icon = document.createElement("div");
+
+                    icon.className = "notification-item-icon";
+
+                    icon.textContent =
+                        notification.type === "STATUS_UPDATE" ? "↻" :
+                        notification.type === "ASSIGNMENT" ? "▤" : "✓";
+
+                    const content = document.createElement("div");
+
+                    content.className = "notification-item-content";
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        notification.message || "New notification";
+
+                    const date = document.createElement("span");
+
+                    date.textContent =
+                        formatNotificationDate(notification.createdAt);
+
+                    content.appendChild(message);
+                    content.appendChild(date);
+
+                    item.appendChild(icon);
+                    item.appendChild(content);
+
+                    if (!notification.read) {
+
+                        const unreadDot = document.createElement("span");
+
+                        unreadDot.className = "notification-unread-dot";
+
+                        item.appendChild(unreadDot);
+
+                    }
+
+                    item.addEventListener("click", async () => {
+
+                        if (!notification.read) {
+
+                            const success =
+                                await markNotificationAsRead(notification.id);
+
+                            if (!success) {
+                                return;
+                            }
+
+                        }
+
+                        if (notification.complaintId) {
+
+                            window.location.href =
+                                "track-complaint.html?id=" +
+                                encodeURIComponent(notification.complaintId);
+
+                        } else {
+
+                            await loadNotifications();
+
+                        }
+
+                    });
+
+                    notificationList.appendChild(item);
+
+                });
+
+                await loadUnreadNotificationCount();
+
+            } catch (error) {
+
+                console.error("Notification loading error:", error);
+
+                notificationList.innerHTML = `
+                    <div class="notification-error">
+                        Unable to load notifications. Please try again.
+                    </div>
+                `;
+
+            } finally {
+
+                notificationRequestInProgress = false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // MARK ONE NOTIFICATION AS READ
+        // ==========================================
+
+        async function markNotificationAsRead(notificationId) {
+
+            try {
+
+                const csrf = await getCsrfToken();
+
+                const response = await fetch(
+                    API_URL + "/api/notifications/" +
+                    encodeURIComponent(notificationId) + "/read",
+                    {
+                        method: "PUT",
+                        credentials: "include",
+                        headers: {
+                            [csrf.headerName]: csrf.token
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to mark notification as read.");
+                }
+
+                await loadUnreadNotificationCount();
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Mark notification as read error:", error);
+
+                alert("Unable to mark notification as read. Please try again.");
+
+                return false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // MARK ALL NOTIFICATIONS AS READ
+        // ==========================================
+
+        async function markAllNotificationsAsRead() {
+
+            try {
+
+                const csrf = await getCsrfToken();
+
+                const response = await fetch(
+                    API_URL + "/api/notifications/read-all",
+                    {
+                        method: "PUT",
+                        credentials: "include",
+                        headers: {
+                            [csrf.headerName]: csrf.token
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to mark all notifications as read.");
+                }
+
+                await loadNotifications();
+
+                await loadUnreadNotificationCount();
+
+            } catch (error) {
+
+                console.error("Mark all notifications as read error:", error);
+
+                alert("Unable to update notifications. Please try again.");
+
+            }
+
+        }
+
+
+        // ==========================================
+        // NOTIFICATION BUTTON
+        // ==========================================
+
+        document.getElementById("notificationButton")
+            .addEventListener("click", async function(event) {
+
+                event.stopPropagation();
+
+                const dropdown =
+                    document.getElementById("notificationDropdown");
+
+                notificationDropdownOpen = !notificationDropdownOpen;
+
+                dropdown.classList.toggle(
+                    "show",
+                    notificationDropdownOpen
+                );
+
+                this.setAttribute(
+                    "aria-expanded",
+                    String(notificationDropdownOpen)
+                );
+
+                if (notificationDropdownOpen) {
+                    await loadNotifications();
+                }
+
+            });
+
+
+        // ==========================================
+        // CLOSE DROPDOWN WHEN CLICKING OUTSIDE
+        // ==========================================
+
+        document.addEventListener("click", function(event) {
+
+            const wrapper =
+                document.querySelector(".notification-wrapper");
+
+            if (!wrapper.contains(event.target)) {
+
+                notificationDropdownOpen = false;
+
+                document.getElementById("notificationDropdown")
+                    .classList.remove("show");
+
+                document.getElementById("notificationButton")
+                    .setAttribute("aria-expanded", "false");
+
+            }
+
+        });
+
+
+        // ==========================================
+        // MARK ALL READ BUTTON
+        // ==========================================
+
+        document.getElementById("markAllReadButton")
+            .addEventListener("click", markAllNotificationsAsRead);
+
+
+        // ==========================================
+        // AUTOMATIC NOTIFICATION REFRESH
+        // ==========================================
+
+        async function refreshNotificationsAutomatically() {
+
+            await loadUnreadNotificationCount();
+
+            if (notificationDropdownOpen) {
+                await loadNotifications();
+            }
+
+        }
+
+
+        function startNotificationAutoRefresh() {
+
+            if (notificationRefreshInterval !== null) {
+                clearInterval(notificationRefreshInterval);
+            }
+
+            notificationRefreshInterval = setInterval(() => {
+
+                if (!document.hidden) {
+                    refreshNotificationsAutomatically();
+                }
+
+            }, 15000);
+
+        }
+
+
+        function stopNotificationAutoRefresh() {
+
+            if (notificationRefreshInterval !== null) {
+
+                clearInterval(notificationRefreshInterval);
+
+                notificationRefreshInterval = null;
+
+            }
+
+        }
+
+
+        document.addEventListener("visibilitychange", () => {
+
+            if (!document.hidden) {
+                refreshNotificationsAutomatically();
+            }
+
+        });
+
+
+        window.addEventListener("beforeunload", stopNotificationAutoRefresh);
+
+
+        // ==========================================
+        // LOAD DASHBOARD FEEDBACK
+        // ==========================================
+
+        async function loadDashboardFeedback() {
+
+            const countElement =
+                document.getElementById("dashboardFeedbackCount");
+
+            const averageElement =
+                document.getElementById("dashboardAverageRating");
+
+            const starsElement =
+                document.getElementById("dashboardRatingStars");
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/feedback/my-feedback",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load feedback.");
+                }
+
+                const feedbackList = await response.json();
+
+                const feedback = Array.isArray(feedbackList)
+                    ? feedbackList
+                    : [];
+
+                const totalFeedback = feedback.length;
+
+                const totalRating = feedback.reduce((sum, item) => {
+                    return sum + Number(item.rating || 0);
+                }, 0);
+
+                const averageRating = totalFeedback > 0
+                    ? totalRating / totalFeedback
+                    : 0;
+
+                countElement.textContent = totalFeedback;
+
+                averageElement.textContent =
+                    averageRating.toFixed(1);
+
+                const roundedRating = Math.round(averageRating);
+
+                starsElement.textContent =
+                    "★".repeat(roundedRating) +
+                    "☆".repeat(5 - roundedRating);
+
+                starsElement.setAttribute(
+                    "aria-label",
+                    totalFeedback > 0
+                        ? "Average rating " + averageRating.toFixed(1) + " out of 5"
+                        : "No ratings yet"
+                );
+
+            } catch (error) {
+
+                console.error("Dashboard feedback error:", error);
+
+                countElement.textContent = "—";
+
+                averageElement.textContent = "—";
+
+                starsElement.textContent = "☆☆☆☆☆";
+
+                starsElement.setAttribute(
+                    "aria-label",
+                    "Feedback information unavailable"
+                );
+
+            }
+
+        }
+
+
+        // ==========================================
+        // LOAD CITIZEN COMPLAINTS
+        // ==========================================
+
+        async function loadDashboardComplaints() {
+
+            const tableBody =
+                document.getElementById("complaintTableBody");
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/complaints/my-complaints",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to retrieve complaints");
+                }
+
+                const complaints = await response.json();
+
+                citizenComplaints = Array.isArray(complaints)
+                    ? complaints
+                    : [];
+
+                updateStatistics();
+
+                displayRecentComplaints();
+
+                await displayRecentActivity();
+
+            } catch (error) {
+
+                console.error("Complaint loading error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="error-message">
+                            Unable to load complaints. Please refresh the page.
+                        </td>
+                    </tr>
+                `;
+
+                document.getElementById("activityContainer").innerHTML = `
+                    <div class="empty-activity">
+                        Unable to load recent activity.
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // NORMALIZE STATUS
+        // ==========================================
+
+        function normalizeStatus(status) {
+
+            return (status || "PENDING")
+                .trim()
+                .toUpperCase()
+                .replace(/[\s-]+/g, "_");
+
+        }
+
+
+        function getStatusInformation(status) {
+
+            const normalized = normalizeStatus(status);
+
+            const information = {
+
+                PENDING: {
+                    text: "Pending",
+                    className: "pending",
+                    activityClass: "orange-marker"
+                },
+
+                IN_PROGRESS: {
+                    text: "In Progress",
+                    className: "progress",
+                    activityClass: "blue-marker"
+                },
+
+                IN_REVIEW: {
+                    text: "In Review",
+                    className: "progress",
+                    activityClass: "blue-marker"
+                },
+
+                UNDER_REVIEW: {
+                    text: "Under Review",
+                    className: "progress",
+                    activityClass: "blue-marker"
+                },
+
+                RESOLVED: {
+                    text: "Resolved",
+                    className: "resolved",
+                    activityClass: "green-marker"
+                },
+
+                COMPLETED: {
+                    text: "Resolved",
+                    className: "resolved",
+                    activityClass: "green-marker"
+                },
+
+                REJECTED: {
+                    text: "Rejected",
+                    className: "rejected",
+                    activityClass: "red-marker"
+                }
+
+            };
+
+            return information[normalized] || {
+                text: normalized.replace(/_/g, " "),
+                className: "pending",
+                activityClass: "orange-marker"
+            };
+
+        }
+
+
+        // ==========================================
+        // UPDATE STATISTICS
+        // ==========================================
+
+        function updateStatistics() {
+
+            const total = citizenComplaints.length;
+
+            let pending = 0;
+            let progress = 0;
+            let resolved = 0;
+            let rejected = 0;
+
+            citizenComplaints.forEach(complaint => {
+
+                const status = normalizeStatus(complaint.status);
+
+                if (status === "PENDING") {
+
+                    pending++;
+
+                } else if (
+                    status === "IN_PROGRESS" ||
+                    status === "IN_REVIEW" ||
+                    status === "UNDER_REVIEW"
+                ) {
+
+                    progress++;
+
+                } else if (
+                    status === "RESOLVED" ||
+                    status === "COMPLETED"
+                ) {
+
+                    resolved++;
+
+                } else if (status === "REJECTED") {
+
+                    rejected++;
+
+                }
+
+            });
+
+            document.getElementById("totalCount").textContent = total;
+            document.getElementById("pendingCount").textContent = pending;
+            document.getElementById("progressCount").textContent = progress;
+            document.getElementById("resolvedCount").textContent = resolved;
+            document.getElementById("rejectedCount").textContent = rejected;
+
+            document.getElementById("summaryTotal").textContent = total;
+
+            const percentage = count =>
+                total > 0 ? Math.round((count / total) * 100) : 0;
+
+            const pendingPercent = percentage(pending);
+            const progressPercent = percentage(progress);
+            const resolvedPercent = percentage(resolved);
+            const rejectedPercent = percentage(rejected);
+
+            document.getElementById("pendingSummary").textContent =
+                pending + " complaints";
+
+            document.getElementById("progressSummary").textContent =
+                progress + " complaints";
+
+            document.getElementById("resolvedSummary").textContent =
+                resolved + " complaints";
+
+            document.getElementById("rejectedSummary").textContent =
+                rejected + " complaints";
+
+            document.getElementById("pendingPercentage").textContent =
+                pendingPercent + "%";
+
+            document.getElementById("progressPercentage").textContent =
+                progressPercent + "%";
+
+            document.getElementById("resolvedPercentage").textContent =
+                resolvedPercent + "%";
+
+            document.getElementById("rejectedPercentage").textContent =
+                rejectedPercent + "%";
+
+            const circle = document.getElementById("progressCircle");
+
+            if (total === 0) {
+
+                circle.style.background = "#E9EEF2";
+
+            } else {
+
+                const pendingEnd = (pending / total) * 100;
+
+                const progressEnd =
+                    pendingEnd + (progress / total) * 100;
+
+                const resolvedEnd =
+                    progressEnd + (resolved / total) * 100;
+
+                circle.style.background = `
+                    conic-gradient(
+                        #E4AA62 0% ${pendingEnd}%,
+                        #7797C5 ${pendingEnd}% ${progressEnd}%,
+                        #16816A ${progressEnd}% ${resolvedEnd}%,
+                        #D66B6B ${resolvedEnd}% 100%
+                    )
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // DISPLAY RECENT COMPLAINTS
+        // ==========================================
+
+        function displayRecentComplaints() {
+
+            const tableBody =
+                document.getElementById("complaintTableBody");
+
+            tableBody.innerHTML = "";
+
+            if (citizenComplaints.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            You haven't submitted any complaints yet.
+                            <br>
+                            <a href="submit-complaint.html">
+                                Submit your first complaint
+                            </a>
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            const recentComplaints = [...citizenComplaints]
+                .sort((a, b) => Number(b.id) - Number(a.id))
+                .slice(0, 5);
+
+            recentComplaints.forEach(complaint => {
+
+                const row = document.createElement("tr");
+
+                const statusInfo =
+                    getStatusInformation(complaint.status);
+
+                const id = String(complaint.id || "").padStart(5, "0");
+
+                const idCell = document.createElement("td");
+                idCell.className = "complaint-id";
+                idCell.textContent = "#CS" + id;
+
+                const subjectCell = document.createElement("td");
+
+                const subjectWrapper = document.createElement("div");
+                subjectWrapper.className = "subject-cell";
+
+                const subjectIcon = document.createElement("span");
+                subjectIcon.className = "subject-icon";
+                subjectIcon.textContent =
+                    (complaint.title || "C").charAt(0).toUpperCase();
+
+                const subjectTitle = document.createElement("span");
+                subjectTitle.className = "subject-title";
+                subjectTitle.textContent =
+                    complaint.title || "Untitled Complaint";
+
+                subjectWrapper.appendChild(subjectIcon);
+                subjectWrapper.appendChild(subjectTitle);
+                subjectCell.appendChild(subjectWrapper);
+
+                const departmentCell = document.createElement("td");
+                departmentCell.className = "department-cell";
+                departmentCell.textContent =
+                    complaint.department || "Not Assigned";
+
+                const dateCell = document.createElement("td");
+                dateCell.className = "date-cell";
+                dateCell.textContent = complaint.createdAt || "—";
+
+                const statusCell = document.createElement("td");
+
+                const statusBadge = document.createElement("span");
+                statusBadge.className =
+                    "status-badge " + statusInfo.className;
+                statusBadge.textContent = statusInfo.text;
+
+                statusCell.appendChild(statusBadge);
+
+                const actionCell = document.createElement("td");
+
+                const viewLink = document.createElement("a");
+                viewLink.className = "action-link";
+                viewLink.textContent = "View";
+                viewLink.href =
+                    "track-complaint.html?id=" +
+                    encodeURIComponent(complaint.id);
+
+                actionCell.appendChild(viewLink);
+
+                row.appendChild(idCell);
+                row.appendChild(subjectCell);
+                row.appendChild(departmentCell);
+                row.appendChild(dateCell);
+                row.appendChild(statusCell);
+                row.appendChild(actionCell);
+
+                tableBody.appendChild(row);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // DISPLAY RECENT ACTIVITY
+        // ==========================================
+
+        async function displayRecentActivity() {
+
+            const container =
+                document.getElementById("activityContainer");
+
+            container.innerHTML = "";
+
+            if (citizenComplaints.length === 0) {
+
+                container.innerHTML = `
+                    <div class="empty-activity">
+                        No recent activity available.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            const recent = [...citizenComplaints]
+                .sort((a, b) => Number(b.id) - Number(a.id))
+                .slice(0, 3);
+
+            const activityResults = await Promise.allSettled(
+
+                recent.map(async complaint => {
+
+                    const response = await fetch(
+                        API_URL + "/api/complaints/" +
+                        encodeURIComponent(complaint.id) +
+                        "/history",
+                        {
+                            method: "GET",
+                            credentials: "include"
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Unable to load complaint history");
+                    }
+
+                    return {
+                        complaint: complaint,
+                        history: await response.json()
+                    };
+
+                })
+
+            );
+
+            let activities = [];
+
+            activityResults.forEach((result, index) => {
+
+                const complaint = recent[index];
+
+                if (result.status === "fulfilled") {
+
+                    const history = Array.isArray(result.value.history)
+                        ? result.value.history
+                        : [];
+
+                    if (history.length > 0) {
+
+                        const latest = history[history.length - 1];
+
+                        activities.push({
+                            complaint: complaint,
+                            status: latest.status,
+                            remarks: latest.remarks,
+                            date: latest.changedAt
+                        });
+
+                        return;
+
+                    }
+
+                }
+
+                activities.push({
+                    complaint: complaint,
+                    status: complaint.status,
+                    remarks: "Your complaint status is currently " +
+                        getStatusInformation(complaint.status).text + ".",
+                    date: complaint.createdAt
+                });
+
+            });
+
+            container.innerHTML = "";
+
+            activities.forEach(activity => {
+
+                const statusInfo =
+                    getStatusInformation(activity.status);
+
+                const item = document.createElement("div");
+                item.className = "activity-item";
+
+                const marker = document.createElement("div");
+                marker.className =
+                    "activity-marker " + statusInfo.activityClass;
+
+                const content = document.createElement("div");
+                content.className = "activity-content";
+
+                const heading = document.createElement("h4");
+                heading.textContent =
+                    "Complaint " + statusInfo.text;
+
+                const title = document.createElement("p");
+                title.className = "activity-title";
+                title.textContent =
+                    activity.complaint.title || "Untitled Complaint";
+
+                const remarks = document.createElement("p");
+                remarks.className = "activity-remarks";
+                remarks.textContent =
+                    activity.remarks || "No additional remarks provided.";
+
+                const date = document.createElement("span");
+                date.className = "activity-date";
+                date.textContent = activity.date || "Recently";
+
+                const link = document.createElement("a");
+                link.className = "activity-link";
+                link.textContent = "View Complaint →";
+                link.href =
+                    "track-complaint.html?id=" +
+                    encodeURIComponent(activity.complaint.id);
+
+                content.appendChild(heading);
+                content.appendChild(title);
+                content.appendChild(remarks);
+                content.appendChild(date);
+                content.appendChild(link);
+
+                item.appendChild(marker);
+                item.appendChild(content);
+
+                container.appendChild(item);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // SECURE LOGOUT
+        // ==========================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function() {
+
+                try {
+
+                    const csrf = await getCsrfToken();
+
+                    const logoutResponse = await fetch(
+                        API_URL + "/api/auth/logout",
+                        {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                [csrf.headerName]: csrf.token
+                            }
+                        }
+                    );
+
+                    if (logoutResponse.ok) {
+
+                        stopNotificationAutoRefresh();
+
+                        alert("You have successfully logged out.");
+
+                        window.location.replace("login.html");
+
+                    } else {
+
+                        alert("Logout failed. Please try again.");
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Logout error:", error);
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            });
+
+
+        // ==========================================
+        // INITIALIZE DASHBOARD
+        // ==========================================
+
+        async function initializeDashboard() {
+
+            const authenticated = await verifyCitizenSession();
+
+            if (!authenticated) {
+                return;
+            }
+
+            await loadDashboardComplaints();
+
+            await loadDashboardFeedback();
+
+            await loadUnreadNotificationCount();
+
+            startNotificationAutoRefresh();
+
+        }
+
+        initializeDashboard();
+
+    </script>
+
+</body>
+
+</html>

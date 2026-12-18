@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support | CivicSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="help-support.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">C</span>
+            <span>Civic<span>Sphere</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="submit-complaint.html">Submit Complaint</a>
+            <a href="track-complaint.html">Track Complaint</a>
+            <a href="complaint-history.html">History</a>
+            <a href="notifications.html">Notifications</a>
+        </nav>
+
+        <a href="profile.html" class="profile-link">My Profile</a>
+    </div>
+</header>
+
+
+<main class="page-container">
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="eyebrow">CITIZEN ASSISTANCE CENTER</span>
+
+            <h1>How can we <span>help you?</span></h1>
+
+            <p>
+                Find answers to common questions or send us a support request.
+                We are here to help you use CivicSphere.
+            </p>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="faqSearch"
+                    placeholder="Search for help topics..."
+                >
+            </div>
+        </div>
+
+        <div class="hero-icon">?</div>
+    </section>
+
+
+    <!-- QUICK HELP LINKS -->
+
+    <section class="quick-help">
+
+        <a href="submit-complaint.html" class="quick-card">
+            <div class="quick-icon green">✎</div>
+            <h3>Submit a Complaint</h3>
+            <p>Report a civic issue in your area.</p>
+            <span>Get started →</span>
+        </a>
+
+        <a href="track-complaint.html" class="quick-card">
+            <div class="quick-icon blue">⌕</div>
+            <h3>Track Complaint</h3>
+            <p>Check the latest status of your complaint.</p>
+            <span>Track now →</span>
+        </a>
+
+        <a href="complaint-history.html" class="quick-card">
+            <div class="quick-icon orange">▤</div>
+            <h3>Complaint History</h3>
+            <p>View your previously submitted complaints.</p>
+            <span>View history →</span>
+        </a>
+
+    </section>
+
+
+    <div class="content-grid">
+
+        <!-- FAQ SECTION -->
+
+        <section class="faq-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HELP CENTER</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find quick answers to common questions.</p>
+                </div>
+            </div>
+
+            <div class="faq-list" id="faqList">
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I create a CivicSphere account?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Open the Registration page, enter your full name,
+                            email address, mobile number and password.
+                            Complete the required details and submit the form.
+                        </p>
+                        <a href="register.html">Go to Registration →</a>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How can I submit a civic complaint?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Log in to your account and open Submit Complaint.
+                            Select the appropriate category, enter the issue
+                            details and location, then submit the form.
+                        </p>
+                        <a href="submit-complaint.html">Submit a Complaint →</a>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I track my complaint?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Open the Track Complaint page and enter the
+                            complaint reference number provided after submission.
+                            You can view its current status and progress.
+                        </p>
+                        <a href="track-complaint.html">Track Complaint →</a>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What do the complaint statuses mean?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            <strong>Submitted:</strong> Your complaint has been received.
+                        </p>
+                        <p>
+                            <strong>Under Review:</strong> The concerned team is examining it.
+                        </p>
+                        <p>
+                            <strong>In Progress:</strong> Work is being carried out.
+                        </p>
+                        <p>
+                            <strong>Resolved:</strong> The issue has been marked as resolved.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I view my previous complaints?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. Open Complaint History to view your previously
+                            submitted complaints and their displayed statuses.
+                        </p>
+                        <a href="complaint-history.html">View Complaint History →</a>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I update my personal information?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Open My Profile to view and edit your personal
+                            information. Save your changes after updating the fields.
+                        </p>
+                        <a href="profile.html">Open My Profile →</a>
+                    </div>
+                </div>
+
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Where can I see my notifications?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>
+                            Open the Notifications page to view complaint updates
+                            and other notifications displayed in your account.
+                        </p>
+                        <a href="notifications.html">View Notifications →</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="no-results" id="noResults">
+                No matching help topics found.
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT FORM -->
+
+        <aside class="support-section">
+
+            <div class="support-card">
+
+                <div class="support-heading">
+                    <span class="support-icon">✉</span>
+                    <div>
+                        <h2>Contact Support</h2>
+                        <p>Still need assistance? Send us a message.</p>
+                    </div>
+                </div>
+
+
+                <form id="supportForm">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="complaintId">
+                            Complaint ID <span>(Optional)</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="complaintId"
+                            placeholder="Example: CIV-2026-1001"
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="topic">Support Topic</label>
+
+                        <select id="topic" required>
+                            <option value="">Select a topic</option>
+                            <option>Account and Login</option>
+                            <option>Complaint Submission</option>
+                            <option>Complaint Tracking</option>
+                            <option>Complaint Status</option>
+                            <option>Profile Update</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+
+                        <textarea
+                            id="message"
+                            rows="5"
+                            placeholder="Describe how we can help you..."
+                            required
+                        ></textarea>
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Send Support Request →
+                    </button>
+
+                    <p class="form-note">
+                        Please provide accurate information so your request
+                        can be reviewed.
+                    </p>
+
+                </form>
+
+                <div class="success-message" id="successMessage">
+                    <span>✓</span>
+                    <div>
+                        <strong>Request submitted successfully!</strong>
+                        <p>This is a frontend demo confirmation.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="help-note">
+                <div class="help-note-icon">i</div>
+                <div>
+                    <h3>Need quick assistance?</h3>
+                    <p>
+                        Check the FAQ section before sending a support request.
+                        You may find your answer immediately.
+                    </p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+    <div class="footer-content">
+        <a href="index.html" class="brand footer-brand">
+            <span class="brand-icon">C</span>
+            <span>Civic<span>Sphere</span></span>
+        </a>
+
+        <p>Building better communities through citizen participation.</p>
+
+        <span>© 2026 CivicSphere. All rights reserved.</span>
+    </div>
+</footer>
+
+
+<script>
+
+    // FAQ ACCORDION
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+
+            const isOpen = item.classList.contains("active");
+
+            faqItems.forEach(faq => {
+                faq.classList.remove("active");
+            });
+
+            if (!isOpen) {
+                item.classList.add("active");
+            }
+
+        });
+
+    });
+
+
+    // FAQ SEARCH
+
+    const faqSearch = document.getElementById("faqSearch");
+    const noResults = document.getElementById("noResults");
+
+    faqSearch.addEventListener("input", function() {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        faqItems.forEach(item => {
+
+            const text = item.innerText.toLowerCase();
+
+            if (text.includes(searchText)) {
+
+                item.style.display = "block";
+                visibleCount++;
+
+            } else {
+
+                item.style.display = "none";
+                item.classList.remove("active");
+
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+
+    // SUPPORT FORM DEMO
+
+    const supportForm = document.getElementById("supportForm");
+    const successMessage = document.getElementById("successMessage");
+
+    supportForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!supportForm.checkValidity()) {
+            supportForm.reportValidity();
+            return;
+        }
+
+        successMessage.style.display = "flex";
+
+        supportForm.reset();
+
+        setTimeout(() => {
+            successMessage.style.display = "none";
+        }, 5000);
+
+    });
+
+</script>
+
+</body>
+</html>

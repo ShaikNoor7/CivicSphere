@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint | CivicSphere</title>
+
+    <link rel="stylesheet" href="track-complaint.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        /* ==========================================
+           COMPLAINT IMAGES
+        ========================================== */
+
+        .complaint-images-card {
+            background: #FFFFFF;
+            border: 1px solid #E5EBF1;
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(18, 52, 90, 0.04);
+        }
+
+        .images-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .images-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            color: #12345A;
+            margin-top: 5px;
+        }
+
+        .image-count {
+            background: #EAF4F1;
+            color: #16816A;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .complaint-image-item {
+            border: 1px solid #E5EBF1;
+            border-radius: 11px;
+            overflow: hidden;
+            background: #FFFFFF;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .complaint-image-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(18, 52, 90, 0.10);
+        }
+
+        .complaint-image-link {
+            display: block;
+            height: 170px;
+            background: #F3F6F9;
+            cursor: pointer;
+        }
+
+        .complaint-image-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-file-name {
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #293D52;
+            overflow-wrap: anywhere;
+        }
+
+        .no-images-message {
+            background: #F4F7FA;
+            border: 1px dashed #D5DEE8;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            grid-column: 1 / -1;
+        }
+
+        .images-loading {
+            color: #718096;
+            font-size: 14px;
+            padding: 10px 0;
+        }
+
+
+        /* ==========================================
+           REJECTION REASON
+        ========================================== */
+
+        .rejection-reason-card {
+            background: #FEF3F2;
+            border: 1px solid #FECACA;
+            border-left: 5px solid #D92D20;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(217, 45, 32, 0.04);
+        }
+
+        .rejection-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 15px;
+        }
+
+        .rejection-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: #FEE4E2;
+            color: #B42318;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 21px;
+        }
+
+        .rejection-heading h3 {
+            color: #B42318;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            margin: 0 0 4px;
+        }
+
+        .rejection-heading p {
+            color: #7A271A;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        #rejectionReasonText {
+            color: #7A271A;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .timeline-rejection-remarks {
+            background: #FEF3F2;
+            border-left: 3px solid #D92D20;
+            border-radius: 5px;
+            padding: 12px 14px;
+            color: #B42318 !important;
+            margin-top: 12px !important;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 600px) {
+
+            .complaint-images-card {
+                padding: 18px;
+            }
+
+            .image-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .complaint-image-link {
+                height: 130px;
+            }
+
+            .images-heading h2 {
+                font-size: 18px;
+            }
+
+            .rejection-reason-card {
+                padding: 18px;
+            }
+
+            .rejection-heading h3 {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+
+                <div class="logo-icon">C</div>
+
+                <div>
+                    <h2>CivicSphere</h2>
+                    <span>Citizen Services Portal</span>
+                </div>
+
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-complaint.html">Submit Complaint</a>
+                <a href="track-complaint.html" class="active">Track Complaint</a>
+            </nav>
+
+            <a href="dashboard.html" class="profile-btn">My Account</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-container">
+
+        <div class="breadcrumb">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <span>/</span>
+
+            <span>Track Complaint</span>
+
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <span class="eyebrow">COMPLAINT MANAGEMENT</span>
+
+                <h1>Track Your Complaint</h1>
+
+                <p>
+                    Stay informed about your complaint and monitor every
+                    step until it gets resolved.
+                </p>
+
+            </div>
+
+            <div class="heading-icon">✓</div>
+
+        </section>
+
+
+        <!-- ======================================
+             SEARCH CARD
+        ======================================= -->
+
+        <section class="search-card">
+
+            <div class="search-content">
+
+                <div class="search-icon">⌕</div>
+
+                <div>
+
+                    <h2>Find Your Complaint</h2>
+
+                    <p>
+                        Enter your numeric complaint ID to view its
+                        current status and progress.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="trackForm">
+
+                <div class="search-input">
+
+                    <label for="complaintId">
+                        Complaint Reference ID
+                    </label>
+
+                    <div class="input-row">
+
+                        <input
+                            type="number"
+                            id="complaintId"
+                            placeholder="Example: 1"
+                            min="1"
+                            step="1"
+                            required
+                        >
+
+                        <button type="submit" id="trackButton">
+                            Track Complaint <span>→</span>
+                        </button>
+
+                    </div>
+
+                    <small id="errorMessage"></small>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- ======================================
+             RESULT SECTION
+        ======================================= -->
+
+        <section id="resultSection" class="result-section"
+            style="display: none;">
+
+
+            <!-- SECTION TITLE -->
+
+            <div class="section-title">
+
+                <div>
+
+                    <span class="eyebrow">TRACKING DETAILS</span>
+
+                    <h2>Complaint Overview</h2>
+
+                </div>
+
+                <span class="status-badge" id="statusBadge">
+                    ● Pending
+                </span>
+
+            </div>
+
+
+            <!-- ======================================
+                 COMPLAINT DETAILS
+            ======================================= -->
+
+            <div class="details-card">
+
+                <div class="complaint-header">
+
+                    <div>
+
+                        <span class="label">COMPLAINT REFERENCE</span>
+
+                        <h2 id="displayId">-</h2>
+
+                    </div>
+
+                    <div class="submitted-date">
+
+                        <span>Submitted On</span>
+
+                        <strong id="submittedDate">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-grid">
+
+                    <div class="detail-item">
+
+                        <span>Complaint Category</span>
+
+                        <strong id="displayCategory">-</strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>Complaint Subject</span>
+
+                        <strong id="displayTitle">-</strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>Concerned Department</span>
+
+                        <strong id="displayDepartment">-</strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>Complaint Location</span>
+
+                        <strong id="displayLocation">-</strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>Priority</span>
+
+                        <strong id="displayPriority">-</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 REJECTION REASON
+            ======================================= -->
+
+            <div class="rejection-reason-card"
+                id="rejectionReasonCard"
+                hidden>
+
+                <div class="rejection-heading">
+
+                    <span class="rejection-icon">!</span>
+
+                    <div>
+
+                        <h3>Complaint Rejected</h3>
+
+                        <p>Reason provided by the administration</p>
+
+                    </div>
+
+                </div>
+
+                <p id="rejectionReasonText"></p>
+
+            </div>
+
+
+            <!-- ======================================
+                 COMPLAINT IMAGES
+            ======================================= -->
+
+            <div class="complaint-images-card">
+
+                <div class="images-heading">
+
+                    <div>
+
+                        <span class="eyebrow">ATTACHMENTS</span>
+
+                        <h2>Complaint Images</h2>
+
+                    </div>
+
+                    <span class="image-count" id="imageCount">
+                        0 Images
+                    </span>
+
+                </div>
+
+                <div id="complaintImagesContainer" class="image-grid">
+
+                    <p class="images-loading">
+                        Loading complaint images...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 STATUS TIMELINE
+            ======================================= -->
+
+            <div class="timeline-card">
+
+                <div class="timeline-heading">
+
+                    <div>
+
+                        <span class="eyebrow">COMPLAINT PROGRESS</span>
+
+                        <h2>Status Timeline</h2>
+
+                    </div>
+
+                    <p>
+                        Follow your complaint's actual status updates.
+                    </p>
+
+                </div>
+
+
+                <div class="timeline" id="timelineContainer">
+
+                    <p>Loading complaint history...</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 INFORMATION
+            ======================================= -->
+
+            <div class="information-card">
+
+                <div class="info-icon">i</div>
+
+                <div>
+
+                    <h3>Need assistance?</h3>
+
+                    <p>
+                        If your complaint has not progressed for a long time,
+                        contact the support team for assistance.
+                    </p>
+
+                </div>
+
+                <a href="dashboard.html">
+                    Back to Dashboard →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EMPTY STATE
+        ======================================= -->
+
+        <section id="emptyState" class="empty-state">
+
+            <div class="empty-icon">⌕</div>
+
+            <h2>Track Your Complaint Status</h2>
+
+            <p>
+                Enter your numeric complaint ID above to see its
+                current status, department information and progress timeline.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h2>CivicSphere</h2>
+
+                <p>
+                    Building better communities through citizen participation.
+                </p>
+
+            </div>
+
+            <div>
+
+                <p>© 2026 CivicSphere. All rights reserved.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        "use strict";
+
+
+        const API_URL = "http://127.0.0.1:8080";
+
+
+        // ==========================================
+        // DOM ELEMENTS
+        // ==========================================
+
+        const trackForm =
+            document.getElementById("trackForm");
+
+        const complaintInput =
+            document.getElementById("complaintId");
+
+        const trackButton =
+            document.getElementById("trackButton");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+        const resultSection =
+            document.getElementById("resultSection");
+
+        const emptyState =
+            document.getElementById("emptyState");
+
+        const timelineContainer =
+            document.getElementById("timelineContainer");
+
+        const complaintImagesContainer =
+            document.getElementById("complaintImagesContainer");
+
+        const imageCount =
+            document.getElementById("imageCount");
+
+        const rejectionReasonCard =
+            document.getElementById("rejectionReasonCard");
+
+        const rejectionReasonText =
+            document.getElementById("rejectionReasonText");
+
+
+        // ==========================================
+        // LOGIN VERIFICATION
+        // ==========================================
+
+        async function checkLoginStatus() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/auth/status",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    return false;
+                }
+
+                const data = await response.json();
+
+                return data.authenticated === true;
+
+            } catch (error) {
+
+                console.error("Login verification error:", error);
+
+                return false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // ERROR MESSAGE
+        // ==========================================
+
+        function showError(message) {
+
+            errorMessage.textContent = message;
+
+            resultSection.style.display = "none";
+
+            emptyState.style.display = "block";
+
+        }
+
+
+        // ==========================================
+        // STATUS CHECK
+        // ==========================================
+
+        function statusIsRejected(status) {
+
+            return (status || "").toUpperCase() === "REJECTED";
+
+        }
+
+
+        // ==========================================
+        // DISPLAY REJECTION REASON
+        // ==========================================
+
+        function displayRejectionReason(data) {
+
+            const status = (data.status || "").toUpperCase();
+
+            if (statusIsRejected(status)) {
+
+                const reason = (
+                    data.rejectionReason || ""
+                ).trim();
+
+                rejectionReasonText.textContent =
+                    reason || "No rejection reason was provided. Please contact the concerned department for clarification.";
+
+                rejectionReasonCard.hidden = false;
+
+            } else {
+
+                rejectionReasonText.textContent = "";
+
+                rejectionReasonCard.hidden = true;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // DISPLAY COMPLAINT DETAILS
+        // ==========================================
+
+        function displayComplaint(data) {
+
+            document.getElementById("displayId").textContent =
+                "#" + data.id;
+
+            document.getElementById("displayCategory").textContent =
+                data.category || "-";
+
+            document.getElementById("displayTitle").textContent =
+                data.title || "-";
+
+            document.getElementById("displayDepartment").textContent =
+                data.department || "-";
+
+
+            // LOCATION
+
+            const location = [];
+
+            if (data.address) {
+                location.push(data.address);
+            }
+
+            if (data.landmark) {
+                location.push(data.landmark);
+            }
+
+            if (data.city) {
+                location.push(data.city);
+            }
+
+            if (data.pincode) {
+                location.push(data.pincode);
+            }
+
+            document.getElementById("displayLocation").textContent =
+                location.length > 0 ? location.join(", ") : "-";
+
+
+            // PRIORITY
+
+            document.getElementById("displayPriority").textContent =
+                data.priority || "-";
+
+
+            // SUBMISSION DATE
+
+            document.getElementById("submittedDate").textContent =
+                data.createdAt || "-";
+
+
+            // STATUS
+
+            const status = (data.status || "UNKNOWN").toUpperCase();
+
+
+            // REJECTION REASON
+
+            displayRejectionReason(data);
+
+
+            // STATUS BADGE
+
+            const statusBadge =
+                document.getElementById("statusBadge");
+
+            statusBadge.textContent =
+                "● " + status.replace(/_/g, " ");
+
+            statusBadge.className =
+                "status-badge status-" + status.toLowerCase();
+
+        }
+
+
+        // ==========================================
+        // FETCH COMPLAINT IMAGES
+        // ==========================================
+
+        async function fetchComplaintImages(complaintId) {
+
+            complaintImagesContainer.innerHTML = "";
+
+            imageCount.textContent = "Loading...";
+
+            try {
+
+                const response = await fetch(
+
+                    API_URL + "/api/complaints/" +
+                    complaintId + "/images",
+
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to fetch complaint images."
+                    );
+
+                }
+
+
+                const images = await response.json();
+
+
+                if (!Array.isArray(images)) {
+
+                    throw new Error(
+                        "Invalid image response from server."
+                    );
+
+                }
+
+
+                // NO IMAGES
+
+                if (images.length === 0) {
+
+                    imageCount.textContent = "0 Images";
+
+                    const message = document.createElement("div");
+
+                    message.className = "no-images-message";
+
+                    message.textContent =
+                        "No images were uploaded with this complaint.";
+
+                    complaintImagesContainer.appendChild(message);
+
+                    return;
+
+                }
+
+
+                imageCount.textContent =
+                    images.length +
+                    (images.length === 1 ? " Image" : " Images");
+
+
+                // DISPLAY EACH IMAGE
+
+                images.forEach(function(image) {
+
+                    const item = document.createElement("div");
+
+                    item.className = "complaint-image-item";
+
+
+                    // IMAGE LINK
+
+                    const imageLink = document.createElement("a");
+
+                    imageLink.className = "complaint-image-link";
+
+                    imageLink.href =
+                        API_URL + image.imageUrl;
+
+                    imageLink.target = "_blank";
+
+                    imageLink.rel = "noopener noreferrer";
+
+
+                    // IMAGE
+
+                    const img = document.createElement("img");
+
+                    img.src = API_URL + image.imageUrl;
+
+                    img.alt =
+                        image.originalFileName || "Complaint image";
+
+                    img.loading = "lazy";
+
+
+                    // IMAGE ERROR
+
+                    img.addEventListener("error", function() {
+
+                        imageLink.innerHTML = "";
+
+                        imageLink.style.display = "flex";
+
+                        imageLink.style.alignItems = "center";
+
+                        imageLink.style.justifyContent = "center";
+
+                        imageLink.style.color = "#718096";
+
+                        imageLink.textContent = "Unable to load image";
+
+                    });
+
+
+                    imageLink.appendChild(img);
+
+
+                    // FILE NAME
+
+                    const fileName = document.createElement("div");
+
+                    fileName.className = "image-file-name";
+
+                    fileName.textContent =
+                        image.originalFileName || "Complaint Image";
+
+
+                    // APPEND
+
+                    item.appendChild(imageLink);
+
+                    item.appendChild(fileName);
+
+                    complaintImagesContainer.appendChild(item);
+
+                });
+
+
+            } catch (error) {
+
+                console.error("Complaint Images Error:", error);
+
+                imageCount.textContent = "Unavailable";
+
+                const message = document.createElement("div");
+
+                message.className = "no-images-message";
+
+                message.textContent =
+                    "Unable to load complaint images. Please refresh and try again.";
+
+                complaintImagesContainer.appendChild(message);
+
+            }
+
+        }
+
+
+        // ==========================================
+        // STATUS HEADING
+        // ==========================================
+
+        function getStatusHeading(status) {
+
+            switch (status.toUpperCase()) {
+
+                case "PENDING":
+                    return "Complaint Submitted";
+
+                case "IN_PROGRESS":
+                    return "Work in Progress";
+
+                case "RESOLVED":
+                    return "Complaint Resolved";
+
+                case "REJECTED":
+                    return "Complaint Rejected";
+
+                default:
+                    return status.replace(/_/g, " ");
+
+            }
+
+        }
+
+
+        // ==========================================
+        // STATUS DESCRIPTION
+        // ==========================================
+
+        function getStatusDescription(status) {
+
+            switch (status.toUpperCase()) {
+
+                case "PENDING":
+                    return "Your complaint has been registered and is awaiting action from the concerned department.";
+
+                case "IN_PROGRESS":
+                    return "The concerned department is working on your complaint.";
+
+                case "RESOLVED":
+                    return "The concerned department has marked your complaint as resolved.";
+
+                case "REJECTED":
+                    return "The concerned department has reviewed your complaint and marked it as rejected. Please check the rejection reason provided by the administration.";
+
+                default:
+                    return "The complaint status has been updated.";
+
+            }
+
+        }
+
+
+        // ==========================================
+        // DISPLAY STATUS HISTORY
+        // ==========================================
+
+        function displayHistory(history) {
+
+            timelineContainer.innerHTML = "";
+
+            if (!Array.isArray(history) || history.length === 0) {
+
+                const message = document.createElement("p");
+
+                message.textContent =
+                    "No status history has been recorded for this complaint yet.";
+
+                timelineContainer.appendChild(message);
+
+                return;
+
+            }
+
+
+            history.forEach(function(item, index) {
+
+                const status =
+                    (item.status || "UNKNOWN").toUpperCase();
+
+                const timelineItem =
+                    document.createElement("div");
+
+                timelineItem.className = "timeline-item";
+
+
+                // LATEST EVENT
+
+                const isLatest = index === history.length - 1;
+
+                timelineItem.classList.add(
+                    isLatest ? "active" : "completed"
+                );
+
+
+                // MARKER
+
+                const marker = document.createElement("div");
+
+                marker.className = "timeline-marker";
+
+                marker.textContent = index + 1;
+
+
+                // CONTENT
+
+                const content =
+                    document.createElement("div");
+
+                content.className = "timeline-content";
+
+
+                // HEADING
+
+                const heading = document.createElement("h3");
+
+                heading.textContent = getStatusHeading(status);
+
+
+                // DESCRIPTION
+
+                const description = document.createElement("p");
+
+                description.textContent =
+                    getStatusDescription(status);
+
+
+                // STATUS LABEL
+
+                const statusLabel = document.createElement("span");
+
+                statusLabel.className =
+                    "history-status history-" + status.toLowerCase();
+
+                statusLabel.textContent =
+                    status.replace(/_/g, " ");
+
+
+                // REMARKS
+
+                const remarks = document.createElement("p");
+
+                const hasRemarks =
+                    typeof item.remarks === "string" &&
+                    item.remarks.trim() !== "";
+
+
+                if (hasRemarks) {
+
+                    remarks.textContent =
+                        (status === "REJECTED"
+                            ? "Rejection Reason: "
+                            : "Remarks: ") + item.remarks;
+
+                    remarks.className = "timeline-remarks";
+
+                    if (status === "REJECTED") {
+
+                        remarks.classList.add(
+                            "timeline-rejection-remarks"
+                        );
+
+                    }
+
+                }
+
+
+                // DATE
+
+                const date = document.createElement("span");
+
+                date.className = "timeline-date";
+
+                date.textContent = item.changedAt || "-";
+
+
+                // APPEND ELEMENTS
+
+                content.appendChild(statusLabel);
+
+                content.appendChild(heading);
+
+                content.appendChild(description);
+
+                if (hasRemarks) {
+
+                    content.appendChild(remarks);
+
+                }
+
+                content.appendChild(date);
+
+                timelineItem.appendChild(marker);
+
+                timelineItem.appendChild(content);
+
+                timelineContainer.appendChild(timelineItem);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // FETCH COMPLAINT HISTORY
+        // ==========================================
+
+        async function fetchComplaintHistory(complaintId) {
+
+            const response = await fetch(
+
+                API_URL + "/api/complaints/" +
+                complaintId + "/history",
+
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to fetch complaint status history."
+                );
+
+            }
+
+            return await response.json();
+
+        }
+
+
+        // ==========================================
+        // TRACK COMPLAINT
+        // ==========================================
+
+        async function trackComplaint(complaintId) {
+
+            try {
+
+                errorMessage.textContent = "";
+
+                resultSection.style.display = "none";
+
+                emptyState.style.display = "none";
+
+
+                // RESET OLD REJECTION REASON
+
+                rejectionReasonCard.hidden = true;
+
+                rejectionReasonText.textContent = "";
+
+
+                // LOADING
+
+                trackButton.disabled = true;
+
+                trackButton.textContent = "Searching...";
+
+
+                // LOGIN CHECK
+
+                const loggedIn = await checkLoginStatus();
+
+                if (!loggedIn) {
+
+                    showError(
+                        "Your session has expired. Please log in again."
+                    );
+
+                    return;
+
+                }
+
+
+                // FETCH COMPLAINT
+
+                const response = await fetch(
+
+                    API_URL + "/api/complaints/" + complaintId,
+
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+
+                );
+
+
+                if (response.status === 401 ||
+                    response.status === 403) {
+
+                    showError(
+                        "You are not authorized to view this complaint."
+                    );
+
+                    return;
+
+                }
+
+
+                if (response.status === 404) {
+
+                    showError(
+                        "Complaint not found. Please check your complaint ID."
+                    );
+
+                    return;
+
+                }
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to fetch complaint details."
+                    );
+
+                }
+
+
+                const data = await response.json();
+
+
+                // DISPLAY DETAILS
+
+                displayComplaint(data);
+
+
+                // FETCH IMAGES
+
+                await fetchComplaintImages(complaintId);
+
+
+                // FETCH HISTORY
+
+                try {
+
+                    const history =
+                        await fetchComplaintHistory(complaintId);
+
+                    displayHistory(history);
+
+                } catch (historyError) {
+
+                    console.error("History Error:", historyError);
+
+                    timelineContainer.innerHTML = "";
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        "Unable to load complaint status history. Please try again later.";
+
+                    timelineContainer.appendChild(message);
+
+                }
+
+
+                // SHOW RESULT
+
+                resultSection.style.display = "block";
+
+                emptyState.style.display = "none";
+
+
+            } catch (error) {
+
+                console.error("Tracking Error:", error);
+
+                showError(
+                    "Something went wrong while tracking your complaint. Please try again."
+                );
+
+            } finally {
+
+                trackButton.disabled = false;
+
+                trackButton.innerHTML =
+                    'Track Complaint <span>→</span>';
+
+            }
+
+        }
+
+
+        // ==========================================
+        // FORM SUBMISSION
+        // ==========================================
+
+        trackForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const complaintId = complaintInput.value.trim();
+
+            errorMessage.textContent = "";
+
+
+            if (complaintId === "") {
+
+                showError("Please enter your complaint ID.");
+
+                return;
+
+            }
+
+
+            if (!/^[1-9]\d*$/.test(complaintId)) {
+
+                showError("Please enter a valid numeric complaint ID.");
+
+                return;
+
+            }
+
+
+            trackComplaint(complaintId);
+
+        });
+
+
+        // ==========================================
+        // AUTOMATIC TRACKING FROM DASHBOARD
+        // ==========================================
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const complaintIdFromUrl =
+            urlParams.get("id");
+
+
+        if (complaintIdFromUrl !== null) {
+
+            if (/^[1-9]\d*$/.test(complaintIdFromUrl)) {
+
+                complaintInput.value = complaintIdFromUrl;
+
+                trackComplaint(complaintIdFromUrl);
+
+            } else {
+
+                showError("Invalid complaint ID in the URL.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

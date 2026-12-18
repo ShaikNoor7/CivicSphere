@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Services | CivicSphere</title>
+
+    <link rel="stylesheet" href="services.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-city"></i>
+        </div>
+        <span>Civic<span class="green">Sphere</span></span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="submit-complaint.html">Report an Issue</a>
+        <a href="track-complaint.html">Track Complaint</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="register.html" class="register-btn">Get Started</a>
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <i class="fa-solid fa-building-columns"></i>
+            PUBLIC SERVICES
+        </div>
+
+        <h1>
+            Public Services, <br>
+            <span>Made Accessible.</span>
+        </h1>
+
+        <p>
+            Explore essential civic services in your community.
+            Find the right department, understand available services,
+            and report problems with ease.
+        </p>
+
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="serviceSearch"
+                   placeholder="Search services...">
+
+            <button onclick="searchServices()">Search</button>
+        </div>
+
+        <div class="hero-info">
+            <span><i class="fa-solid fa-circle-check"></i> Easy Access</span>
+            <span><i class="fa-solid fa-shield-halved"></i> Citizen Focused</span>
+            <span><i class="fa-solid fa-clock"></i> Simple Process</span>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="visual-card main-visual">
+            <div class="visual-icon">
+                <i class="fa-solid fa-city"></i>
+            </div>
+
+            <h3>Better Services.</h3>
+            <h3 class="visual-green">Better Communities.</h3>
+
+            <p>
+                Connecting citizens with the services
+                that make cities better.
+            </p>
+        </div>
+
+        <div class="floating-card">
+            <i class="fa-solid fa-check-circle"></i>
+            <div>
+                <strong>Citizen First</strong>
+                <small>Services made simple</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section-heading">
+
+    <div class="section-label">EXPLORE OUR SERVICES</div>
+
+    <h2>How Can We <span>Help You?</span></h2>
+
+    <p>
+        Choose a service category below to find information
+        and report issues related to your neighbourhood.
+    </p>
+
+</section>
+
+
+<!-- SERVICES -->
+<section class="services-section">
+
+    <div class="services-grid" id="servicesGrid">
+
+        <!-- WATER -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon blue">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <span class="service-number">01</span>
+            </div>
+
+            <h3>Water Supply</h3>
+
+            <p>
+                Report water shortages, pipeline leakage,
+                contaminated water and supply interruptions.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Water Department</span>
+                <a href="submit-complaint.html?category=Water%20Supply">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- ROADS -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon orange">
+                    <i class="fa-solid fa-road"></i>
+                </div>
+                <span class="service-number">02</span>
+            </div>
+
+            <h3>Roads & Infrastructure</h3>
+
+            <p>
+                Report damaged roads, potholes, broken footpaths
+                and other infrastructure problems.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Road Development</span>
+                <a href="submit-complaint.html?category=Roads%20%26%20Infrastructure">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- WASTE -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon green-bg">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <span class="service-number">03</span>
+            </div>
+
+            <h3>Waste Management</h3>
+
+            <p>
+                Report garbage accumulation, missed collection
+                and sanitation-related problems.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Sanitation Department</span>
+                <a href="submit-complaint.html?category=Garbage%20%26%20Sanitation">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- DRAINAGE -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon purple">
+                    <i class="fa-solid fa-water"></i>
+                </div>
+                <span class="service-number">04</span>
+            </div>
+
+            <h3>Drainage & Sewage</h3>
+
+            <p>
+                Notify authorities about blocked drains,
+                sewage overflow and drainage issues.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Drainage Department</span>
+                <a href="submit-complaint.html?category=Drainage%20%26%20Sewage">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- STREET LIGHTS -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon yellow">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <span class="service-number">05</span>
+            </div>
+
+            <h3>Street Lighting</h3>
+
+            <p>
+                Report non-functional streetlights,
+                damaged lighting systems and dark public areas.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Electrical Department</span>
+                <a href="submit-complaint.html?category=Street%20Lights%20%26%20Electricity">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PUBLIC HEALTH -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon red">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <span class="service-number">06</span>
+            </div>
+
+            <h3>Public Health</h3>
+
+            <p>
+                Report public hygiene concerns, mosquito breeding
+                areas and sanitation-related health risks.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Public Health Department</span>
+                <a href="submit-complaint.html?category=Public%20Health">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PARKS -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon forest">
+                    <i class="fa-solid fa-tree"></i>
+                </div>
+                <span class="service-number">07</span>
+            </div>
+
+            <h3>Parks & Public Spaces</h3>
+
+            <p>
+                Report damaged park facilities, unsafe playgrounds
+                and maintenance issues in public spaces.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Parks Department</span>
+                <a href="submit-complaint.html?category=Other">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PUBLIC SAFETY -->
+        <div class="service-card">
+
+            <div class="card-top">
+                <div class="service-icon navy">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <span class="service-number">08</span>
+            </div>
+
+            <h3>Public Safety</h3>
+
+            <p>
+                Report damaged public infrastructure and
+                non-emergency neighbourhood safety concerns.
+            </p>
+
+            <div class="card-bottom">
+                <span class="department">Public Safety Department</span>
+                <a href="submit-complaint.html?category=Public%20Safety">
+                    Explore <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>No services found</h3>
+        <p>Try searching with another keyword.</p>
+    </div>
+
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <div class="cta-icon">
+            <i class="fa-solid fa-file-circle-plus"></i>
+        </div>
+
+        <div>
+            <h2>Something Needs Attention?</h2>
+            <p>
+                Help improve your neighbourhood by reporting
+                a civic issue through CivicSphere.
+            </p>
+        </div>
+
+        <a href="submit-complaint.html" class="cta-button">
+            Submit a Complaint
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <div class="logo footer-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+                <span>Civic<span class="green">Sphere</span></span>
+            </div>
+
+            <p>
+                Empowering citizens. Improving communities.
+                Building a better tomorrow through accessible
+                civic services.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About Us</a>
+            <a href="help-support.html">Help & Support</a>
+        </div>
+
+
+        <div class="footer-links">
+            <h4>Citizen Services</h4>
+            <a href="submit-complaint.html">Submit Complaint</a>
+            <a href="track-complaint.html">Track Complaint</a>
+            <a href="complaint-history.html">Complaint History</a>
+            <a href="emergency.html">Emergency Reporting</a>
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        <p>© 2026 CivicSphere. All rights reserved.</p>
+        <span>Designed for Better Communities.</span>
+    </div>
+
+</footer>
+
+
+<script>
+
+function searchServices() {
+
+    let input = document
+        .getElementById("serviceSearch")
+        .value.toLowerCase()
+        .trim();
+
+    let cards = document.querySelectorAll(".service-card");
+
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+
+        let text = card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "block";
+            visibleCount++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+document.getElementById("serviceSearch")
+    .addEventListener("input", searchServices);
+
+</script>
+
+</body>
+</html>

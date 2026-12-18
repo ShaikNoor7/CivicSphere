@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CivicSphere</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+
+                <div class="logo-icon">C</div>
+
+                <div>
+                    <h2>CivicSphere</h2>
+                    <span>Citizen Services Portal</span>
+                </div>
+
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-complaint.html">Submit Complaint</a>
+                <a href="track-complaint.html">Track Complaint</a>
+            </nav>
+
+            <a href="dashboard.html" class="profile-btn">My Account</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span>/</span>
+            <span>My Profile</span>
+        </div>
+
+
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">ACCOUNT MANAGEMENT</span>
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage your personal information and keep your
+                    citizen account details up to date.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE LAYOUT -->
+        <section class="profile-layout">
+
+
+            <!-- LEFT PROFILE CARD -->
+            <div class="profile-sidebar">
+
+                <div class="profile-card">
+
+                    <div class="avatar" id="avatar">
+                        --
+                    </div>
+
+                    <h2 id="profileName">Loading...</h2>
+
+                    <p id="profileEmail">Loading...</p>
+
+                    <span class="account-badge">
+                        ✓ Registered Citizen
+                    </span>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-meta">
+
+                        <div>
+                            <span>Citizen ID</span>
+                            <strong id="citizenId">Loading...</strong>
+                        </div>
+
+                        <div>
+                            <span>Account Type</span>
+                            <strong>Citizen</strong>
+                        </div>
+
+                        <div>
+                            <span>Account Status</span>
+                            <strong class="active-status">Active</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT INFORMATION -->
+                <div class="security-card">
+
+                    <div class="security-icon">✓</div>
+
+                    <h3>Account Information</h3>
+
+                    <p>
+                        Keep your contact information accurate so
+                        you can receive important complaint updates.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PROFILE CONTENT -->
+            <div class="profile-content">
+
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="eyebrow">PERSONAL DETAILS</span>
+                            <h2>Personal Information</h2>
+                        </div>
+
+                        <button type="button"
+                            id="editButton"
+                            class="edit-btn"
+                            disabled>
+                            ✎ Edit Profile
+                        </button>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label for="fullName">Full Name</label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    maxlength="80"
+                                    autocomplete="name"
+                                    disabled
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="email">Email Address</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    disabled
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="mobile">Mobile Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="mobile"
+                                    maxlength="10"
+                                    inputmode="numeric"
+                                    pattern="[6-9][0-9]{9}"
+                                    autocomplete="tel"
+                                    disabled
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="city">City</label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    maxlength="60"
+                                    disabled
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group full-width">
+
+                                <label for="address">House / Street Address</label>
+
+                                <textarea
+                                    id="address"
+                                    rows="3"
+                                    maxlength="250"
+                                    disabled
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="pincode">PIN Code</label>
+
+                                <input
+                                    type="text"
+                                    id="pincode"
+                                    maxlength="6"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{6}"
+                                    disabled
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="country">Country</label>
+
+                                <input
+                                    type="text"
+                                    id="country"
+                                    value="India"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- FORM BUTTONS -->
+                        <div class="form-actions" id="formActions">
+
+                            <button type="submit"
+                                class="save-btn"
+                                id="saveButton">
+                                Save Changes
+                            </button>
+
+                            <button type="button"
+                                id="cancelButton"
+                                class="cancel-btn">
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- SUCCESS MESSAGE -->
+                    <div id="successMessage"
+                        class="success-message"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+                    <div id="errorMessage"
+                        class="error-message"
+                        role="alert"
+                        aria-live="assertive">
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT DETAILS -->
+                <div class="content-card account-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="eyebrow">ACCOUNT OVERVIEW</span>
+                            <h2>Account Details</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="account-grid">
+
+                        <div class="account-item">
+                            <span>Account Type</span>
+                            <strong>Citizen Account</strong>
+                        </div>
+
+                        <div class="account-item">
+                            <span>Citizen Database ID</span>
+                            <strong id="databaseId">Loading...</strong>
+                        </div>
+
+                        <div class="account-item">
+                            <span>Verification Status</span>
+                            <strong class="verified">✓ Registered</strong>
+                        </div>
+
+                        <div class="account-item">
+                            <span>Portal</span>
+                            <strong>CivicSphere</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="account-note">
+                        Registration date is not currently stored in your citizen database.
+                    </p>
+
+                </div>
+
+
+                <!-- BOTTOM BUTTON -->
+                <div class="bottom-actions">
+
+                    <a href="dashboard.html" class="back-btn">
+                        ← Back to Dashboard
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>CivicSphere</h2>
+
+                <p>
+                    Building better communities through citizen participation.
+                </p>
+            </div>
+
+            <p>© 2026 CivicSphere. All rights reserved.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint | CivicSphere</title>
+
+    <link rel="stylesheet" href="submit-complaint.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            visibility: hidden;
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Image upload enhancements */
+
+        .upload-box.drag-over {
+            border: 2px dashed #1769AA;
+            background: #edf6ff;
+        }
+
+        .file-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .file-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #dce5ed;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .file-preview {
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .file-details {
+            padding: 9px;
+        }
+
+        .file-name {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .file-size {
+            display: block;
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 25px;
+            height: 25px;
+            border: none;
+            border-radius: 50%;
+            background: #dc3545;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .upload-info {
+            margin-top: 12px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .upload-error {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .upload-count {
+            color: #1769AA;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="dashboard.html" class="brand">
+
+            <div class="brand-logo">C</div>
+
+            <div class="brand-info">
+                <h2>CivicSphere</h2>
+                <span>Citizen Service Portal</span>
+            </div>
+
+        </a>
+
+        <div class="navbar-right">
+
+            <a href="dashboard.html" class="dashboard-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="profile-avatar" id="profileInitials">SN</div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <div class="breadcrumb">
+                    <a href="dashboard.html">Dashboard</a>
+                    <span>/</span>
+                    <span>Submit Complaint</span>
+                </div>
+
+                <span class="page-label">CITIZEN SERVICES</span>
+
+                <h1>Submit a Complaint</h1>
+
+                <p>
+                    Help us improve your community by reporting civic issues.
+                    Provide accurate details so the concerned department
+                    can take appropriate action.
+                </p>
+
+            </div>
+
+            <div class="intro-icon">
+                ✦
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION NOTICE -->
+
+        <section class="notice-box">
+
+            <div class="notice-icon">i</div>
+
+            <div>
+                <h4>Before submitting your complaint</h4>
+
+                <p>
+                    Please provide accurate information and select the
+                    appropriate department. You can use your complaint
+                    reference number to track its progress later.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FORM LAYOUT -->
+
+        <div class="form-layout">
+
+            <!-- LEFT FORM -->
+
+            <section class="form-card">
+
+                <div class="form-card-heading">
+
+                    <div>
+                        <h2>Complaint Information</h2>
+                        <p>Fields marked with * are mandatory.</p>
+                    </div>
+
+                    <span class="required-label">Required fields *</span>
+
+                </div>
+
+
+                <form id="complaintForm">
+
+                    <!-- SECTION 1 -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-number">01</div>
+
+                            <div>
+                                <h3>Issue Details</h3>
+                                <p>Tell us about the civic issue.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="category">
+                                Complaint Category <span>*</span>
+                            </label>
+
+                            <select id="category" name="category" required>
+
+                                <option value="">Select complaint category</option>
+
+                                <option value="Roads">Roads & Infrastructure</option>
+                                <option value="Water">Water Supply</option>
+                                <option value="Sanitation">Garbage & Sanitation</option>
+                                <option value="Drainage">Drainage & Sewage</option>
+                                <option value="Electricity">Street Lights & Electricity</option>
+                                <option value="Public Health">Public Health</option>
+                                <option value="Public Safety">Public Safety</option>
+                                <option value="Other">Other Civic Issues</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="department">
+                                Concerned Department <span>*</span>
+                            </label>
+
+                            <select id="department" name="department" required>
+
+                                <option value="">Select department</option>
+
+                                <option value="Municipal Corporation">Municipal Corporation</option>
+                                <option value="Roads Department">Roads Department</option>
+                                <option value="Water Department">Water Supply Department</option>
+                                <option value="Sanitation Department">Sanitation Department</option>
+                                <option value="Electricity Department">Electricity Department</option>
+                                <option value="Public Health Department">Public Health Department</option>
+                                <option value="Other Department">Other Department</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="subject">
+                                Complaint Subject <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="Example: Damaged road near main street"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="description">
+                                Detailed Description <span>*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="6"
+                                maxlength="1000"
+                                placeholder="Explain the issue, when you noticed it and how it affects the community..."
+                                required
+                            ></textarea>
+
+                            <div class="textarea-footer">
+                                <span>Provide as much useful detail as possible.</span>
+                                <span id="charCount">0 / 1000</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="priority">
+                                Issue Priority <span>*</span>
+                            </label>
+
+                            <select id="priority" name="priority" required>
+
+                                <option value="">Select priority</option>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+
+                            </select>
+
+                            <small>
+                                Choose the priority based on the impact of the issue.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SECTION 2 -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-number">02</div>
+
+                            <div>
+                                <h3>Location Information</h3>
+                                <p>Where is the problem located?</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="address">
+                                Street / House Address <span>*</span>
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                placeholder="Enter the street name, area or complete address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="city">
+                                    City <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    placeholder="Enter city"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="pincode">
+                                    PIN Code <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="pincode"
+                                    name="pincode"
+                                    placeholder="6-digit PIN code"
+                                    inputmode="numeric"
+                                    pattern="[0-9]{6}"
+                                    maxlength="6"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="landmark">
+                                Nearby Landmark
+                            </label>
+
+                            <input
+                                type="text"
+                                id="landmark"
+                                name="landmark"
+                                placeholder="Example: Near Government Hospital"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SECTION 3: IMAGE UPLOAD -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-number">03</div>
+
+                            <div>
+                                <h3>Supporting Photographs</h3>
+                                <p>Upload photographs related to the issue.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="upload-box" id="uploadBox">
+
+                            <input
+                                type="file"
+                                id="evidence"
+                                name="images"
+                                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                multiple
+                            >
+
+                            <label for="evidence" class="upload-label">
+
+                                <div class="upload-icon">↑</div>
+
+                                <h4>Upload Supporting Images</h4>
+
+                                <p>
+                                    Drag and drop files here or
+                                    <span>browse files</span>
+                                </p>
+
+                                <small>
+                                    JPG, JPEG, PNG and WEBP formats.
+                                    Maximum 5 MB per image.
+                                </small>
+
+                            </label>
+
+                        </div>
+
+
+                        <div id="fileList" class="file-list"></div>
+
+                        <div id="uploadCount" class="upload-count"></div>
+
+                        <div class="upload-info">
+                            You can upload up to 5 images. Each image must be 5 MB or smaller.
+                            Uploading images is optional.
+                        </div>
+
+                        <div id="uploadError" class="upload-error"></div>
+
+                    </div>
+
+
+                    <!-- DECLARATION -->
+
+                    <div class="declaration">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="declaration"
+                                required
+                            >
+
+                            <span>
+                                I confirm that the information provided above
+                                is accurate to the best of my knowledge.
+                                I understand that the concerned department
+                                may contact me regarding this complaint.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="form-buttons">
+
+                        <button type="reset" class="reset-button">
+                            Reset Form
+                        </button>
+
+                        <button type="submit" class="submit-button">
+                            Submit Complaint
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+
+                    <div id="formMessage" class="form-message"></div>
+
+                </form>
+
+            </section>
+
+
+            <!-- RIGHT INFORMATION PANEL -->
+
+            <aside class="right-panel">
+
+                <!-- PROCESS CARD -->
+
+                <div class="side-card process-card">
+
+                    <h3>How It Works</h3>
+
+                    <p class="side-description">
+                        Your complaint follows a simple process.
+                    </p>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number">01</div>
+
+                        <div>
+                            <h4>Complaint Submitted</h4>
+                            <p>Your request is received by the portal.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-line"></div>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number">02</div>
+
+                        <div>
+                            <h4>Department Assigned</h4>
+                            <p>The complaint is forwarded to the concerned department.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-line"></div>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number">03</div>
+
+                        <div>
+                            <h4>Issue Under Review</h4>
+                            <p>The department reviews and works on the issue.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="process-line"></div>
+
+
+                    <div class="process-item">
+
+                        <div class="process-number completed">✓</div>
+
+                        <div>
+                            <h4>Complaint Resolved</h4>
+                            <p>You can check the final resolution status.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IMPORTANT INFORMATION -->
+
+                <div class="side-card guidelines-card">
+
+                    <div class="guidelines-icon">✦</div>
+
+                    <h3>Submission Guidelines</h3>
+
+                    <ul>
+
+                        <li>Provide a clear description of the issue.</li>
+                        <li>Select the correct complaint category.</li>
+                        <li>Mention the exact location.</li>
+                        <li>Attach relevant photographs if available.</li>
+                        <li>Avoid submitting duplicate complaints.</li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- SUPPORT CARD -->
+
+                <div class="support-banner">
+
+                    <div class="support-icon">?</div>
+
+                    <h3>Need Help?</h3>
+
+                    <p>
+                        If you need assistance with submitting your complaint,
+                        contact the citizen support team.
+                    </p>
+
+                    <a href="#">Contact Support →</a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>© 2026 CivicSphere. All rights reserved.</p>
+
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="dashboard.html">Dashboard</a>
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8080";
+
+        // ==========================================
+        // 1. VERIFY CITIZEN SESSION
+        // ==========================================
+
+        async function verifyCitizenSession() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/auth/status",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    window.location.replace("login.html");
+                    return false;
+                }
+
+                const data = await response.json();
+
+                if (!data.authenticated ||
+                    data.role !== "ROLE_CITIZEN") {
+
+                    window.location.replace("login.html");
+                    return false;
+                }
+
+                const profileResponse = await fetch(
+                    API_URL + "/api/auth/profile",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!profileResponse.ok) {
+                    throw new Error("Unable to retrieve citizen profile");
+                }
+
+                const profile = await profileResponse.json();
+
+                const nameParts = profile.fullName.trim().split(/\s+/);
+
+                const initials = nameParts.length > 1
+                    ? nameParts[0][0] + nameParts[nameParts.length - 1][0]
+                    : nameParts[0].substring(0, 2);
+
+                document.getElementById("profileInitials").textContent =
+                    initials.toUpperCase();
+
+                document.body.style.visibility = "visible";
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Session verification error:", error);
+
+                window.location.replace("login.html");
+
+                return false;
+            }
+        }
+
+
+        // ==========================================
+        // 2. DESCRIPTION CHARACTER COUNTER
+        // ==========================================
+
+        const description =
+            document.getElementById("description");
+
+        const charCount =
+            document.getElementById("charCount");
+
+        description.addEventListener("input", function() {
+
+            charCount.textContent =
+                description.value.length + " / 1000";
+
+        });
+
+
+        // ==========================================
+        // 3. IMAGE UPLOAD ELEMENTS
+        // ==========================================
+
+        const evidence =
+            document.getElementById("evidence");
+
+        const fileList =
+            document.getElementById("fileList");
+
+        const uploadBox =
+            document.getElementById("uploadBox");
+
+        const uploadCount =
+            document.getElementById("uploadCount");
+
+        const uploadError =
+            document.getElementById("uploadError");
+
+        const MAX_IMAGES = 5;
+
+        const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+        const ALLOWED_TYPES = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        // Store selected images separately.
+
+        let selectedImages = [];
+
+
+        // ==========================================
+        // 4. VALIDATE IMAGE
+        // ==========================================
+
+        function validateImage(file) {
+
+            if (!ALLOWED_TYPES.includes(file.type)) {
+
+                return file.name +
+                    ": Only JPG, JPEG, PNG and WEBP are allowed.";
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                return file.name +
+                    ": Image must be 5 MB or smaller.";
+            }
+
+            if (file.size === 0) {
+
+                return file.name + ": Empty files are not allowed.";
+            }
+
+            return null;
+        }
+
+
+        // ==========================================
+        // 5. ADD SELECTED IMAGES
+        // ==========================================
+
+        function addImages(files) {
+
+            uploadError.textContent = "";
+
+            const incomingFiles = Array.from(files);
+
+            for (const file of incomingFiles) {
+
+                if (selectedImages.length >= MAX_IMAGES) {
+
+                    uploadError.textContent =
+                        "You can upload a maximum of 5 images.";
+
+                    break;
+                }
+
+                const error = validateImage(file);
+
+                if (error) {
+
+                    uploadError.textContent = error;
+                    continue;
+                }
+
+                // Avoid adding the same file twice.
+
+                const duplicate = selectedImages.some(function(existing) {
+
+                    return existing.name === file.name &&
+                        existing.size === file.size &&
+                        existing.lastModified === file.lastModified;
+
+                });
+
+                if (duplicate) {
+                    continue;
+                }
+
+                selectedImages.push(file);
+            }
+
+            updateImageInput();
+
+            renderImagePreviews();
+        }
+
+
+        // ==========================================
+        // 6. SYNCHRONIZE FILE INPUT
+        // ==========================================
+
+        function updateImageInput() {
+
+            const dataTransfer = new DataTransfer();
+
+            selectedImages.forEach(function(file) {
+
+                dataTransfer.items.add(file);
+
+            });
+
+            evidence.files = dataTransfer.files;
+        }
+
+
+        // ==========================================
+        // 7. DISPLAY IMAGE PREVIEWS
+        // ==========================================
+
+        function renderImagePreviews() {
+
+            fileList.innerHTML = "";
+
+            selectedImages.forEach(function(file, index) {
+
+                const item = document.createElement("div");
+
+                item.className = "file-item";
+
+
+                const image = document.createElement("img");
+
+                image.className = "file-preview";
+
+                image.alt = "Selected complaint image";
+
+                const imageURL = URL.createObjectURL(file);
+
+                image.src = imageURL;
+
+                image.onload = function() {
+
+                    URL.revokeObjectURL(imageURL);
+
+                };
+
+
+                const details = document.createElement("div");
+
+                details.className = "file-details";
+
+
+                const name = document.createElement("span");
+
+                name.className = "file-name";
+
+                name.textContent = file.name;
+
+
+                const size = document.createElement("small");
+
+                size.className = "file-size";
+
+                size.textContent =
+                    (file.size / 1024).toFixed(1) + " KB";
+
+
+                const removeButton = document.createElement("button");
+
+                removeButton.type = "button";
+
+                removeButton.className = "remove-image";
+
+                removeButton.textContent = "×";
+
+                removeButton.title = "Remove image";
+
+                removeButton.setAttribute(
+                    "aria-label",
+                    "Remove " + file.name
+                );
+
+                removeButton.addEventListener("click", function() {
+
+                    removeImage(index);
+
+                });
+
+
+                details.appendChild(name);
+
+                details.appendChild(size);
+
+                item.appendChild(image);
+
+                item.appendChild(details);
+
+                item.appendChild(removeButton);
+
+                fileList.appendChild(item);
+
+            });
+
+
+            uploadCount.textContent =
+                selectedImages.length + " / " + MAX_IMAGES +
+                " images selected";
+        }
+
+
+        // ==========================================
+        // 8. REMOVE IMAGE
+        // ==========================================
+
+        function removeImage(index) {
+
+            selectedImages.splice(index, 1);
+
+            updateImageInput();
+
+            renderImagePreviews();
+
+            uploadError.textContent = "";
+        }
+
+
+        // ==========================================
+        // 9. FILE INPUT CHANGE
+        // ==========================================
+
+        evidence.addEventListener("change", function() {
+
+            addImages(evidence.files);
+
+        });
+
+
+        // ==========================================
+        // 10. DRAG AND DROP
+        // ==========================================
+
+        uploadBox.addEventListener("dragover", function(event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.add("drag-over");
+
+        });
+
+
+        uploadBox.addEventListener("dragleave", function() {
+
+            uploadBox.classList.remove("drag-over");
+
+        });
+
+
+        uploadBox.addEventListener("drop", function(event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.remove("drag-over");
+
+            if (event.dataTransfer.files.length > 0) {
+
+                addImages(event.dataTransfer.files);
+
+            }
+
+        });
+
+
+        // ==========================================
+        // 11. COMPLAINT FORM SUBMISSION
+        // ==========================================
+
+        const complaintForm =
+            document.getElementById("complaintForm");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+        const submitButton =
+            complaintForm.querySelector(".submit-button");
+
+
+        complaintForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!complaintForm.checkValidity()) {
+
+                complaintForm.reportValidity();
+
+                return;
+            }
+
+            if (selectedImages.length > MAX_IMAGES) {
+
+                uploadError.textContent =
+                    "You can upload a maximum of 5 images.";
+
+                return;
+            }
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Submitting...";
+
+            formMessage.textContent = "";
+
+            formMessage.className = "form-message";
+
+
+            try {
+
+                // ==================================
+                // STEP 1: GET CSRF TOKEN
+                // ==================================
+
+                const csrfResponse = await fetch(
+                    API_URL + "/api/csrf",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!csrfResponse.ok) {
+
+                    throw new Error(
+                        "Unable to retrieve security token. Please login again."
+                    );
+                }
+
+                const csrf = await csrfResponse.json();
+
+
+                // ==================================
+                // STEP 2: CREATE MULTIPART FORM DATA
+                // ==================================
+
+                const formData = new FormData();
+
+                formData.append(
+                    "subject",
+                    document.getElementById("subject").value.trim()
+                );
+
+                formData.append(
+                    "description",
+                    document.getElementById("description").value.trim()
+                );
+
+                formData.append(
+                    "category",
+                    document.getElementById("category").value
+                );
+
+                formData.append(
+                    "department",
+                    document.getElementById("department").value
+                );
+
+                formData.append(
+                    "priority",
+                    document.getElementById("priority").value.toUpperCase()
+                );
+
+                formData.append(
+                    "address",
+                    document.getElementById("address").value.trim()
+                );
+
+                formData.append(
+                    "city",
+                    document.getElementById("city").value.trim()
+                );
+
+                formData.append(
+                    "pincode",
+                    document.getElementById("pincode").value.trim()
+                );
+
+                formData.append(
+                    "landmark",
+                    document.getElementById("landmark").value.trim()
+                );
+
+
+                // ==================================
+                // STEP 3: ATTACH IMAGES
+                // ==================================
+
+                selectedImages.forEach(function(file) {
+
+                    formData.append("images", file);
+
+                });
+
+
+                // ==================================
+                // STEP 4: SEND TO SPRING BOOT
+                // ==================================
+
+                const response = await fetch(
+                    API_URL + "/api/complaints/submit",
+                    {
+                        method: "POST",
+
+                        credentials: "include",
+
+                        headers: {
+                            [csrf.headerName]: csrf.token
+                        },
+
+                        body: formData
+                    }
+                );
+
+
+                const result = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message ||
+                        "Complaint submission failed."
+                    );
+                }
+
+
+                // ==================================
+                // STEP 5: SUCCESS MESSAGE
+                // ==================================
+
+                formMessage.textContent =
+                    result.message +
+                    " Your Complaint ID is: " +
+                    result.complaintId +
+                    ". Status: " +
+                    result.status;
+
+                formMessage.className = "form-message success";
+
+
+                // ==================================
+                // STEP 6: RESET FORM
+                // ==================================
+
+                complaintForm.reset();
+
+                selectedImages = [];
+
+                updateImageInput();
+
+                renderImagePreviews();
+
+                charCount.textContent = "0 / 1000";
+
+                uploadError.textContent = "";
+
+
+                console.log("Complaint submitted:", result);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Complaint submission error:",
+                    error
+                );
+
+                formMessage.textContent = error.message;
+
+                formMessage.className = "form-message error";
+
+            } finally {
+
+                submitButton.disabled = false;
+
+                submitButton.innerHTML =
+                    'Submit Complaint <span>→</span>';
+
+            }
+
+        });
+
+
+        // ==========================================
+        // 12. RESET FORM
+        // ==========================================
+
+        complaintForm.addEventListener("reset", function() {
+
+            setTimeout(function() {
+
+                selectedImages = [];
+
+                updateImageInput();
+
+                renderImagePreviews();
+
+                charCount.textContent = "0 / 1000";
+
+                uploadError.textContent = "";
+
+                formMessage.textContent = "";
+
+                formMessage.className = "form-message";
+
+            }, 0);
+
+        });
+
+
+        // ==========================================
+        // 13. INITIALIZE PAGE
+        // ==========================================
+
+        verifyCitizenSession();
+
+    </script>
+
+</body>
+
+</html>

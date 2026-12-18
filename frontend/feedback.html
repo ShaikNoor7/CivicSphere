@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Feedback | CivicSphere</title>
+
+    <link rel="stylesheet" href="feedback.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        <div class="brand-icon">C</div>
+
+        <div>
+            <h2>CivicSphere</h2>
+            <span>Better Communities Together</span>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="help-support.html">Help & Support</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Citizen Feedback</span>
+        </div>
+
+        <span class="hero-label">YOUR VOICE MATTERS</span>
+
+        <h1>Help Us Build a <span>Better Civic Experience.</span></h1>
+
+        <p>
+            Your opinions help us understand what is working
+            and where we can improve. Share your experience
+            with CivicSphere.
+        </p>
+
+        <div class="hero-badge">
+            <span></span>
+            Every suggestion makes a difference
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="feedback-icon">★</div>
+        <div class="floating-note">Your feedback matters!</div>
+    </div>
+
+</section>
+
+
+<!-- MAIN -->
+<main class="main-container">
+
+    <div class="section-heading">
+        <span>WE VALUE YOUR OPINION</span>
+        <h2>Share Your Feedback</h2>
+        <p>Tell us about your experience using our platform.</p>
+    </div>
+
+
+    <div class="feedback-layout">
+
+        <!-- LEFT INFORMATION -->
+        <aside class="feedback-info">
+
+            <div class="info-card">
+                <div class="info-icon">💡</div>
+
+                <h3>Share Ideas</h3>
+
+                <p>
+                    Tell us how we can improve CivicSphere
+                    and make public services easier to access.
+                </p>
+            </div>
+
+
+            <div class="info-card">
+                <div class="info-icon">⭐</div>
+
+                <h3>Rate Your Experience</h3>
+
+                <p>
+                    Let us know how satisfied you are
+                    with the platform.
+                </p>
+            </div>
+
+
+            <div class="info-card">
+                <div class="info-icon">🤝</div>
+
+                <h3>Make an Impact</h3>
+
+                <p>
+                    Your suggestions can help shape
+                    future platform improvements.
+                </p>
+            </div>
+
+
+            <div class="feedback-note">
+                <h3>Thank you for participating!</h3>
+
+                <p>
+                    We appreciate the time you take
+                    to share your thoughts.
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- FEEDBACK FORM -->
+        <section class="feedback-form-card">
+
+            <div class="form-header">
+
+                <div>
+                    <span>FEEDBACK FORM</span>
+                    <h2>How was your experience?</h2>
+                    <p>Your feedback helps us improve our services.</p>
+                </div>
+
+                <div class="form-icon">✎</div>
+
+            </div>
+
+
+            <form id="feedbackForm">
+
+                <!-- NAME -->
+                <div class="form-group">
+
+                    <label for="name">Full Name <span>*</span></label>
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Enter your name"
+                           required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">Email Address <span>*</span></label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           required>
+
+                </div>
+
+
+                <!-- FEEDBACK CATEGORY -->
+                <div class="form-group">
+
+                    <label for="feedbackType">Feedback Category <span>*</span></label>
+
+                    <select id="feedbackType" required>
+
+                        <option value="">Select a category</option>
+                        <option>Website Experience</option>
+                        <option>Complaint Management</option>
+                        <option>Navigation & Design</option>
+                        <option>Account & Registration</option>
+                        <option>Technical Issues</option>
+                        <option>Suggestions</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STAR RATING -->
+                <div class="form-group">
+
+                    <label>Rate Your Experience <span>*</span></label>
+
+                    <div class="rating-container">
+
+                        <div class="stars" id="stars">
+
+                            <button type="button" data-rating="1">★</button>
+                            <button type="button" data-rating="2">★</button>
+                            <button type="button" data-rating="3">★</button>
+                            <button type="button" data-rating="4">★</button>
+                            <button type="button" data-rating="5">★</button>
+
+                        </div>
+
+                        <span id="ratingText">Select your rating</span>
+
+                    </div>
+
+                    <input type="hidden" id="rating" required>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div class="form-group">
+
+                    <label for="comments">Your Feedback <span>*</span></label>
+
+                    <textarea id="comments"
+                              rows="6"
+                              maxlength="500"
+                              placeholder="Share your experience or suggestions..."
+                              required></textarea>
+
+                    <div class="character-count">
+                        <span id="charCount">0</span>/500 characters
+                    </div>
+
+                </div>
+
+
+                <!-- RECOMMENDATION -->
+                <div class="form-group">
+
+                    <label>Would you recommend CivicSphere?</label>
+
+                    <div class="recommend-options">
+
+                        <label>
+                            <input type="radio" name="recommend" value="Yes">
+                            <span>Yes</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recommend" value="Maybe">
+                            <span>Maybe</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recommend" value="No">
+                            <span>No</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONSENT -->
+                <label class="checkbox-label">
+
+                    <input type="checkbox" id="consent" required>
+
+                    <span>
+                        I agree to the
+                        <a href="privacy-policy.html">Privacy Policy</a>
+                        and consent to the use of my feedback
+                        for platform improvement.
+                    </span>
+
+                </label>
+
+
+                <!-- BUTTON -->
+                <button type="submit" class="submit-btn">
+                    Submit Feedback <span>→</span>
+                </button>
+
+
+                <!-- SUCCESS -->
+                <div id="successMessage" class="success-message">
+
+                    <div class="success-icon">✓</div>
+
+                    <div>
+                        <h3>Thank you for your feedback!</h3>
+                        <p>Your feedback passed frontend validation.</p>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOTTOM BANNER -->
+    <section class="bottom-banner">
+
+        <div>
+            <span>TOGETHER WE CAN DO MORE</span>
+
+            <h2>Your feedback is the first step toward improvement.</h2>
+
+            <p>
+                Help us create a more responsive and
+                citizen-friendly platform.
+            </p>
+        </div>
+
+        <a href="contact.html">Contact Us →</a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>CivicSphere</h2>
+                <p>Building better communities through citizen participation.</p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="about.html">About</a>
+            <a href="help-support.html">Help & Support</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms & Conditions</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CivicSphere. All rights reserved.
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // STAR RATING
+
+    const starButtons = document.querySelectorAll("#stars button");
+
+    const ratingInput = document.getElementById("rating");
+
+    const ratingText = document.getElementById("ratingText");
+
+    let selectedRating = 0;
+
+    const ratingMessages = {
+        1: "Poor",
+        2: "Fair",
+        3: "Good",
+        4: "Very Good",
+        5: "Excellent"
+    };
+
+
+    starButtons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            selectedRating = Number(this.dataset.rating);
+
+            ratingInput.value = selectedRating;
+
+            starButtons.forEach(star => {
+
+                const value = Number(star.dataset.rating);
+
+                star.classList.toggle("selected", value <= selectedRating);
+
+            });
+
+            ratingText.textContent = ratingMessages[selectedRating];
+
+        });
+
+    });
+
+
+    // CHARACTER COUNTER
+
+    const comments = document.getElementById("comments");
+
+    const charCount = document.getElementById("charCount");
+
+    comments.addEventListener("input", function() {
+
+        charCount.textContent = comments.value.length;
+
+    });
+
+
+    // FORM SUBMISSION
+
+    const form = document.getElementById("feedbackForm");
+
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+
+            form.reportValidity();
+
+            return;
+
+        }
+
+        if (selectedRating === 0) {
+
+            alert("Please select a star rating.");
+
+            return;
+
+        }
+
+        successMessage.style.display = "flex";
+
+        form.reset();
+
+        selectedRating = 0;
+
+        ratingInput.value = "";
+
+        ratingText.textContent = "Select your rating";
+
+        starButtons.forEach(star => {
+            star.classList.remove("selected");
+        });
+
+        charCount.textContent = "0";
+
+    });
+
+</script>
+
+</body>
+</html>

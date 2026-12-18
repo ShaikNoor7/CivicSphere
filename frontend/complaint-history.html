@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint History | CivicSphere</title>
+
+    <link rel="stylesheet" href="complaint-history.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body style="visibility: hidden;">
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="dashboard.html" class="brand">
+
+            <div class="brand-logo">C</div>
+
+            <div class="brand-info">
+                <h2>CivicSphere</h2>
+                <span>Citizen Service Portal</span>
+            </div>
+
+        </a>
+
+        <div class="navbar-right">
+
+            <a href="dashboard.html" class="dashboard-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="profile-avatar" id="profileInitials">
+                --
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <div>
+
+                <div class="breadcrumb">
+                    <a href="dashboard.html">Dashboard</a>
+                    <span>/</span>
+                    <span>Complaint History</span>
+                </div>
+
+                <span class="page-label">
+                    CITIZEN SERVICES
+                </span>
+
+                <h1>Complaint History</h1>
+
+                <p>
+                    View and monitor all your submitted complaints.
+                    Track their current status and review the details
+                    of each complaint through your citizen portal.
+                </p>
+
+            </div>
+
+            <div class="intro-icon">
+                ☷
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION NOTICE -->
+
+        <section class="notice-box">
+
+            <div class="notice-icon">i</div>
+
+            <div>
+
+                <h4>Track Your Complaints</h4>
+
+                <p>
+                    Your submitted complaints are listed below.
+                    You can check their current status and view
+                    additional information at any time.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Complaints</span>
+                    <div class="stat-icon total-icon">☷</div>
+                </div>
+
+                <h2 id="totalCount">0</h2>
+
+                <p>All submitted complaints</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Pending</span>
+                    <div class="stat-icon pending-icon">◷</div>
+                </div>
+
+                <h2 id="pendingCount">0</h2>
+
+                <p>Awaiting department action</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">In Progress</span>
+                    <div class="stat-icon progress-icon">↻</div>
+                </div>
+
+                <h2 id="progressCount">0</h2>
+
+                <p>Currently being addressed</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Resolved</span>
+                    <div class="stat-icon resolved-icon">✓</div>
+                </div>
+
+                <h2 id="resolvedCount">0</h2>
+
+                <p>Successfully resolved</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Rejected</span>
+                    <div class="stat-icon rejected-icon">!</div>
+                </div>
+
+                <h2 id="rejectedCount">0</h2>
+
+                <p>Complaints marked rejected</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPLAINT HISTORY -->
+
+        <section class="content-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <span class="section-label">RECORDS</span>
+
+                    <h2>My Complaints</h2>
+
+                    <p>
+                        A complete record of your submitted complaints.
+                    </p>
+                </div>
+
+                <a href="submit-complaint.html" class="primary-button">
+                    + Submit New Complaint
+                </a>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="filter-section">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input type="text"
+                        id="searchInput"
+                        placeholder="Search by complaint title or ID...">
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <label for="statusFilter">Status:</label>
+
+                    <select id="statusFilter">
+
+                        <option value="ALL">All Status</option>
+
+                        <option value="PENDING">Pending</option>
+
+                        <option value="IN_PROGRESS">In Progress</option>
+
+                        <option value="RESOLVED">Resolved</option>
+
+                        <option value="REJECTED">Rejected</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-box">
+
+                    <label for="categoryFilter">Category:</label>
+
+                    <select id="categoryFilter">
+
+                        <option value="ALL">All Categories</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>COMPLAINT ID</th>
+                            <th>SUBJECT</th>
+                            <th>CATEGORY</th>
+                            <th>SUBMITTED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="complaintTableBody">
+
+                        <tr>
+                            <td colspan="6" class="loading-message">
+                                Loading your complaints...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TABLE FOOTER -->
+
+            <div class="table-footer">
+
+                <span id="recordCount">
+                    Showing 0 complaints
+                </span>
+
+                <span class="secure-label">
+                    ✓ Secure Citizen Records
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT BANNER -->
+
+        <section class="support-banner">
+
+            <div class="support-icon">?</div>
+
+            <div class="support-content">
+
+                <h3>Need Assistance?</h3>
+
+                <p>
+                    If you have questions regarding your complaints,
+                    please contact the citizen support team.
+                </p>
+
+            </div>
+
+            <a href="dashboard.html">
+                Return to Dashboard →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>
+                © 2026 CivicSphere. Citizen Service Portal.
+            </p>
+
+            <div>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="submit-complaint.html">Submit Complaint</a>
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- COMPLAINT DETAILS MODAL -->
+
+    <div class="modal-overlay" id="complaintModal">
+
+        <div class="complaint-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        COMPLAINT DETAILS
+                    </span>
+
+                    <h2>Complaint Information</h2>
+
+                </div>
+
+                <button class="modal-close" id="closeModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="modal-status-row">
+
+                    <div>
+                        <span class="detail-label">Complaint ID</span>
+                        <h3 id="modalComplaintId">#--</h3>
+                    </div>
+
+                    <span class="status-badge" id="modalStatus">
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <!-- REJECTION REASON -->
+
+                <div class="rejection-reason-box"
+                    id="rejectionReasonSection"
+                    hidden>
+
+                    <div class="rejection-reason-heading">
+
+                        <span class="rejection-icon">!</span>
+
+                        <span>Complaint Rejected</span>
+
+                    </div>
+
+                    <span class="detail-label">
+                        Reason provided by the administration
+                    </span>
+
+                    <p id="modalRejectionReason">--</p>
+
+                </div>
+
+
+                <div class="modal-divider"></div>
+
+
+                <div class="detail-group">
+
+                    <span class="detail-label">Complaint Subject</span>
+
+                    <h3 id="modalTitle">--</h3>
+
+                </div>
+
+
+                <div class="detail-group">
+
+                    <span class="detail-label">Description</span>
+
+                    <p id="modalDescription">--</p>
+
+                </div>
+
+
+                <div class="modal-divider"></div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-group">
+                        <span class="detail-label">Category</span>
+                        <p id="modalCategory">--</p>
+                    </div>
+
+                    <div class="detail-group">
+                        <span class="detail-label">Department</span>
+                        <p id="modalDepartment">--</p>
+                    </div>
+
+                    <div class="detail-group">
+                        <span class="detail-label">Priority</span>
+                        <p id="modalPriority">--</p>
+                    </div>
+
+                    <div class="detail-group">
+                        <span class="detail-label">Submitted Date</span>
+                        <p id="modalDate">--</p>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-divider"></div>
+
+
+                <div class="detail-group">
+
+                    <span class="detail-label">Address</span>
+                    <p id="modalAddress">--</p>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-group">
+                        <span class="detail-label">City</span>
+                        <p id="modalCity">--</p>
+                    </div>
+
+                    <div class="detail-group">
+                        <span class="detail-label">Pincode</span>
+                        <p id="modalPincode">--</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="modal-done" id="doneModal">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8080";
+
+        let complaints = [];
+
+
+        // ==========================================
+        // VERIFY CITIZEN SESSION
+        // ==========================================
+
+        async function verifyCitizenSession() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/auth/status",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+                const data = await response.json();
+
+                if (!data.authenticated) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+                const role = String(data.role || "").toUpperCase();
+
+                if (!role.includes("CITIZEN")) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+
+                // LOAD PROFILE
+
+                const profileResponse = await fetch(
+                    API_URL + "/api/auth/profile",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!profileResponse.ok) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+                const profile = await profileResponse.json();
+
+                const fullName = profile.fullName || "Citizen";
+
+                const nameParts = fullName.trim().split(/\s+/);
+
+                let initials = nameParts[0].charAt(0).toUpperCase();
+
+                if (nameParts.length > 1) {
+                    initials += nameParts[nameParts.length - 1]
+                        .charAt(0).toUpperCase();
+                }
+
+                document.getElementById("profileInitials")
+                    .textContent = initials;
+
+                document.body.style.visibility = "visible";
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Session verification error:", error);
+
+                window.location.href = "login.html";
+
+                return false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // NORMALIZE STATUS
+        // ==========================================
+
+        function normalizeStatus(status) {
+
+            return String(status || "UNKNOWN")
+                .trim()
+                .toUpperCase()
+                .replace(/[\s-]+/g, "_");
+
+        }
+
+
+        // ==========================================
+        // DISPLAY STATUS
+        // ==========================================
+
+        function displayStatus(status) {
+
+            const normalized = normalizeStatus(status);
+
+            switch (normalized) {
+
+                case "PENDING":
+                    return "Pending";
+
+                case "IN_PROGRESS":
+                case "INPROGRESS":
+                    return "In Progress";
+
+                case "IN_REVIEW":
+                case "UNDER_REVIEW":
+                    return "Under Review";
+
+                case "RESOLVED":
+                case "COMPLETED":
+                    return "Resolved";
+
+                case "REJECTED":
+                    return "Rejected";
+
+                default:
+                    return normalized.replace(/_/g, " ");
+
+            }
+
+        }
+
+
+        // ==========================================
+        // GET STATUS CSS CLASS
+        // ==========================================
+
+        function getStatusClass(status) {
+
+            const normalized = normalizeStatus(status);
+
+            switch (normalized) {
+
+                case "PENDING":
+                    return "pending";
+
+                case "IN_PROGRESS":
+                case "INPROGRESS":
+                case "IN_REVIEW":
+                case "UNDER_REVIEW":
+                    return "in-progress";
+
+                case "RESOLVED":
+                case "COMPLETED":
+                    return "resolved";
+
+                case "REJECTED":
+                    return "rejected";
+
+                default:
+                    return "pending";
+
+            }
+
+        }
+
+
+        // ==========================================
+        // LOAD COMPLAINTS
+        // ==========================================
+
+        async function loadComplaints() {
+
+            const tableBody = document.getElementById(
+                "complaintTableBody"
+            );
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/complaints/my-complaints",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+
+                    if (response.status === 401 ||
+                        response.status === 403) {
+
+                        window.location.href = "login.html";
+                        return;
+
+                    }
+
+                    throw new Error("Unable to load complaints.");
+
+                }
+
+                complaints = await response.json();
+
+                if (!Array.isArray(complaints)) {
+                    complaints = [];
+                }
+
+                // Sort newest complaint first
+
+                complaints.sort(function(a, b) {
+                    return Number(b.id) - Number(a.id);
+                });
+
+                updateStatistics();
+
+                populateCategoryFilter();
+
+                displayComplaints(complaints);
+
+            } catch (error) {
+
+                console.error("Complaint loading error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="error-message">
+                            Unable to load complaints. Please refresh the page.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // UPDATE STATISTICS
+        // ==========================================
+
+        function updateStatistics() {
+
+            let pending = 0;
+            let progress = 0;
+            let resolved = 0;
+            let rejected = 0;
+
+            complaints.forEach(function(complaint) {
+
+                const status = normalizeStatus(complaint.status);
+
+                if (status === "PENDING") {
+
+                    pending++;
+
+                }
+
+                else if (
+                    status === "IN_PROGRESS" ||
+                    status === "INPROGRESS" ||
+                    status === "IN_REVIEW" ||
+                    status === "UNDER_REVIEW"
+                ) {
+
+                    progress++;
+
+                }
+
+                else if (
+                    status === "RESOLVED" ||
+                    status === "COMPLETED"
+                ) {
+
+                    resolved++;
+
+                }
+
+                else if (status === "REJECTED") {
+
+                    rejected++;
+
+                }
+
+            });
+
+
+            document.getElementById("totalCount").textContent =
+                complaints.length;
+
+            document.getElementById("pendingCount").textContent =
+                pending;
+
+            document.getElementById("progressCount").textContent =
+                progress;
+
+            document.getElementById("resolvedCount").textContent =
+                resolved;
+
+            document.getElementById("rejectedCount").textContent =
+                rejected;
+
+        }
+
+
+        // ==========================================
+        // POPULATE CATEGORY FILTER
+        // ==========================================
+
+        function populateCategoryFilter() {
+
+            const categoryFilter =
+                document.getElementById("categoryFilter");
+
+            const categories = [
+                ...new Set(
+                    complaints
+                        .map(c => String(c.category || "").trim())
+                        .filter(category => category !== "")
+                )
+            ];
+
+            categories.sort();
+
+            categoryFilter.innerHTML =
+                '<option value="ALL">All Categories</option>';
+
+            categories.forEach(function(category) {
+
+                const option = document.createElement("option");
+
+                option.value = category;
+
+                option.textContent = category;
+
+                categoryFilter.appendChild(option);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // DISPLAY COMPLAINTS
+        // ==========================================
+
+        function displayComplaints(list) {
+
+            const tableBody = document.getElementById(
+                "complaintTableBody"
+            );
+
+            tableBody.innerHTML = "";
+
+            if (list.length === 0) {
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No complaints found.
+                        </td>
+                    </tr>
+                `;
+
+                document.getElementById("recordCount").textContent =
+                    "Showing 0 complaints";
+
+                return;
+
+            }
+
+
+            list.forEach(function(complaint) {
+
+                const row = document.createElement("tr");
+
+                const idCell = document.createElement("td");
+
+                idCell.className = "complaint-id";
+
+                idCell.textContent = "#" + complaint.id;
+
+
+                const subjectCell = document.createElement("td");
+
+                subjectCell.className = "subject-cell";
+
+                subjectCell.textContent =
+                    complaint.title || "Untitled Complaint";
+
+
+                const categoryCell = document.createElement("td");
+
+                categoryCell.textContent =
+                    complaint.category || "--";
+
+
+                const dateCell = document.createElement("td");
+
+                dateCell.textContent =
+                    complaint.createdAt || "--";
+
+
+                const statusCell = document.createElement("td");
+
+                const statusBadge = document.createElement("span");
+
+                statusBadge.className =
+                    "status-badge " + getStatusClass(complaint.status);
+
+                statusBadge.textContent =
+                    displayStatus(complaint.status);
+
+                statusCell.appendChild(statusBadge);
+
+
+                const actionCell = document.createElement("td");
+
+
+                // VIEW DETAILS BUTTON
+
+                const viewButton = document.createElement("button");
+
+                viewButton.className = "action-button";
+
+                viewButton.textContent = "View Details";
+
+                viewButton.addEventListener("click", function() {
+
+                    openComplaintModal(complaint);
+
+                });
+
+
+                // TRACK COMPLAINT BUTTON
+
+                const trackLink = document.createElement("a");
+
+                trackLink.className = "action-button track-action";
+
+                trackLink.textContent = "Track";
+
+                trackLink.href =
+                    "track-complaint.html?id=" +
+                    encodeURIComponent(complaint.id);
+
+
+                actionCell.appendChild(viewButton);
+
+                actionCell.appendChild(trackLink);
+
+
+                row.appendChild(idCell);
+
+                row.appendChild(subjectCell);
+
+                row.appendChild(categoryCell);
+
+                row.appendChild(dateCell);
+
+                row.appendChild(statusCell);
+
+                row.appendChild(actionCell);
+
+                tableBody.appendChild(row);
+
+            });
+
+
+            document.getElementById("recordCount").textContent =
+                "Showing " + list.length + " of " +
+                complaints.length + " complaints";
+
+        }
+
+
+        // ==========================================
+        // SEARCH AND FILTER
+        // ==========================================
+
+        function filterComplaints() {
+
+            const searchValue =
+                document.getElementById("searchInput")
+                    .value.trim().toLowerCase();
+
+            const selectedStatus =
+                document.getElementById("statusFilter").value;
+
+            const selectedCategory =
+                document.getElementById("categoryFilter").value;
+
+
+            const filteredList = complaints.filter(function(complaint) {
+
+                const title =
+                    String(complaint.title || "").toLowerCase();
+
+                const id =
+                    String(complaint.id || "").toLowerCase();
+
+                const matchesSearch =
+                    title.includes(searchValue) ||
+                    id.includes(searchValue);
+
+
+                const status = normalizeStatus(complaint.status);
+
+                let matchesStatus = selectedStatus === "ALL";
+
+                if (!matchesStatus) {
+
+                    if (selectedStatus === "IN_PROGRESS") {
+
+                        matchesStatus =
+                            status === "IN_PROGRESS" ||
+                            status === "INPROGRESS" ||
+                            status === "IN_REVIEW" ||
+                            status === "UNDER_REVIEW";
+
+                    }
+
+                    else if (selectedStatus === "RESOLVED") {
+
+                        matchesStatus =
+                            status === "RESOLVED" ||
+                            status === "COMPLETED";
+
+                    }
+
+                    else {
+
+                        matchesStatus = status === selectedStatus;
+
+                    }
+
+                }
+
+
+                const matchesCategory =
+                    selectedCategory === "ALL" ||
+                    String(complaint.category || "").trim() === selectedCategory;
+
+
+                return matchesSearch &&
+                       matchesStatus &&
+                       matchesCategory;
+
+            });
+
+
+            displayComplaints(filteredList);
+
+        }
+
+
+        document.getElementById("searchInput")
+            .addEventListener("input", filterComplaints);
+
+        document.getElementById("statusFilter")
+            .addEventListener("change", filterComplaints);
+
+        document.getElementById("categoryFilter")
+            .addEventListener("change", filterComplaints);
+
+
+        // ==========================================
+        // OPEN COMPLAINT DETAILS MODAL
+        // ==========================================
+
+        function openComplaintModal(complaint) {
+
+            document.getElementById("modalComplaintId").textContent =
+                "#" + complaint.id;
+
+            document.getElementById("modalTitle").textContent =
+                complaint.title || "--";
+
+            document.getElementById("modalDescription").textContent =
+                complaint.description || "--";
+
+            document.getElementById("modalCategory").textContent =
+                complaint.category || "--";
+
+            document.getElementById("modalDepartment").textContent =
+                complaint.department || "--";
+
+            document.getElementById("modalPriority").textContent =
+                complaint.priority || "--";
+
+            document.getElementById("modalDate").textContent =
+                complaint.createdAt || "--";
+
+            document.getElementById("modalAddress").textContent =
+                complaint.address || "--";
+
+            document.getElementById("modalCity").textContent =
+                complaint.city || "--";
+
+            document.getElementById("modalPincode").textContent =
+                complaint.pincode || "--";
+
+
+            // UPDATE STATUS
+
+            const modalStatus =
+                document.getElementById("modalStatus");
+
+            modalStatus.className =
+                "status-badge " + getStatusClass(complaint.status);
+
+            modalStatus.textContent =
+                displayStatus(complaint.status);
+
+
+            // DISPLAY REJECTION REASON ONLY WHEN REJECTED
+
+            const rejectionSection =
+                document.getElementById("rejectionReasonSection");
+
+            const rejectionReason =
+                document.getElementById("modalRejectionReason");
+
+            if (normalizeStatus(complaint.status) === "REJECTED") {
+
+                rejectionReason.textContent =
+                    complaint.rejectionReason ||
+                    "No rejection reason provided.";
+
+                rejectionSection.hidden = false;
+
+            } else {
+
+                rejectionReason.textContent = "";
+
+                rejectionSection.hidden = true;
+
+            }
+
+
+            // OPEN MODAL
+
+            document.getElementById("complaintModal")
+                .classList.add("active");
+
+        }
+
+
+        // ==========================================
+        // CLOSE MODAL
+        // ==========================================
+
+        function closeComplaintModal() {
+
+            document.getElementById("complaintModal")
+                .classList.remove("active");
+
+        }
+
+
+        document.getElementById("closeModal")
+            .addEventListener("click", closeComplaintModal);
+
+        document.getElementById("doneModal")
+            .addEventListener("click", closeComplaintModal);
+
+
+        document.getElementById("complaintModal")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeComplaintModal();
+                }
+
+            });
+
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeComplaintModal();
+            }
+
+        });
+
+
+        // ==========================================
+        // SECURE LOGOUT
+        // ==========================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function() {
+
+                const button = this;
+
+                button.disabled = true;
+
+                try {
+
+                    const csrfResponse = await fetch(
+                        API_URL + "/api/csrf",
+                        {
+                            method: "GET",
+                            credentials: "include"
+                        }
+                    );
+
+                    if (!csrfResponse.ok) {
+                        throw new Error("Unable to retrieve CSRF token.");
+                    }
+
+
+                    const csrfToken = document.cookie
+                        .split("; ")
+                        .find(row => row.startsWith("XSRF-TOKEN="))
+                        ?.split("=")[1];
+
+
+                    if (!csrfToken) {
+                        throw new Error("CSRF token not found.");
+                    }
+
+
+                    const logoutResponse = await fetch(
+                        API_URL + "/api/auth/logout",
+                        {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "X-XSRF-TOKEN": decodeURIComponent(csrfToken)
+                            }
+                        }
+                    );
+
+
+                    if (logoutResponse.ok) {
+
+                        window.location.href = "login.html";
+
+                    } else {
+
+                        throw new Error("Logout failed.");
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Logout error:", error);
+
+                    alert("Unable to logout. Please try again.");
+
+                    button.disabled = false;
+
+                }
+
+            });
+
+
+        // ==========================================
+        // INITIALIZE PAGE
+        // ==========================================
+
+        async function initializePage() {
+
+            const isAuthenticated = await verifyCitizenSession();
+
+            if (!isAuthenticated) {
+                return;
+            }
+
+            await loadComplaints();
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>

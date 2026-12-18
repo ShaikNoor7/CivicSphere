@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback & Rating | CivicSphere</title>
+
+    <link rel="stylesheet" href="citizen-feedback.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body >
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <a href="dashboard.html" class="brand">
+
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18"></path>
+                        <path d="M5 21V7l8-4v18"></path>
+                        <path d="M19 21V11l-6-4"></path>
+                        <path d="M9 9v.01"></path>
+                        <path d="M9 12v.01"></path>
+                        <path d="M9 15v.01"></path>
+                        <path d="M9 18v.01"></path>
+                    </svg>
+                </div>
+
+                <div class="brand-text">
+                    <h2>CivicSphere</h2>
+                    <span>Citizen Portal</span>
+                </div>
+
+            </a>
+
+            <nav class="main-navigation">
+
+                <a href="dashboard.html">Dashboard</a>
+
+                <a href="submit-complaint.html">Submit Complaint</a>
+
+                <a href="track-complaint.html">Track Complaints</a>
+
+                <a href="complaint-history.html">Complaint History</a>
+
+                <a href="citizen-feedback.html" class="active">
+                    Feedback
+                </a>
+
+            </nav>
+
+            <div class="header-profile">
+
+                <div class="profile-details">
+                    <div class="profile-avatar" id="profileInitials">--</div>
+
+                    <div class="profile-text">
+                        <strong id="topName">Loading...</strong>
+                        <span id="topEmail">Loading...</span>
+                    </div>
+                </div>
+
+                <button class="logout-button" id="logoutButton">
+                    Logout
+                </button>
+
+            </div>
+
+            <button class="mobile-menu-button" id="menuToggle"
+                aria-label="Toggle navigation">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <div class="breadcrumb">
+                <a href="dashboard.html">Citizen Portal</a>
+                <span>/</span>
+                <span>Feedback & Rating</span>
+            </div>
+
+            <div class="intro-content">
+
+                <div>
+                    <span class="section-label">CITIZEN PARTICIPATION</span>
+
+                    <h1>Feedback & Rating</h1>
+
+                    <p>
+                        Share your experience and help us improve
+                        the quality of public services.
+                    </p>
+                </div>
+
+                <div class="current-date">
+                    <span>Today</span>
+                    <strong id="currentDate">Loading...</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="feedback-banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">YOUR VOICE MATTERS</span>
+
+                <h2>Help Us Serve You Better</h2>
+
+                <p>
+                    Your feedback helps government departments understand
+                    citizen satisfaction, identify service gaps and
+                    improve complaint resolution.
+                </p>
+
+            </div>
+
+            <div class="banner-decoration">
+                <div class="banner-circle"></div>
+                <div class="banner-star">★</div>
+            </div>
+
+        </section>
+
+
+        <!-- FEEDBACK STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon total-icon">▤</div>
+
+                <div class="stat-info">
+                    <span>Total Feedback</span>
+                    <h3 id="submittedFeedbackCount">0</h3>
+                    <small>Feedback submitted</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon rating-icon">★</div>
+
+                <div class="stat-info">
+                    <span>Average Rating</span>
+                    <h3 id="citizenAverageRating">0.0</h3>
+                    <small>Your overall rating</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon pending-icon">◷</div>
+
+                <div class="stat-info">
+                    <span>Awaiting Feedback</span>
+                    <h3 id="eligibleComplaintCount">0</h3>
+                    <small>Resolved complaints</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             ELIGIBLE COMPLAINTS
+        =========================================== -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">SHARE YOUR EXPERIENCE</span>
+
+                    <h2>Resolved Complaints</h2>
+
+                    <p>
+                        Rate complaints that have been successfully resolved.
+                    </p>
+                </div>
+
+                <span class="count-badge" id="eligibleCount">
+                    0 Complaints
+                </span>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Complaints Awaiting Your Feedback</h3>
+
+                        <p>
+                            Select a complaint to provide your rating
+                            and comments.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="feedback-table">
+
+                        <thead>
+                            <tr>
+                                <th>COMPLAINT</th>
+                                <th>CATEGORY</th>
+                                <th>DEPARTMENT</th>
+                                <th>RESOLVED STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="eligibleComplaintsBody">
+
+                            <tr>
+                                <td colspan="5" class="loading-cell">
+                                    Loading resolved complaints...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="empty-state" id="noEligibleComplaints"
+                    style="display: none;">
+
+                    <div class="empty-icon">✓</div>
+
+                    <h3>You're All Caught Up!</h3>
+
+                    <p>
+                        There are currently no resolved complaints
+                        awaiting your feedback.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SUBMITTED FEEDBACK HISTORY
+        =========================================== -->
+
+        <section class="content-section history-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">YOUR CONTRIBUTION</span>
+
+                    <h2>My Submitted Feedback</h2>
+
+                    <p>
+                        Review the ratings and comments you have submitted.
+                    </p>
+                </div>
+
+                <span class="count-badge" id="feedbackHistoryCount">
+                    0 Records
+                </span>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Feedback History</h3>
+
+                        <p>
+                            Your previously submitted feedback.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="feedback-history-list"
+                    id="feedbackHistoryBody">
+
+                    <div class="loading-cell">
+                        Loading your feedback history...
+                    </div>
+
+                </div>
+
+
+                <div class="empty-state" id="noFeedbackHistory"
+                    style="display: none;">
+
+                    <div class="empty-icon">☆</div>
+
+                    <h3>No Feedback Submitted Yet</h3>
+
+                    <p>
+                        Once you submit feedback for a resolved complaint,
+                        it will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION CARD -->
+
+        <section class="information-card">
+
+            <div class="information-icon">i</div>
+
+            <div>
+                <h3>How does feedback work?</h3>
+
+                <p>
+                    You can submit feedback only for complaints marked
+                    as resolved. Each complaint can receive feedback
+                    only once. Your ratings help departments improve
+                    their public services.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         SUBMIT FEEDBACK MODAL
+    =========================================== -->
+
+    <div class="modal-overlay" id="feedbackModal">
+
+        <div class="feedback-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">CITIZEN FEEDBACK</span>
+                    <h2>Rate Your Experience</h2>
+                    <p>Share your experience with this resolved complaint.</p>
+                </div>
+
+                <button class="modal-close" id="closeFeedbackModal"
+                    aria-label="Close modal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div class="modal-complaint-details">
+
+                <span>COMPLAINT DETAILS</span>
+
+                <h3 id="modalComplaintTitle">Complaint Title</h3>
+
+                <div class="modal-detail-row">
+
+                    <div>
+                        <small>Complaint ID</small>
+                        <strong id="modalComplaintId">--</strong>
+                    </div>
+
+                    <div>
+                        <small>Department</small>
+                        <strong id="modalDepartment">--</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <form id="feedbackForm">
+
+                <input type="hidden" id="selectedComplaintId">
+
+
+                <!-- STAR RATING -->
+
+                <div class="rating-section">
+
+                    <label class="form-label">
+                        How would you rate the resolution? <span>*</span>
+                    </label>
+
+                    <div class="star-rating" id="starRating">
+
+                        <button type="button" class="star-button"
+                            data-rating="1" aria-label="1 star">
+                            ★
+                        </button>
+
+                        <button type="button" class="star-button"
+                            data-rating="2" aria-label="2 stars">
+                            ★
+                        </button>
+
+                        <button type="button" class="star-button"
+                            data-rating="3" aria-label="3 stars">
+                            ★
+                        </button>
+
+                        <button type="button" class="star-button"
+                            data-rating="4" aria-label="4 stars">
+                            ★
+                        </button>
+
+                        <button type="button" class="star-button"
+                            data-rating="5" aria-label="5 stars">
+                            ★
+                        </button>
+
+                    </div>
+
+                    <input type="hidden" id="ratingValue" value="0">
+
+                    <p class="rating-description" id="ratingDescription">
+                        Select a rating from 1 to 5 stars.
+                    </p>
+
+                </div>
+
+
+                <!-- COMMENTS -->
+
+                <div class="form-group">
+
+                    <label for="feedbackComments" class="form-label">
+                        Your Comments <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="feedbackComments"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="Share your experience with the complaint resolution..."
+                        required></textarea>
+
+                    <div class="textarea-footer">
+                        <span>
+                            Please share your honest experience.
+                        </span>
+
+                        <span id="commentCounter">0 / 1000</span>
+                    </div>
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-button"
+                        id="cancelFeedback">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="submit-button"
+                        id="submitFeedbackButton">
+                        Submit Feedback
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         LOGOUT MODAL
+    =========================================== -->
+
+    <div class="modal-overlay" id="logoutModal">
+
+        <div class="logout-modal">
+
+            <div class="logout-icon">!</div>
+
+            <h2>Confirm Logout</h2>
+
+            <p>
+                Are you sure you want to log out of your
+                CivicSphere account?
+            </p>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelLogout"
+                    class="cancel-button">
+                    Cancel
+                </button>
+
+                <button type="button" id="confirmLogout"
+                    class="submit-button">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         TOAST NOTIFICATION
+    =========================================== -->
+
+    <div class="toast" id="toast">
+
+        <span class="toast-icon">✓</span>
+
+        <span id="toastMessage">Notification message</span>
+
+    </div>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="main-footer">
+
+        <div class="footer-container">
+
+            <p>
+                © <span id="currentYear"></span> CivicSphere.
+                All rights reserved.
+            </p>
+
+            <span>Building Better Communities Together.</span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="citizen-feedback.js"></script>
+
+</body>
+
+</html>

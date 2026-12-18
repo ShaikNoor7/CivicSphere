@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency Report | CivicSphere</title>
+
+    <link rel="stylesheet" href="emergency.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        <div class="brand-icon">C</div>
+
+        <div>
+            <h2>CivicSphere</h2>
+            <span>Better Communities Together</span>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="submit-complaint.html">Complaints</a>
+        <a href="help-support.html">Help & Support</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Emergency Report</span>
+        </div>
+
+        <span class="hero-label">URGENT CIVIC REPORTING</span>
+
+        <h1>Report an <span>Urgent Civic Issue.</span></h1>
+
+        <p>
+            Help identify urgent public infrastructure and
+            community safety concerns by providing accurate
+            information about the issue.
+        </p>
+
+        <div class="hero-notice">
+            <span>!</span>
+            This platform is not monitored for emergency response.
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+
+        <div class="alert-icon">!</div>
+
+        <div class="floating-card">
+            Civic Awareness Matters
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN -->
+<main class="main-container">
+
+
+    <!-- SAFETY NOTICE -->
+    <section class="safety-notice">
+
+        <div class="notice-icon">⚠</div>
+
+        <div>
+            <h3>Important Safety Information</h3>
+
+            <p>
+                If anyone is in immediate danger, contact the
+                appropriate local emergency service directly.
+                Do not wait for a response through this website.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- SECTION HEADING -->
+    <div class="section-heading">
+
+        <span>EMERGENCY REPORTING FORM</span>
+
+        <h2>Provide Issue Details</h2>
+
+        <p>
+            Share the necessary information to document the
+            urgent civic concern.
+        </p>
+
+    </div>
+
+
+    <!-- FORM -->
+    <section class="emergency-form-card">
+
+        <form id="emergencyForm">
+
+
+            <!-- PERSONAL DETAILS -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span>01</span>
+
+                    <div>
+                        <h3>Reporter Information</h3>
+                        <p>Provide your contact details.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">Full Name <span>*</span></label>
+
+                        <input type="text"
+                               id="name"
+                               placeholder="Enter your name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number <span>*</span></label>
+
+                        <input type="tel"
+                               id="phone"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="email">Email Address</label>
+
+                        <input type="email"
+                               id="email"
+                               placeholder="Enter your email">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ISSUE DETAILS -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span>02</span>
+
+                    <div>
+                        <h3>Issue Information</h3>
+                        <p>Describe the reported civic issue.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="category">Issue Category <span>*</span></label>
+
+                        <select id="category" required>
+
+                            <option value="">Select category</option>
+
+                            <option>Road Blockage</option>
+                            <option>Water Pipeline Damage</option>
+                            <option>Public Infrastructure Damage</option>
+                            <option>Electrical Infrastructure Issue</option>
+                            <option>Drainage Overflow</option>
+                            <option>Fallen Tree</option>
+                            <option>Other Civic Hazard</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="urgency">Issue Urgency <span>*</span></label>
+
+                        <select id="urgency" required>
+
+                            <option value="">Select urgency</option>
+                            <option>High</option>
+                            <option>Critical</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="subject">Issue Title <span>*</span></label>
+
+                        <input type="text"
+                               id="subject"
+                               placeholder="Briefly describe the issue"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="description">Detailed Description <span>*</span></label>
+
+                        <textarea id="description"
+                                  rows="5"
+                                  maxlength="600"
+                                  placeholder="Describe the location and nature of the issue..."
+                                  required></textarea>
+
+                        <div class="character-count">
+                            <span id="charCount">0</span>/600 characters
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="form-section">
+
+                <div class="form-section-heading">
+                    <span>03</span>
+
+                    <div>
+                        <h3>Incident Location</h3>
+                        <p>Help identify where the issue occurred.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="city">City <span>*</span></label>
+
+                        <input type="text"
+                               id="city"
+                               placeholder="Enter city"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="pincode">PIN Code <span>*</span></label>
+
+                        <input type="text"
+                               id="pincode"
+                               placeholder="Enter PIN code"
+                               pattern="[0-9]{6}"
+                               maxlength="6"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="address">Complete Address <span>*</span></label>
+
+                        <input type="text"
+                               id="address"
+                               placeholder="Street, area, landmark"
+                               required>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DECLARATION -->
+            <div class="declaration">
+
+                <label>
+                    <input type="checkbox" id="confirm" required>
+
+                    <span>
+                        I confirm that the information provided is
+                        accurate to the best of my knowledge.
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="form-actions">
+
+                <a href="dashboard.html" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="submit-btn">
+                    Submit Report →
+                </button>
+
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+            <div id="successMessage" class="success-message">
+
+                <div class="success-icon">✓</div>
+
+                <div>
+                    <h3>Report validated successfully</h3>
+
+                    <p>
+                        This is a frontend demonstration.
+                        Your report has not been transmitted
+                        to an emergency service or saved.
+                    </p>
+                </div>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+    <!-- BOTTOM NOTE -->
+    <section class="bottom-banner">
+
+        <div>
+            <h2>Community awareness makes a difference.</h2>
+
+            <p>
+                Report civic concerns responsibly and provide
+                accurate information.
+            </p>
+        </div>
+
+        <a href="contact.html">Contact Support →</a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>CivicSphere</h2>
+                <p>Building better communities through citizen participation.</p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="help-support.html">Help & Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CivicSphere. All rights reserved.
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    const form = document.getElementById("emergencyForm");
+
+    const description = document.getElementById("description");
+
+    const charCount = document.getElementById("charCount");
+
+    const successMessage = document.getElementById("successMessage");
+
+
+    // CHARACTER COUNTER
+
+    description.addEventListener("input", function() {
+
+        charCount.textContent = description.value.length;
+
+    });
+
+
+    // FORM VALIDATION
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+
+            form.reportValidity();
+
+            return;
+
+        }
+
+        successMessage.style.display = "flex";
+
+        form.reset();
+
+        charCount.textContent = "0";
+
+    });
+
+</script>
+
+</body>
+</html>

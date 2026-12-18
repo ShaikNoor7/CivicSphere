@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | CivicSphere</title>
+
+    <link rel="stylesheet" href="contact.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="index.html" class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+            <h2>CivicSphere</h2>
+            <span>Better Communities Together</span>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="help-support.html">Help & Support</a>
+        <a href="login.html" class="login-btn">Login</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Contact Us</span>
+        </div>
+
+        <span class="hero-label">WE ARE HERE TO HELP</span>
+
+        <h1>Let's Start a <span>Conversation.</span></h1>
+
+        <p>
+            Have a question, suggestion, or need assistance?
+            Our support team is ready to help you make your
+            civic experience better.
+        </p>
+
+        <div class="hero-badge">
+            <span class="online-dot"></span>
+            We're here to assist you
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="mail-icon">✉</div>
+        <div class="floating-card">💬 &nbsp; Let's connect</div>
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+<main class="main-container">
+
+    <div class="section-heading">
+        <span>GET IN TOUCH</span>
+        <h2>How can we help you?</h2>
+        <p>Choose a way to reach our team or send us a message.</p>
+    </div>
+
+
+    <div class="contact-layout">
+
+        <!-- LEFT INFORMATION -->
+        <div class="contact-info">
+
+            <div class="info-card">
+
+                <div class="info-icon">✉</div>
+
+                <div>
+                    <h3>Email Support</h3>
+                    <p>For general questions and assistance.</p>
+                    <a href="mailto:support@civicsphere.example">
+                        support@civicsphere.example
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">📍</div>
+
+                <div>
+                    <h3>Our Location</h3>
+                    <p>Connect with your local civic administration.</p>
+                    <span>Service location depends on your city.</span>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">🕒</div>
+
+                <div>
+                    <h3>Support Hours</h3>
+                    <p>Our sample support schedule.</p>
+                    <span>Monday – Friday | 9:00 AM – 6:00 PM</span>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">📞</div>
+
+                <div>
+                    <h3>Phone Support</h3>
+                    <p>For assistance with the platform.</p>
+                    <span>Contact details will be announced.</span>
+                </div>
+
+            </div>
+
+
+            <div class="help-box">
+                <h3>Looking for quick answers?</h3>
+
+                <p>
+                    Visit our Help & Support page to explore
+                    frequently asked questions.
+                </p>
+
+                <a href="help-support.html">
+                    Explore FAQs →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT CONTACT FORM -->
+        <div class="contact-form-card">
+
+            <div class="form-header">
+                <div>
+                    <span>CONTACT FORM</span>
+                    <h2>Send us a message</h2>
+                    <p>Fill in the details below and we'll be happy to assist.</p>
+                </div>
+
+                <div class="form-icon">↗</div>
+            </div>
+
+
+            <form id="contactForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span>*</span></label>
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Enter your full name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input type="email"
+                               id="email"
+                               placeholder="example@email.com"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel"
+                               id="phone"
+                               placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Enquiry Type <span>*</span></label>
+
+                        <select id="category" required>
+                            <option value="">Select enquiry type</option>
+                            <option>General Enquiry</option>
+                            <option>Technical Support</option>
+                            <option>Complaint Assistance</option>
+                            <option>Account Related</option>
+                            <option>Feedback & Suggestions</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="subject">Subject <span>*</span></label>
+
+                    <input type="text"
+                           id="subject"
+                           placeholder="Briefly describe your enquiry"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="message">Your Message <span>*</span></label>
+
+                    <textarea id="message"
+                              rows="6"
+                              placeholder="Tell us how we can help you..."
+                              required></textarea>
+
+                    <div class="character-count">
+                        <span id="charCount">0</span>/500 characters
+                    </div>
+                </div>
+
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="consent" required>
+
+                    <span>
+                        I agree to the
+                        <a href="privacy-policy.html">Privacy Policy</a>
+                        and consent to the processing of my information
+                        for this enquiry.
+                    </span>
+                </label>
+
+
+                <button type="submit" class="submit-btn">
+                    Send Message <span>→</span>
+                </button>
+
+                <p class="secure-note">
+                    🔒 Your information should be handled securely.
+                </p>
+
+                <div id="successMessage" class="success-message">
+                    Your message has been validated successfully.
+                    This demonstration form does not send or store messages.
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM SECTION -->
+    <section class="bottom-banner">
+
+        <div>
+            <span>YOUR VOICE MATTERS</span>
+            <h2>Better services begin with better communication.</h2>
+            <p>
+                Together, we can build more responsive and
+                connected communities.
+            </p>
+        </div>
+
+        <a href="register.html">Join CivicSphere →</a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <div class="brand-icon">C</div>
+
+            <div>
+                <h2>CivicSphere</h2>
+                <p>Building better communities through citizen participation.</p>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="help-support.html">Help & Support</a>
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms-conditions.html">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CivicSphere. All rights reserved.
+    </div>
+
+</footer>
+
+
+<script>
+
+    const form = document.getElementById("contactForm");
+
+    const message = document.getElementById("message");
+
+    const charCount = document.getElementById("charCount");
+
+    const successMessage = document.getElementById("successMessage");
+
+
+    // Character counter
+    message.addEventListener("input", function() {
+
+        charCount.textContent = message.value.length;
+
+        if (message.value.length > 500) {
+            message.value = message.value.substring(0, 500);
+            charCount.textContent = 500;
+        }
+
+    });
+
+
+    // Form validation
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        successMessage.style.display = "block";
+
+        form.reset();
+
+        charCount.textContent = "0";
+
+    });
+
+</script>
+
+</body>
+</html>

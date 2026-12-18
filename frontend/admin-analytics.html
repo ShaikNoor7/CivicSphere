@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics & Reports | CivicSphere</title>
+
+    <link rel="stylesheet" href="admin-analytics.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-icon">
+                <span data-icon="landmark"></span>
+            </div>
+
+            <div class="brand-text">
+                <h2>CivicSphere</h2>
+                <span>Administration Portal</span>
+            </div>
+
+        </div>
+
+
+        <!-- MAIN MENU -->
+        <div class="sidebar-section">
+
+            <span class="sidebar-label">MAIN MENU</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin-dashboard.html" class="nav-link">
+                    <span data-icon="layout-dashboard"></span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-complaints.html" class="nav-link">
+                    <span data-icon="clipboard-list"></span>
+                    <span>Complaints</span>
+                </a>
+
+                <a href="admin-departments.html" class="nav-link">
+                    <span data-icon="building-2"></span>
+                    <span>Departments</span>
+                </a>
+
+                <a href="admin-analytics.html" class="nav-link active">
+                    <span data-icon="chart-no-axes-combined"></span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin-feedback.html" class="nav-link">
+                    <span data-icon="message-square-text"></span>
+                    <span>Feedback</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- ACCOUNT -->
+        <div class="sidebar-section">
+
+            <span class="sidebar-label">ACCOUNT</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="index.html" class="nav-link">
+                    <span data-icon="globe"></span>
+                    <span>Public Website</span>
+                </a>
+
+                <button type="button" class="nav-link logout-link" id="sidebarLogout">
+                    <span data-icon="log-out"></span>
+                    <span>Logout</span>
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-support-icon">
+                <span data-icon="shield-check"></span>
+            </div>
+
+            <div>
+                <strong>Administration</strong>
+                <p>Secure management portal</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" type="button"
+                    aria-label="Toggle navigation">
+                    <span data-icon="menu"></span>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">Administration / Analytics</p>
+                    <h1>Analytics & Reports</h1>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">
+                        <span data-icon="user-round"></span>
+                    </div>
+
+                    <div class="profile-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>System Administrator</span>
+                    </div>
+
+                </div>
+
+                <button class="icon-button" id="logoutButton" type="button"
+                    title="Logout" aria-label="Logout">
+                    <span data-icon="log-out"></span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-tag">
+                        <span class="welcome-dot"></span>
+                        ADMINISTRATION ANALYTICS
+                    </span>
+
+                    <h2>Complaint Analytics & Reports</h2>
+
+                    <p>
+                        Understand complaint trends, monitor priorities,
+                        and evaluate department resolution performance.
+                    </p>
+
+                </div>
+
+                <div class="welcome-date">
+                    <span data-icon="calendar-days"></span>
+                    <span id="currentDate">Loading date...</span>
+                </div>
+
+            </section>
+
+
+            <!-- REPORT FILTERS -->
+            <section class="panel filter-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Report Filters</h3>
+                        <p>Select a reporting period for your analytics.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="filter-controls">
+
+                    <div class="filter-field">
+                        <label for="reportStartDate">From Date</label>
+                        <input type="date" id="reportStartDate">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="reportEndDate">To Date</label>
+                        <input type="date" id="reportEndDate">
+                    </div>
+
+                    <button type="button" class="primary-button" id="applyFilters">
+                        <span data-icon="filter"></span>
+                        Apply Filters
+                    </button>
+
+                    <button type="button" class="secondary-button" id="resetFilters">
+                        <span data-icon="refresh-cw"></span>
+                        Reset
+                    </button>
+
+                    <button type="button" class="export-button" id="exportReport">
+                        <span data-icon="download"></span>
+                        Export CSV
+                    </button>
+
+                </div>
+
+
+                <p class="filter-message" id="filterMessage">
+                    Showing all available complaint records.
+                </p>
+
+            </section>
+
+
+            <!-- SUMMARY STATISTICS -->
+            <section class="stats-grid">
+
+
+                <!-- TOTAL -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+                            <span data-icon="clipboard-list"></span>
+                        </div>
+
+                        <span class="stat-label">TOTAL COMPLAINTS</span>
+
+                    </div>
+
+                    <h3 id="totalComplaints">0</h3>
+
+                    <p class="stat-description">
+                        All submitted complaints
+                    </p>
+
+                </article>
+
+
+                <!-- PENDING -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon orange">
+                            <span data-icon="clock-3"></span>
+                        </div>
+
+                        <span class="stat-label">PENDING</span>
+
+                    </div>
+
+                    <h3 id="pendingComplaints">0</h3>
+
+                    <p class="stat-description">
+                        Awaiting department action
+                    </p>
+
+                </article>
+
+
+                <!-- IN PROGRESS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon purple">
+                            <span data-icon="refresh-cw"></span>
+                        </div>
+
+                        <span class="stat-label">IN PROGRESS</span>
+
+                    </div>
+
+                    <h3 id="inProgressComplaints">0</h3>
+
+                    <p class="stat-description">
+                        Currently being addressed
+                    </p>
+
+                </article>
+
+
+                <!-- RESOLVED -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green">
+                            <span data-icon="check-circle-2"></span>
+                        </div>
+
+                        <span class="stat-label">RESOLVED</span>
+
+                    </div>
+
+                    <h3 id="resolvedComplaints">0</h3>
+
+                    <p class="stat-description">
+                        Successfully resolved
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- STATUS AND PRIORITY ANALYTICS -->
+            <section class="analytics-grid">
+
+
+                <!-- STATUS CHART -->
+                <article class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Complaint Status Distribution</h3>
+                            <p>Current status of submitted complaints</p>
+                        </div>
+
+                    </div>
+
+                    <div class="canvas-container">
+                        <div id="statusChart"></div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRIORITY CHART -->
+                <article class="panel chart-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Complaint Priority Distribution</h3>
+                            <p>Distribution by priority level</p>
+                        </div>
+
+                    </div>
+
+                    <div class="canvas-container">
+                        <div id="priorityChart"></div>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- MONTHLY ANALYTICS -->
+            <section class="panel report-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Monthly Complaint Trends</h3>
+                        <p>Monthly complaint submission analysis</p>
+                    </div>
+
+                    <div class="year-selector">
+                        <span data-icon="calendar"></span>
+                        <select id="yearSelector" aria-label="Select year"></select>
+                    </div>
+
+                </div>
+
+                <div class="large-chart-container">
+                    <div id="monthlyChart"></div>
+                </div>
+
+            </section>
+
+
+            <!-- DEPARTMENT ANALYTICS -->
+            <section class="panel report-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Department Complaint Distribution</h3>
+                        <p>Comparison of complaints assigned to each department</p>
+                    </div>
+
+                </div>
+
+                <div class="large-chart-container">
+                    <div id="departmentChart"></div>
+                </div>
+
+            </section>
+
+
+            <!-- RESOLUTION TIME SUMMARY -->
+            <section class="resolution-grid">
+
+
+                <!-- AVERAGE RESOLUTION TIME -->
+                <article class="resolution-card">
+
+                    <div class="resolution-icon">
+                        <span data-icon="timer"></span>
+                    </div>
+
+                    <div>
+                        <p>Average Resolution Time</p>
+                        <h3 id="averageResolutionTime">--</h3>
+                        <span>Across resolved complaints</span>
+                    </div>
+
+                </article>
+
+
+                <!-- RESOLVED HISTORY -->
+                <article class="resolution-card">
+
+                    <div class="resolution-icon">
+                        <span data-icon="check-circle-2"></span>
+                    </div>
+
+                    <div>
+                        <p>Complaints Ever Resolved</p>
+                        <h3 id="resolvedFromHistory">0</h3>
+                        <span>Based on status history</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- DEPARTMENT RESOLUTION PERFORMANCE -->
+            <section class="panel report-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Department Resolution Performance</h3>
+                        <p>Average time taken by departments to resolve complaints</p>
+                    </div>
+
+                    <span class="performance-badge">
+                        <span data-icon="building-2"></span>
+                        Performance Overview
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>DEPARTMENT</th>
+                                <th>AVERAGE TIME</th>
+                                <th>HOURS</th>
+                                <th>DAYS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resolutionTableBody">
+
+                            <tr>
+                                <td colspan="4" class="table-message">
+                                    Loading department resolution statistics...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <div>
+                    <strong>CivicSphere</strong>
+                    <span>Public Complaint Management System</span>
+                </div>
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    CivicSphere. All rights reserved.
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <span class="toast-icon" data-icon="check-circle-2"></span>
+
+    <span id="toastMessage">Operation completed.</span>
+
+</div>
+
+
+<!-- LOGOUT CONFIRMATION -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">
+            <span data-icon="log-out"></span>
+        </div>
+
+        <h3>Confirm Logout</h3>
+
+        <p>
+            Are you sure you want to log out of the administration portal?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="cancel-button" id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-button" id="confirmLogout">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ANALYTICS JAVASCRIPT -->
+<script src="admin-analytics.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Management | CivicSphere</title>
+
+    <link rel="stylesheet" href="admin-feedback.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .lucide {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .brand-icon .lucide {
+            width: 25px;
+            height: 25px;
+        }
+
+        .nav-link .lucide {
+            width: 19px;
+            height: 19px;
+        }
+
+        .stat-icon .lucide {
+            width: 22px;
+            height: 22px;
+        }
+
+        .profile-avatar .lucide {
+            width: 20px;
+            height: 20px;
+        }
+
+        .toast-icon {
+            width: 19px;
+            height: 19px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i data-lucide="landmark"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>CivicSphere</h2>
+                <span>Administration Portal</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+
+            <span class="sidebar-label">MAIN MENU</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-complaints.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Complaints</span>
+                </a>
+
+                <a href="admin-departments.html" class="nav-link">
+                    <i data-lucide="building-2"></i>
+                    <span>Departments</span>
+                </a>
+
+                <a href="admin-analytics.html" class="nav-link">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin-feedback.html" class="nav-link active">
+                    <i data-lucide="star"></i>
+                    <span>Feedback</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+
+            <span class="sidebar-label">ACCOUNT</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="index.html" class="nav-link">
+                    <i data-lucide="globe"></i>
+                    <span>Public Website</span>
+                </a>
+
+                <button type="button" class="nav-link logout-link" id="sidebarLogout">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </button>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-support-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <div>
+                <strong>Administration</strong>
+                <p>Secure management portal</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Toggle navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">Administration / Feedback</p>
+                    <h1>Feedback Management</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div class="profile-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>System Administrator</span>
+                    </div>
+
+                </div>
+
+                <button class="icon-button" id="logoutButton"
+                    type="button" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <span class="welcome-tag">
+                        <span class="welcome-dot"></span>
+                        CITIZEN EXPERIENCE
+                    </span>
+
+                    <h2>Citizen Feedback & Ratings</h2>
+
+                    <p>
+                        Monitor citizen satisfaction and review feedback
+                        submitted after complaint resolution.
+                    </p>
+
+                </div>
+
+                <button type="button" class="refresh-button"
+                    id="refreshFeedback">
+                    <i data-lucide="refresh-cw"></i>
+                    Refresh Feedback
+                </button>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i data-lucide="messages-square"></i>
+                        </div>
+
+                        <span class="stat-label">TOTAL FEEDBACK</span>
+                    </div>
+
+                    <h3 id="totalFeedback">0</h3>
+
+                    <p class="stat-description">
+                        Citizen responses received
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i data-lucide="star"></i>
+                        </div>
+
+                        <span class="stat-label">AVERAGE RATING</span>
+                    </div>
+
+                    <h3 id="averageRating">0.0 <small>/ 5</small></h3>
+
+                    <p class="stat-description">
+                        Overall citizen satisfaction
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i data-lucide="thumbs-up"></i>
+                        </div>
+
+                        <span class="stat-label">POSITIVE RATINGS</span>
+                    </div>
+
+                    <h3 id="positiveFeedback">0</h3>
+
+                    <p class="stat-description">
+                        Ratings of 4 and 5 stars
+                    </p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-icon red">
+                            <i data-lucide="alert-circle"></i>
+                        </div>
+
+                        <span class="stat-label">LOW RATINGS</span>
+                    </div>
+
+                    <h3 id="lowFeedback">0</h3>
+
+                    <p class="stat-description">
+                        Ratings of 1 and 2 stars
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- RATING OVERVIEW -->
+            <section class="overview-grid">
+
+                <article class="panel rating-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Rating Distribution</h3>
+                            <p>Breakdown of citizen satisfaction ratings</p>
+                        </div>
+                    </div>
+
+                    <div class="rating-summary">
+
+                        <div class="rating-score">
+
+                            <h2 id="ratingOverviewAverage">0.0</h2>
+
+                            <div class="rating-stars" id="averageRatingStars">
+                                <span>★★★★★</span>
+                            </div>
+
+                            <p>Average citizen rating</p>
+
+                        </div>
+
+                        <div class="rating-breakdown" id="ratingBreakdown">
+
+                            <p class="loading-message">
+                                Loading rating distribution...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DEPARTMENT RATINGS -->
+                <article class="panel department-rating-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Department Ratings</h3>
+                            <p>Average feedback rating by department</p>
+                        </div>
+                    </div>
+
+                    <div class="department-rating-list"
+                        id="departmentRatingList">
+
+                        <p class="loading-message">
+                            Loading department ratings...
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- FEEDBACK TABLE -->
+            <section class="panel feedback-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>All Citizen Feedback</h3>
+                        <p>Review submitted ratings and citizen comments</p>
+                    </div>
+
+                    <span class="feedback-count-badge" id="feedbackCountBadge">
+                        0 Feedback
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="text"
+                            id="feedbackSearch"
+                            placeholder="Search citizen, complaint or department...">
+
+                    </div>
+
+
+                    <div class="filter-group">
+
+                        <select id="departmentFilter"
+                            aria-label="Filter by department">
+
+                            <option value="ALL">All Departments</option>
+
+                        </select>
+
+
+                        <select id="ratingFilter"
+                            aria-label="Filter by rating">
+
+                            <option value="ALL">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>CITIZEN</th>
+                                <th>COMPLAINT</th>
+                                <th>DEPARTMENT</th>
+                                <th>RATING</th>
+                                <th>COMMENTS</th>
+                                <th>SUBMITTED ON</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="feedbackTableBody">
+
+                            <tr>
+                                <td colspan="7" class="table-message">
+                                    Loading feedback...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="table-footer">
+
+                    <span id="feedbackCount">
+                        Loading feedback...
+                    </span>
+
+                    <span>Citizen Feedback Administration</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION PANEL -->
+            <section class="panel information-panel">
+
+                <div class="information-icon">
+                    <i data-lucide="info"></i>
+                </div>
+
+                <div>
+
+                    <h3>Feedback Management Guidelines</h3>
+
+                    <p>
+                        Citizen feedback is collected after complaints are
+                        resolved. Ratings and comments help administrators
+                        evaluate service quality, identify improvement areas,
+                        and monitor department performance. Feedback records
+                        are retained for administrative review.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <div>
+                    <strong>CivicSphere</strong>
+                    <span>Public Complaint Management System</span>
+                </div>
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    CivicSphere. All rights reserved.
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- FEEDBACK DETAILS MODAL -->
+<div class="modal-overlay" id="feedbackModal">
+
+    <div class="modal-box feedback-modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="modal-tag">CITIZEN FEEDBACK</span>
+                <h3>Feedback Details</h3>
+                <p>Review the citizen's submitted feedback.</p>
+            </div>
+
+            <button type="button" class="modal-close"
+                id="closeFeedbackModal">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="feedback-details-content">
+
+            <div class="detail-section">
+                <span class="detail-label">CITIZEN</span>
+                <h4 id="modalCitizenName">-</h4>
+                <p id="modalCitizenEmail">-</p>
+            </div>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-section">
+                    <span class="detail-label">COMPLAINT ID</span>
+                    <strong id="modalComplaintId">-</strong>
+                </div>
+
+                <div class="detail-section">
+                    <span class="detail-label">STATUS</span>
+                    <span class="status-badge resolved"
+                        id="modalComplaintStatus">RESOLVED</span>
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+                <span class="detail-label">COMPLAINT TITLE</span>
+                <strong id="modalComplaintTitle">-</strong>
+            </div>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-section">
+                    <span class="detail-label">CATEGORY</span>
+                    <strong id="modalCategory">-</strong>
+                </div>
+
+                <div class="detail-section">
+                    <span class="detail-label">DEPARTMENT</span>
+                    <strong id="modalDepartment">-</strong>
+                </div>
+
+            </div>
+
+
+            <div class="detail-section rating-detail-section">
+
+                <span class="detail-label">CITIZEN RATING</span>
+
+                <div class="modal-rating">
+                    <span id="modalRatingStars">★★★★★</span>
+                    <strong id="modalRatingValue">5 / 5</strong>
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <span class="detail-label">CITIZEN COMMENTS</span>
+
+                <div class="comment-box" id="modalComments">
+                    No comments provided.
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+                <span class="detail-label">SUBMISSION DATE</span>
+                <strong id="modalCreatedAt">-</strong>
+            </div>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button type="button" class="cancel-button"
+                id="closeFeedbackDetails">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">
+            <i data-lucide="log-out"></i>
+        </div>
+
+        <h3>Confirm Logout</h3>
+
+        <p>
+            Are you sure you want to log out of the administration portal?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="cancel-button"
+                id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-button"
+                id="confirmLogout">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+
+    <i class="toast-icon" data-lucide="check-circle-2"></i>
+
+    <span id="toastMessage">Operation completed.</span>
+
+</div>
+
+
+<!-- NO EXTERNAL ICON LIBRARY REQUIRED -->
+<script src="admin-feedback.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Management | CivicSphere</title>
+
+    <link rel="stylesheet" href="admin-departments.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <span data-icon="landmark"></span>
+            </div>
+
+            <div class="brand-text">
+                <h2>CivicSphere</h2>
+                <span>Administration Portal</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MAIN MENU</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin-dashboard.html" class="nav-link">
+                    <span data-icon="layout-dashboard"></span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="admin-complaints.html" class="nav-link">
+                    <span data-icon="clipboard-list"></span>
+                    <span>Complaints</span>
+                </a>
+
+                <a href="admin-departments.html" class="nav-link active">
+                    <span data-icon="building-2"></span>
+                    <span>Departments</span>
+                </a>
+
+                <a href="admin-analytics.html" class="nav-link">
+                    <span data-icon="chart-no-axes-combined"></span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="admin-feedback.html" class="nav-link">
+                    <span data-icon="message-square"></span>
+                    <span>Feedback</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">ACCOUNT</span>
+
+            <nav class="sidebar-navigation">
+
+                <a href="index.html" class="nav-link">
+                    <span data-icon="globe"></span>
+                    <span>Public Website</span>
+                </a>
+
+                <button type="button" class="nav-link logout-link" id="sidebarLogout">
+                    <span data-icon="log-out"></span>
+                    <span>Logout</span>
+                </button>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-support-icon">
+                <span data-icon="shield-check"></span>
+            </div>
+
+            <div>
+                <strong>Administration</strong>
+                <p>Secure management portal</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" type="button"
+                    aria-label="Toggle navigation">
+                    <span data-icon="menu"></span>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">Administration / Departments</p>
+                    <h1>Department Management</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        <span data-icon="user-round"></span>
+                    </div>
+
+                    <div class="profile-details">
+                        <strong id="adminName">Administrator</strong>
+                        <span>System Administrator</span>
+                    </div>
+                </div>
+
+                <button class="icon-button" id="logoutButton"
+                    type="button" title="Logout">
+                    <span data-icon="log-out"></span>
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-tag">
+                        <span class="welcome-dot"></span>
+                        ADMINISTRATION PANEL
+                    </span>
+
+                    <h2>Manage Government Departments</h2>
+
+                    <p>
+                        Create, update and manage departments responsible
+                        for handling citizen complaints.
+                    </p>
+                </div>
+
+                <button type="button" class="primary-button" id="addDepartmentButton">
+                    <span data-icon="plus"></span>
+                    Add Department
+                </button>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <span data-icon="building-2"></span>
+                        </div>
+                        <span class="stat-label">TOTAL DEPARTMENTS</span>
+                    </div>
+
+                    <h3 id="totalDepartments">0</h3>
+                    <p class="stat-description">Registered departments</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <span data-icon="check-circle-2"></span>
+                        </div>
+                        <span class="stat-label">ACTIVE DEPARTMENTS</span>
+                    </div>
+
+                    <h3 id="activeDepartments">0</h3>
+                    <p class="stat-description">Currently operational</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <span data-icon="pause-circle"></span>
+                        </div>
+                        <span class="stat-label">INACTIVE DEPARTMENTS</span>
+                    </div>
+
+                    <h3 id="inactiveDepartments">0</h3>
+                    <p class="stat-description">Currently deactivated</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <span data-icon="users"></span>
+                        </div>
+                        <span class="stat-label">DEPARTMENT HEADS</span>
+                    </div>
+
+                    <h3 id="departmentHeads">0</h3>
+                    <p class="stat-description">Registered department heads</p>
+                </article>
+
+            </section>
+
+            <!-- DEPARTMENT MANAGEMENT -->
+            <section class="panel department-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>All Departments</h3>
+                        <p>Manage department information and operational status</p>
+                    </div>
+
+                    <button type="button" class="refresh-button" id="refreshDepartments">
+                        <span data-icon="refresh-cw"></span>
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <span data-icon="search"></span>
+
+                        <input type="text"
+                            id="departmentSearch"
+                            placeholder="Search department, head or email...">
+                    </div>
+
+                    <select id="departmentStatusFilter" aria-label="Filter departments">
+                        <option value="ALL">All Departments</option>
+                        <option value="ACTIVE">Active</option>
+                        <option value="INACTIVE">Inactive</option>
+                    </select>
+
+                </div>
+
+                <!-- DEPARTMENT TABLE -->
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DEPARTMENT</th>
+                                <th>DEPARTMENT HEAD</th>
+                                <th>CONTACT EMAIL</th>
+                                <th>CONTACT NUMBER</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="departmentTableBody">
+                            <tr>
+                                <td colspan="6" class="table-message">
+                                    Loading departments...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="departmentCount">Loading departments...</span>
+                    <span>Department Administration</span>
+                </div>
+
+            </section>
+
+            <!-- INFORMATION PANEL -->
+            <section class="panel information-panel">
+
+                <div class="information-icon">
+                    <span data-icon="info"></span>
+                </div>
+
+                <div>
+                    <h3>Department Management Guidelines</h3>
+
+                    <p>
+                        Deactivating a department prevents it from being
+                        selected for new assignments. Existing complaint
+                        records remain available for administrative tracking.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <div>
+                    <strong>CivicSphere</strong>
+                    <span>Public Complaint Management System</span>
+                </div>
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    CivicSphere. All rights reserved.
+                </p>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ADD / EDIT DEPARTMENT MODAL -->
+<div class="modal-overlay" id="departmentModal">
+
+    <div class="modal-box department-modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="departmentModalTitle">Add Department</h3>
+
+                <p id="departmentModalDescription">
+                    Enter the department information below.
+                </p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeDepartmentModal">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="departmentForm">
+
+            <input type="hidden" id="departmentId">
+
+            <div class="form-group">
+                <label for="departmentName">
+                    Department Name <span>*</span>
+                </label>
+
+                <input type="text"
+                    id="departmentName"
+                    maxlength="100"
+                    placeholder="Example: Water Supply Department"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="departmentDescription">
+                    Description
+                </label>
+
+                <textarea id="departmentDescription"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Describe the department's responsibilities..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="departmentHead">
+                    Department Head
+                </label>
+
+                <input type="text"
+                    id="departmentHead"
+                    maxlength="100"
+                    placeholder="Enter department head name">
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="departmentEmail">
+                        Contact Email
+                    </label>
+
+                    <input type="email"
+                        id="departmentEmail"
+                        maxlength="100"
+                        placeholder="department@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="departmentPhone">
+                        Contact Number
+                    </label>
+
+                    <input type="tel"
+                        id="departmentPhone"
+                        maxlength="20"
+                        placeholder="Enter contact number">
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancelDepartment">
+                    Cancel
+                </button>
+
+                <button type="submit" class="confirm-button" id="saveDepartmentButton">
+                    Save Department
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- LOGOUT CONFIRMATION -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">
+            <span data-icon="log-out"></span>
+        </div>
+
+        <h3>Confirm Logout</h3>
+
+        <p>
+            Are you sure you want to log out of the administration portal?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="cancel-button" id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-button" id="confirmLogout">
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <span class="toast-icon" data-icon="check-circle-2"></span>
+    <span id="toastMessage">Operation completed.</span>
+</div>
+
+<script src="admin-departments.js"></script>
+
+</body>
+</html>

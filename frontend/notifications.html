@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | CivicSphere</title>
+
+    <link rel="stylesheet" href="notifications.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body style="visibility: hidden;">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <div class="brand-icon">CS</div>
+            <div class="brand-text">
+                <h2>CivicSphere</h2>
+                <span>Citizen Services Portal</span>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="submit-complaint.html">Submit Complaint</a>
+            <a href="track-complaint.html">Track Complaints</a>
+            <a href="complaint-history.html">Complaint History</a>
+            <a href="notifications.html" class="active">Notifications</a>
+        </nav>
+
+        <div class="navbar-right">
+
+            <div class="profile-section">
+                <div class="profile-avatar" id="profileInitials">CS</div>
+
+                <div class="profile-info">
+                    <strong id="topName">Citizen</strong>
+                    <span id="topEmail">Loading...</span>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- PAGE HEADER -->
+        <section class="page-header">
+
+            <div>
+                <div class="breadcrumb">
+                    Dashboard <span>/</span> Notifications
+                </div>
+
+                <h1>Notifications</h1>
+
+                <p>
+                    Stay updated on your complaints and important service activities.
+                </p>
+            </div>
+
+            <div class="notification-header-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                    <path d="M10 21h4"></path>
+                </svg>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">
+                    <span>01</span>
+                </div>
+
+                <div>
+                    <p>Total Notifications</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon unread-icon">
+                    <span>02</span>
+                </div>
+
+                <div>
+                    <p>Unread Notifications</p>
+                    <h2 id="unreadCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon read-icon">
+                    <span>03</span>
+                </div>
+
+                <div>
+                    <p>Read Notifications</p>
+                    <h2 id="readCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- NOTIFICATION CONTENT -->
+        <section class="notification-card">
+
+            <div class="notification-card-header">
+
+                <div>
+                    <h2>Notification History</h2>
+                    <p>All your recent complaint updates in one place.</p>
+                </div>
+
+                <button class="mark-all-button" id="markAllButton">
+                    Mark all as read
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="filter-section">
+
+                <div class="filter-tabs">
+
+                    <button class="filter-button active" data-filter="ALL">
+                        All
+                        <span id="allFilterCount">0</span>
+                    </button>
+
+                    <button class="filter-button" data-filter="UNREAD">
+                        Unread
+                        <span id="unreadFilterCount">0</span>
+                    </button>
+
+                    <button class="filter-button" data-filter="READ">
+                        Read
+                        <span id="readFilterCount">0</span>
+                    </button>
+
+                </div>
+
+                <button class="refresh-button" id="refreshButton">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 7v5h-5"></path>
+                        <path d="M4 17v-5h5"></path>
+                        <path d="M5.5 9a7 7 0 0 1 12-2L20 12"></path>
+                        <path d="M4 12l2.5 5a7 7 0 0 0 12-2"></path>
+                    </svg>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- NOTIFICATION LIST -->
+            <div class="notification-list" id="notificationList">
+
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p>Loading notifications...</p>
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="notification-card-footer">
+                <span id="notificationSummary">
+                    Loading notification history...
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION CARD -->
+        <section class="information-card">
+
+            <div class="information-icon">i</div>
+
+            <div>
+                <h3>Stay informed about your complaints</h3>
+
+                <p>
+                    CivicSphere sends notifications whenever your complaint
+                    is submitted, assigned to a department, or its status changes.
+                    Select a notification to view the related complaint.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 CivicSphere. All rights reserved.</p>
+            <span>Transparent Governance. Better Communities.</span>
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const API_URL = "http://127.0.0.1:8080";
+
+        let notifications = [];
+        let currentFilter = "ALL";
+
+
+        /* =====================================
+           SESSION VERIFICATION
+        ===================================== */
+
+        async function verifyCitizenSession() {
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/auth/status",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+                const session = await response.json();
+
+                if (!session.authenticated) {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+                if (session.role !== "ROLE_CITIZEN") {
+                    window.location.href = "login.html";
+                    return false;
+                }
+
+
+                const profileResponse = await fetch(
+                    API_URL + "/api/auth/profile",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!profileResponse.ok) {
+                    throw new Error("Unable to load citizen profile.");
+                }
+
+                const profile = await profileResponse.json();
+
+                const fullName = profile.fullName || "Citizen";
+
+                document.getElementById("topName").textContent = fullName;
+                document.getElementById("topEmail").textContent =
+                    profile.email || "";
+
+                document.getElementById("profileInitials").textContent =
+                    getInitials(fullName);
+
+                document.body.style.visibility = "visible";
+
+                return true;
+
+            } catch (error) {
+
+                console.error("Session verification error:", error);
+
+                window.location.href = "login.html";
+
+                return false;
+            }
+
+        }
+
+
+        /* =====================================
+           PROFILE INITIALS
+        ===================================== */
+
+        function getInitials(name) {
+
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(word => word.charAt(0).toUpperCase())
+                .join("");
+
+        }
+
+
+        /* =====================================
+           LOAD NOTIFICATIONS
+        ===================================== */
+
+        async function loadNotifications() {
+
+            const list = document.getElementById("notificationList");
+
+            list.innerHTML = `
+                <div class="loading-state">
+                    <div class="loader"></div>
+                    <p>Loading notifications...</p>
+                </div>
+            `;
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/api/notifications",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to fetch notifications.");
+                }
+
+                notifications = await response.json();
+
+                if (!Array.isArray(notifications)) {
+                    notifications = [];
+                }
+
+                updateStatistics();
+
+                displayNotifications();
+
+            } catch (error) {
+
+                console.error("Notification loading error:", error);
+
+                list.innerHTML = `
+                    <div class="error-state">
+                        <h3>Unable to load notifications</h3>
+                        <p>Please refresh the page and try again.</p>
+                    </div>
+                `;
+
+                document.getElementById("notificationSummary").textContent =
+                    "Unable to load notification history.";
+
+            }
+
+        }
+
+
+        /* =====================================
+           UPDATE STATISTICS
+        ===================================== */
+
+        function updateStatistics() {
+
+            const total = notifications.length;
+
+            const unread = notifications.filter(
+                notification => notification.read === false
+            ).length;
+
+            const read = total - unread;
+
+            document.getElementById("totalCount").textContent = total;
+
+            document.getElementById("unreadCount").textContent = unread;
+
+            document.getElementById("readCount").textContent = read;
+
+
+            document.getElementById("allFilterCount").textContent = total;
+
+            document.getElementById("unreadFilterCount").textContent = unread;
+
+            document.getElementById("readFilterCount").textContent = read;
+
+
+            document.getElementById("markAllButton").disabled = unread === 0;
+
+        }
+
+
+        /* =====================================
+           DISPLAY NOTIFICATIONS
+        ===================================== */
+
+        function displayNotifications() {
+
+            const list = document.getElementById("notificationList");
+
+            list.innerHTML = "";
+
+            let filteredNotifications = notifications;
+
+            if (currentFilter === "UNREAD") {
+
+                filteredNotifications = notifications.filter(
+                    notification => notification.read === false
+                );
+
+            } else if (currentFilter === "READ") {
+
+                filteredNotifications = notifications.filter(
+                    notification => notification.read === true
+                );
+
+            }
+
+
+            if (filteredNotifications.length === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "empty-state";
+
+                empty.innerHTML = `
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.5">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
+                    </div>
+                    <h3>No notifications found</h3>
+                    <p>There are no notifications in this category.</p>
+                `;
+
+                list.appendChild(empty);
+
+                updateSummary(filteredNotifications.length);
+
+                return;
+
+            }
+
+
+            filteredNotifications.forEach(notification => {
+
+                const item = document.createElement("div");
+
+                item.className =
+                    "notification-item " +
+                    (notification.read ? "read-item" : "unread-item");
+
+
+                const icon = document.createElement("div");
+
+                icon.className =
+                    "notification-item-icon " +
+                    getNotificationIconClass(notification.type);
+
+                icon.textContent = getNotificationSymbol(notification.type);
+
+
+                const content = document.createElement("div");
+
+                content.className = "notification-content";
+
+
+                const title = document.createElement("h3");
+
+                title.textContent = getNotificationTitle(notification.type);
+
+
+                const message = document.createElement("p");
+
+                message.textContent = notification.message || "New notification";
+
+
+                const meta = document.createElement("div");
+
+                meta.className = "notification-meta";
+
+
+                const date = document.createElement("span");
+
+                date.textContent = formatDate(notification.createdAt);
+
+
+                const complaint = document.createElement("span");
+
+                complaint.textContent = notification.complaintId
+                    ? "Complaint #" + notification.complaintId
+                    : "General notification";
+
+
+                meta.appendChild(date);
+                meta.appendChild(complaint);
+
+
+                content.appendChild(title);
+                content.appendChild(message);
+                content.appendChild(meta);
+
+
+                const right = document.createElement("div");
+
+                right.className = "notification-item-right";
+
+
+                const status = document.createElement("span");
+
+                status.className =
+                    notification.read ? "read-label" : "unread-label";
+
+                status.textContent =
+                    notification.read ? "Read" : "Unread";
+
+
+                const action = document.createElement("button");
+
+                action.className = "view-notification-button";
+
+                action.textContent = notification.complaintId
+                    ? "View Complaint"
+                    : "View";
+
+
+                action.addEventListener("click", () => {
+                    openNotification(notification);
+                });
+
+
+                right.appendChild(status);
+                right.appendChild(action);
+
+
+                item.appendChild(icon);
+                item.appendChild(content);
+                item.appendChild(right);
+
+
+                item.addEventListener("click", event => {
+
+                    if (event.target.closest("button")) {
+                        return;
+                    }
+
+                    openNotification(notification);
+
+                });
+
+
+                list.appendChild(item);
+
+            });
+
+
+            updateSummary(filteredNotifications.length);
+
+        }
+
+
+        /* =====================================
+           NOTIFICATION TITLES
+        ===================================== */
+
+        function getNotificationTitle(type) {
+
+            switch (type) {
+
+                case "COMPLAINT_SUBMITTED":
+                    return "Complaint Submitted";
+
+                case "STATUS_UPDATE":
+                    return "Complaint Status Updated";
+
+                case "ASSIGNMENT":
+                    return "Department Assignment";
+
+                default:
+                    return "CivicSphere Notification";
+
+            }
+
+        }
+
+
+        /* =====================================
+           NOTIFICATION ICONS
+        ===================================== */
+
+        function getNotificationSymbol(type) {
+
+            switch (type) {
+
+                case "COMPLAINT_SUBMITTED":
+                    return "✓";
+
+                case "STATUS_UPDATE":
+                    return "↻";
+
+                case "ASSIGNMENT":
+                    return "A";
+
+                default:
+                    return "N";
+
+            }
+
+        }
+
+
+        function getNotificationIconClass(type) {
+
+            switch (type) {
+
+                case "COMPLAINT_SUBMITTED":
+                    return "submitted-icon";
+
+                case "STATUS_UPDATE":
+                    return "status-icon";
+
+                case "ASSIGNMENT":
+                    return "assignment-icon";
+
+                default:
+                    return "default-icon";
+
+            }
+
+        }
+
+
+        /* =====================================
+           DATE FORMATTING
+        ===================================== */
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Date unavailable";
+            }
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return "Date unavailable";
+            }
+
+            return date.toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        }
+
+
+        /* =====================================
+           NOTIFICATION SUMMARY
+        ===================================== */
+
+        function updateSummary(count) {
+
+            document.getElementById("notificationSummary").textContent =
+                "Showing " + count + " notification(s)";
+
+        }
+
+
+        /* =====================================
+           CSRF TOKEN
+        ===================================== */
+
+        async function getCsrfHeaders() {
+
+            const response = await fetch(
+                API_URL + "/api/csrf",
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve CSRF token.");
+            }
+
+            const csrf = await response.json();
+
+            return {
+                [csrf.headerName]: csrf.token,
+                "Content-Type": "application/json"
+            };
+
+        }
+
+
+        /* =====================================
+           MARK ONE NOTIFICATION AS READ
+        ===================================== */
+
+        async function markAsRead(notificationId) {
+
+            const headers = await getCsrfHeaders();
+
+            const response = await fetch(
+                API_URL + "/api/notifications/" + notificationId + "/read",
+                {
+                    method: "PUT",
+                    headers: headers,
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to mark notification as read.");
+            }
+
+        }
+
+
+        /* =====================================
+           OPEN NOTIFICATION
+        ===================================== */
+
+        async function openNotification(notification) {
+
+            try {
+
+                if (!notification.read) {
+
+                    await markAsRead(notification.id);
+
+                    notification.read = true;
+
+                    updateStatistics();
+
+                }
+
+                if (notification.complaintId) {
+
+                    window.location.href =
+                        "track-complaint.html?id=" +
+                        encodeURIComponent(notification.complaintId);
+
+                } else {
+
+                    displayNotifications();
+
+                }
+
+            } catch (error) {
+
+                console.error("Notification action error:", error);
+
+                alert("Unable to open this notification. Please try again.");
+
+            }
+
+        }
+
+
+        /* =====================================
+           MARK ALL AS READ
+        ===================================== */
+
+        async function markAllAsRead() {
+
+            const unreadCount = notifications.filter(
+                notification => notification.read === false
+            ).length;
+
+            if (unreadCount === 0) {
+                return;
+            }
+
+            try {
+
+                const headers = await getCsrfHeaders();
+
+                const response = await fetch(
+                    API_URL + "/api/notifications/read-all",
+                    {
+                        method: "PUT",
+                        headers: headers,
+                        credentials: "include"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to mark all notifications as read.");
+                }
+
+                notifications.forEach(notification => {
+                    notification.read = true;
+                });
+
+                updateStatistics();
+
+                displayNotifications();
+
+            } catch (error) {
+
+                console.error("Mark all as read error:", error);
+
+                alert("Unable to update notifications. Please try again.");
+
+            }
+
+        }
+
+
+        /* =====================================
+           FILTER BUTTONS
+        ===================================== */
+
+        document.querySelectorAll(".filter-button").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                document.querySelectorAll(".filter-button").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                currentFilter = button.dataset.filter;
+
+                displayNotifications();
+
+            });
+
+        });
+
+
+        /* =====================================
+           REFRESH BUTTON
+        ===================================== */
+
+        document.getElementById("refreshButton")
+            .addEventListener("click", loadNotifications);
+
+
+        /* =====================================
+           MARK ALL BUTTON
+        ===================================== */
+
+        document.getElementById("markAllButton")
+            .addEventListener("click", markAllAsRead);
+
+
+        /* =====================================
+           LOGOUT
+        ===================================== */
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async () => {
+
+                try {
+
+                    const headers = await getCsrfHeaders();
+
+                    const response = await fetch(
+                        API_URL + "/api/auth/logout",
+                        {
+                            method: "POST",
+                            headers: headers,
+                            credentials: "include"
+                        }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Logout failed.");
+                    }
+
+                    window.location.href = "login.html";
+
+                } catch (error) {
+
+                    console.error("Logout error:", error);
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            });
+
+
+        /* =====================================
+           INITIALIZE PAGE
+        ===================================== */
+
+        async function initializePage() {
+
+            const authenticated = await verifyCitizenSession();
+
+            if (!authenticated) {
+                return;
+            }
+
+            await loadNotifications();
+
+        }
+
+        initializePage();
+
+    </script>
+
+</body>
+
+</html>
