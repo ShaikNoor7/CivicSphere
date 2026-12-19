@@ -5,7 +5,7 @@
    LOCAL SVG ICONS - NO CDN REQUIRED
 ========================================== */
 
-const API_URL = "http://127.0.0.1:8080";
+const API_URL = "https://civicsphere-sqfd.onrender.com";
 
 let allFeedback = [];
 let filteredFeedback = [];
