@@ -1,5 +1,6 @@
 package com.example.demo.config;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.context.annotation.Bean;
@@ -42,12 +43,19 @@ public class SecurityConfig {
             // Authorization Configuration
             .authorizeHttpRequests(auth -> auth
 
-                    // Public GET APIs
-                    .requestMatchers(HttpMethod.GET, "/api/csrf")
-                    .permitAll()
+                    // Public website endpoints
+                    .requestMatchers(
+                            HttpMethod.GET,
+                            "/",
+                            "/error"
+                    ).permitAll()
 
-                    .requestMatchers(HttpMethod.GET, "/api/auth/status")
-                    .permitAll()
+                    // Public GET APIs
+                    .requestMatchers(
+                            HttpMethod.GET,
+                            "/api/csrf",
+                            "/api/auth/status"
+                    ).permitAll()
 
                     // Public Registration and Login
                     .requestMatchers(
@@ -66,7 +74,7 @@ public class SecurityConfig {
                             "/api/complaints/admin/**"
                     ).hasRole("ADMIN")
 
-                    // All remaining APIs require authentication
+                    // All remaining requests require authentication
                     .anyRequest().authenticated()
             )
 
@@ -110,10 +118,20 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
-                "http://127.0.0.1:5500",
-                "http://localhost:5500"
-        ));
+        List<String> allowedOrigins = new ArrayList<>();
+
+        // Local development
+        allowedOrigins.add("http://127.0.0.1:5500");
+        allowedOrigins.add("http://localhost:5500");
+
+        // Production frontend URL from Render environment variable
+        String frontendUrl = System.getenv("FRONTEND_URL");
+
+        if (frontendUrl != null && !frontendUrl.isBlank()) {
+            allowedOrigins.add(frontendUrl.trim());
+        }
+
+        configuration.setAllowedOrigins(allowedOrigins);
 
         configuration.setAllowedMethods(List.of(
                 "GET",
