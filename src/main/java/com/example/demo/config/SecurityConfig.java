@@ -31,16 +31,35 @@ public class SecurityConfig {
                 new CsrfTokenRequestAttributeHandler();
 
         http
+
+            // ==========================================
+            // CORS CONFIGURATION
+            // ==========================================
+
             .cors(Customizer.withDefaults())
+
+            // ==========================================
+            // CSRF PROTECTION
+            // ==========================================
 
             .csrf(csrf -> csrf
                     .csrfTokenRepository(csrfRepository)
-                    .csrfTokenRequestHandler(csrfHandler))
+                    .csrfTokenRequestHandler(csrfHandler)
+            )
+
+            // ==========================================
+            // AUTHORIZATION
+            // ==========================================
 
             .authorizeHttpRequests(auth -> auth
 
-                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                    // Allow preflight requests
+                    .requestMatchers(
+                            HttpMethod.OPTIONS,
+                            "/**"
+                    ).permitAll()
 
+                    // Public GET endpoints
                     .requestMatchers(
                             HttpMethod.GET,
                             "/",
@@ -49,46 +68,99 @@ public class SecurityConfig {
                             "/api/auth/status"
                     ).permitAll()
 
+                    // Public registration and login
                     .requestMatchers(
                             HttpMethod.POST,
                             "/api/citizens/register",
                             "/api/citizens/login"
                     ).permitAll()
 
-                    .requestMatchers("/api/admin/**")
-                    .hasRole("ADMIN")
+                    // ==================================
+                    // ADMIN ENDPOINTS
+                    // ==================================
 
+                    // All /api/admin/** endpoints
+                    // require ROLE_ADMIN
+                    .requestMatchers(
+                            "/api/admin/**"
+                    ).hasRole("ADMIN")
+
+                    // Admin complaint status update
                     .requestMatchers(
                             HttpMethod.PUT,
                             "/api/complaints/admin/**"
                     ).hasRole("ADMIN")
 
+                    // ==================================
+                    // ALL OTHER ENDPOINTS
+                    // ==================================
+
                     .anyRequest().authenticated()
             )
 
+            // ==========================================
+            // SESSION MANAGEMENT
+            // ==========================================
+
             .sessionManagement(session -> session
-                    .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
+                    .sessionCreationPolicy(
+                            SessionCreationPolicy.IF_REQUIRED
+                    )
+            )
+
+            // ==========================================
+            // DISABLE FORM LOGIN
+            // ==========================================
 
             .formLogin(AbstractHttpConfigurer::disable)
+
+            // ==========================================
+            // DISABLE HTTP BASIC
+            // ==========================================
+
             .httpBasic(AbstractHttpConfigurer::disable)
 
+            // ==========================================
+            // LOGOUT
+            // ==========================================
+
             .logout(logout -> logout
+
                     .logoutUrl("/api/auth/logout")
+
                     .invalidateHttpSession(true)
+
                     .clearAuthentication(true)
-                    .deleteCookies("JSESSIONID", "XSRF-TOKEN")
-                    .logoutSuccessHandler((request, response, authentication) -> {
-                        response.setStatus(200);
-                        response.setContentType("application/json");
-                        response.setCharacterEncoding("UTF-8");
-                        response.getWriter().write(
-                                "{\"message\":\"Logged out successfully\"}"
-                        );
-                    })
+
+                    .deleteCookies(
+                            "JSESSIONID",
+                            "XSRF-TOKEN"
+                    )
+
+                    .logoutSuccessHandler(
+                            (request, response, authentication) -> {
+
+                                response.setStatus(200);
+
+                                response.setContentType(
+                                        "application/json"
+                                );
+
+                                response.setCharacterEncoding("UTF-8");
+
+                                response.getWriter().write(
+                                        "{\"message\":\"Logged out successfully\"}"
+                                );
+                            }
+                    )
             );
 
         return http.build();
     }
+
+    // ==========================================
+    // CORS CONFIGURATION SOURCE
+    // ==========================================
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
@@ -102,13 +174,17 @@ public class SecurityConfig {
         allowedOrigins.add("http://localhost:5500");
 
         // Production frontend
-        allowedOrigins.add("https://civicsphere-dalp.netlify.app");
+        allowedOrigins.add(
+                "https://civicsphere-dalp.netlify.app"
+        );
 
         // Render environment variable
         String frontendUrl = System.getenv("FRONTEND_URL");
 
         if (frontendUrl != null && !frontendUrl.isBlank()) {
-            String origin = frontendUrl.trim().replaceAll("/+$", "");
+
+            String origin = frontendUrl.trim()
+                    .replaceAll("/+$", "");
 
             if (!allowedOrigins.contains(origin)) {
                 allowedOrigins.add(origin);
@@ -138,7 +214,10 @@ public class SecurityConfig {
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
 
-        source.registerCorsConfiguration("/**", configuration);
+        source.registerCorsConfiguration(
+                "/**",
+                configuration
+        );
 
         return source;
     }
