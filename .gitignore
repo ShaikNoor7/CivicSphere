@@ -55,3 +55,9 @@ build/
 Thumbs.db
 # Protect local database credentials
 /src/main/resources/application.properties
+
+# TiDB Cloud credentials
+/src/main/resources/application-tidb.properties
+# Local database backups and certificates
+*.sql
+*.pem
