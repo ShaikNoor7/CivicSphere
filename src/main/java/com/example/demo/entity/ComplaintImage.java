@@ -20,8 +20,13 @@ public class ComplaintImage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 500)
+    // Cloudinary secure image URL
+    @Column(nullable = false, length = 1000)
     private String imagePath;
+
+    // Cloudinary public ID used for deletion
+    @Column(length = 255)
+    private String publicId;
 
     @Column(length = 255)
     private String originalFileName;
@@ -53,6 +58,14 @@ public class ComplaintImage {
 
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
+    }
+
+    public String getPublicId() {
+        return publicId;
+    }
+
+    public void setPublicId(String publicId) {
+        this.publicId = publicId;
     }
 
     public String getOriginalFileName() {

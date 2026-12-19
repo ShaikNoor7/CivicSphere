@@ -1,19 +1,15 @@
+
 package com.example.demo.controller;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.net.URI;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -31,9 +27,6 @@ import com.example.demo.service.ComplaintService;
 public class ComplaintController {
 
     private final ComplaintService complaintService;
-
-    @Value("${app.upload.dir:uploads/complaints}")
-    private String uploadDirectory;
 
     public ComplaintController(ComplaintService complaintService) {
         this.complaintService = complaintService;
@@ -109,15 +102,7 @@ public class ComplaintController {
 
         } catch (RuntimeException e) {
 
-            System.err.println(
-                    "========== COMPLAINT SUBMISSION ERROR =========="
-            );
-
             e.printStackTrace();
-
-            System.err.println(
-                    "================================================="
-            );
 
             Throwable cause = e;
 
@@ -190,7 +175,6 @@ public class ComplaintController {
             complaintData.put("pincode", complaint.getPincode());
             complaintData.put("status", complaint.getStatus());
 
-            // Rejection reason
             complaintData.put(
                     "rejectionReason",
                     complaint.getRejectionReason() == null
@@ -251,7 +235,6 @@ public class ComplaintController {
             result.put("landmark", complaint.getLandmark());
             result.put("status", complaint.getStatus());
 
-            // Rejection reason
             result.put(
                     "rejectionReason",
                     complaint.getRejectionReason() == null
@@ -327,7 +310,7 @@ public class ComplaintController {
     }
 
     // ==========================================
-    // 5. GET ACTUAL COMPLAINT IMAGE
+    // 5. GET ACTUAL COMPLAINT IMAGE - CLOUDINARY
     // ==========================================
 
     @GetMapping("/{complaintId}/images/{imageId}")
@@ -362,71 +345,39 @@ public class ComplaintController {
                             imageId
                     );
 
-            Path uploadRoot = Paths.get(uploadDirectory)
-                    .toAbsolutePath()
-                    .normalize();
+            String imageUrl = image.getImagePath();
 
-            Path imagePath = Paths.get(image.getImagePath())
-                    .toAbsolutePath()
-                    .normalize();
+            if (imageUrl == null || imageUrl.isBlank()) {
+                return ResponseEntity.notFound().build();
+            }
 
-            if (!imagePath.startsWith(uploadRoot)) {
+            URI uri = URI.create(imageUrl);
+
+            if (!"https".equalsIgnoreCase(uri.getScheme())
+                    || uri.getHost() == null
+                    || !uri.getHost().equalsIgnoreCase("res.cloudinary.com")) {
 
                 return ResponseEntity.status(403)
                         .body(Map.of("message", "Invalid image location"));
             }
 
-            if (!Files.exists(imagePath)
-                    || !Files.isRegularFile(imagePath)) {
-
-                return ResponseEntity.notFound().build();
-            }
-
-            Resource resource = new UrlResource(imagePath.toUri());
-
-            if (!resource.exists() || !resource.isReadable()) {
-
-                return ResponseEntity.notFound().build();
-            }
-
-            MediaType contentType;
-
-            String storedContentType = image.getContentType();
-
-            if ("image/jpeg".equalsIgnoreCase(storedContentType)) {
-                contentType = MediaType.IMAGE_JPEG;
-
-            } else if ("image/png".equalsIgnoreCase(storedContentType)) {
-                contentType = MediaType.IMAGE_PNG;
-
-            } else if ("image/webp".equalsIgnoreCase(storedContentType)) {
-                contentType = MediaType.parseMediaType("image/webp");
-
-            } else {
-
-                return ResponseEntity.badRequest()
-                        .body(Map.of("message", "Unsupported image type"));
-            }
-
-            return ResponseEntity.ok()
-                    .contentType(contentType)
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .location(uri)
                     .header(
-                            HttpHeaders.CONTENT_DISPOSITION,
-                            "inline"
+                            HttpHeaders.CACHE_CONTROL,
+                            "private, no-store"
                     )
-                    .body(resource);
+                    .build();
+
+        } catch (IllegalArgumentException e) {
+
+            return ResponseEntity.badRequest()
+                    .body(Map.of("message", "Invalid image URL"));
 
         } catch (RuntimeException e) {
 
             return ResponseEntity.status(404)
                     .body(Map.of("message", "Complaint image not found"));
-
-        } catch (IOException e) {
-
-            e.printStackTrace();
-
-            return ResponseEntity.internalServerError()
-                    .body(Map.of("message", "Unable to read complaint image"));
         }
     }
 
@@ -524,7 +475,6 @@ public class ComplaintController {
 
             String status = request.get("status");
 
-            // Accept either "rejectionReason" or existing "remarks".
             String remarks = request.get("rejectionReason");
 
             if (remarks == null || remarks.isBlank()) {

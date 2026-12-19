@@ -1,3 +1,4 @@
+
 package com.example.demo.config;
 
 import java.util.ArrayList;
@@ -20,8 +21,14 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 public class SecurityConfig {
 
+    // ==========================================
+    // SECURITY FILTER CHAIN
+    // ==========================================
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            CorsConfigurationSource corsConfigurationSource)
             throws Exception {
 
         CookieCsrfTokenRepository csrfRepository =
@@ -32,24 +39,26 @@ public class SecurityConfig {
 
         http
 
-            // ==========================================
-            // CORS CONFIGURATION
-            // ==========================================
+            // ==================================
+            // CORS
+            // ==================================
 
-            .cors(Customizer.withDefaults())
+            .cors(cors -> cors
+                    .configurationSource(corsConfigurationSource)
+            )
 
-            // ==========================================
+            // ==================================
             // CSRF PROTECTION
-            // ==========================================
+            // ==================================
 
             .csrf(csrf -> csrf
                     .csrfTokenRepository(csrfRepository)
                     .csrfTokenRequestHandler(csrfHandler)
             )
 
-            // ==========================================
+            // ==================================
             // AUTHORIZATION
-            // ==========================================
+            // ==================================
 
             .authorizeHttpRequests(auth -> auth
 
@@ -75,12 +84,7 @@ public class SecurityConfig {
                             "/api/citizens/login"
                     ).permitAll()
 
-                    // ==================================
-                    // ADMIN ENDPOINTS
-                    // ==================================
-
-                    // All /api/admin/** endpoints
-                    // require ROLE_ADMIN
+                    // Admin endpoints
                     .requestMatchers(
                             "/api/admin/**"
                     ).hasRole("ADMIN")
@@ -91,16 +95,13 @@ public class SecurityConfig {
                             "/api/complaints/admin/**"
                     ).hasRole("ADMIN")
 
-                    // ==================================
-                    // ALL OTHER ENDPOINTS
-                    // ==================================
-
+                    // All remaining endpoints
                     .anyRequest().authenticated()
             )
 
-            // ==========================================
+            // ==================================
             // SESSION MANAGEMENT
-            // ==========================================
+            // ==================================
 
             .sessionManagement(session -> session
                     .sessionCreationPolicy(
@@ -108,44 +109,37 @@ public class SecurityConfig {
                     )
             )
 
-            // ==========================================
+            // ==================================
             // DISABLE FORM LOGIN
-            // ==========================================
+            // ==================================
 
             .formLogin(AbstractHttpConfigurer::disable)
 
-            // ==========================================
+            // ==================================
             // DISABLE HTTP BASIC
-            // ==========================================
+            // ==================================
 
             .httpBasic(AbstractHttpConfigurer::disable)
 
-            // ==========================================
+            // ==================================
             // LOGOUT
-            // ==========================================
+            // ==================================
 
             .logout(logout -> logout
-
                     .logoutUrl("/api/auth/logout")
-
                     .invalidateHttpSession(true)
-
                     .clearAuthentication(true)
-
                     .deleteCookies(
                             "JSESSIONID",
                             "XSRF-TOKEN"
                     )
-
                     .logoutSuccessHandler(
                             (request, response, authentication) -> {
 
                                 response.setStatus(200);
-
                                 response.setContentType(
                                         "application/json"
                                 );
-
                                 response.setCharacterEncoding("UTF-8");
 
                                 response.getWriter().write(
@@ -165,7 +159,8 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new CorsConfiguration();
+        CorsConfiguration configuration =
+                new CorsConfiguration();
 
         List<String> allowedOrigins = new ArrayList<>();
 
@@ -193,23 +188,30 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(allowedOrigins);
 
+        // Allowed HTTP methods
         configuration.setAllowedMethods(List.of(
                 "GET",
                 "POST",
                 "PUT",
                 "PATCH",
                 "DELETE",
-                "OPTIONS"
+                "OPTIONS",
+                "HEAD"
         ));
 
-        configuration.setAllowedHeaders(List.of(
-                "Content-Type",
-                "X-XSRF-TOKEN",
-                "Accept",
-                "Origin"
+        // Allow request headers
+        configuration.setAllowedHeaders(List.of("*"));
+
+        // Expose response headers
+        configuration.setExposedHeaders(List.of(
+                "X-XSRF-TOKEN"
         ));
 
+        // Allow cookies and sessions
         configuration.setAllowCredentials(true);
+
+        // Cache preflight response
+        configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();

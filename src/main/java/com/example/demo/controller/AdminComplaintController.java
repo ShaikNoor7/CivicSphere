@@ -1,20 +1,15 @@
+
 package com.example.demo.controller;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.net.URI;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -30,9 +25,6 @@ public class AdminComplaintController {
     private final ComplaintRepository complaintRepository;
     private final ComplaintService complaintService;
 
-    @Value("${app.upload.dir:uploads/complaints}")
-    private String uploadDirectory;
-
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("dd MMM yyyy, hh:mm a");
 
@@ -45,7 +37,7 @@ public class AdminComplaintController {
     }
 
     // ==========================================
-    // GET ALL COMPLAINTS
+    // 1. GET ALL COMPLAINTS
     // ==========================================
 
     @GetMapping
@@ -65,15 +57,12 @@ public class AdminComplaintController {
             data.put("category", complaint.getCategory());
             data.put("department", complaint.getDepartment());
             data.put("priority", complaint.getPriority());
-
             data.put("address", complaint.getAddress());
             data.put("city", complaint.getCity());
             data.put("pincode", complaint.getPincode());
             data.put("landmark", complaint.getLandmark());
-
             data.put("status", complaint.getStatus());
 
-            // Display date and time
             data.put(
                     "createdAt",
                     complaint.getCreatedAt() != null
@@ -81,7 +70,6 @@ public class AdminComplaintController {
                             : null
             );
 
-            // ISO date for frontend date filtering
             data.put(
                     "createdAtDate",
                     complaint.getCreatedAt() != null
@@ -115,7 +103,7 @@ public class AdminComplaintController {
     }
 
     // ==========================================
-    // UPDATE COMPLAINT DEPARTMENT
+    // 2. UPDATE COMPLAINT DEPARTMENT
     // ==========================================
 
     @PutMapping("/{id}/department")
@@ -138,7 +126,7 @@ public class AdminComplaintController {
     }
 
     // ==========================================
-    // GET COMPLAINT IMAGES - ADMIN
+    // 3. GET COMPLAINT IMAGES - ADMIN
     // ==========================================
 
     @GetMapping("/{complaintId}/images")
@@ -148,7 +136,7 @@ public class AdminComplaintController {
         if (complaintId == null || complaintId <= 0) {
 
             return ResponseEntity.badRequest()
-                    .body("Invalid complaint ID.");
+                    .body(Map.of("message", "Invalid complaint ID."));
         }
 
         if (!complaintRepository.existsById(complaintId)) {
@@ -170,6 +158,7 @@ public class AdminComplaintController {
 
                 Object imageId = imageData.get("id");
 
+                // Do not expose internal storage information.
                 imageData.remove("imagePath");
 
                 imageData.put(
@@ -187,13 +176,18 @@ public class AdminComplaintController {
 
         } catch (RuntimeException e) {
 
+            e.printStackTrace();
+
             return ResponseEntity.internalServerError()
-                    .body("Unable to retrieve complaint images.");
+                    .body(Map.of(
+                            "message",
+                            "Unable to retrieve complaint images."
+                    ));
         }
     }
 
     // ==========================================
-    // GET ACTUAL COMPLAINT IMAGE - ADMIN
+    // 4. GET ACTUAL COMPLAINT IMAGE - CLOUDINARY
     // ==========================================
 
     @GetMapping("/{complaintId}/images/{imageId}")
@@ -205,7 +199,10 @@ public class AdminComplaintController {
                 || imageId == null || imageId <= 0) {
 
             return ResponseEntity.badRequest()
-                    .body("Invalid complaint or image ID.");
+                    .body(Map.of(
+                            "message",
+                            "Invalid complaint or image ID."
+                    ));
         }
 
         if (!complaintRepository.existsById(complaintId)) {
@@ -221,67 +218,58 @@ public class AdminComplaintController {
                             imageId
                     );
 
-            Path uploadRoot = Paths.get(uploadDirectory)
-                    .toAbsolutePath()
-                    .normalize();
+            String imageUrl = image.getImagePath();
 
-            Path imagePath = Paths.get(image.getImagePath())
-                    .toAbsolutePath()
-                    .normalize();
-
-            // Prevent access outside upload directory
-            if (!imagePath.startsWith(uploadRoot)) {
-
-                return ResponseEntity.status(403)
-                        .body("Access to this image is not allowed.");
-            }
-
-            if (!Files.exists(imagePath)
-                    || !Files.isRegularFile(imagePath)
-                    || !Files.isReadable(imagePath)) {
+            if (imageUrl == null || imageUrl.isBlank()) {
 
                 return ResponseEntity.notFound().build();
             }
 
-            String contentType = image.getContentType();
+            URI uri = URI.create(imageUrl);
 
-            if (contentType == null
-                    || !(contentType.equals("image/jpeg")
-                    || contentType.equals("image/png")
-                    || contentType.equals("image/webp"))) {
+            // Only allow HTTPS Cloudinary image URLs.
+            if (!"https".equalsIgnoreCase(uri.getScheme())
+                    || uri.getHost() == null
+                    || !uri.getHost().equalsIgnoreCase("res.cloudinary.com")) {
 
-                return ResponseEntity.badRequest()
-                        .body("Unsupported image format.");
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body(Map.of(
+                                "message",
+                                "Invalid image location."
+                        ));
             }
 
-            Resource resource = new UrlResource(imagePath.toUri());
-
-            if (!resource.exists() || !resource.isReadable()) {
-
-                return ResponseEntity.notFound().build();
-            }
-
-            return ResponseEntity.ok()
-                    .contentType(MediaType.parseMediaType(contentType))
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .location(uri)
                     .header(
-                            HttpHeaders.CONTENT_DISPOSITION,
-                            "inline"
+                            HttpHeaders.CACHE_CONTROL,
+                            "private, no-store"
                     )
-                    .body(resource);
+                    .build();
+
+        } catch (IllegalArgumentException e) {
+
+            return ResponseEntity.badRequest()
+                    .body(Map.of(
+                            "message",
+                            "Invalid image URL."
+                    ));
 
         } catch (RuntimeException e) {
 
-            return ResponseEntity.notFound().build();
+            e.printStackTrace();
 
-        } catch (IOException e) {
-
-            return ResponseEntity.internalServerError()
-                    .body("Unable to load complaint image.");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of(
+                            "message",
+                            "Complaint image not found."
+                    ));
         }
-    }
+
+    } // End of getComplaintImage()
 
     // ==========================================
-    // DELETE COMPLAINT IMAGE - ADMIN
+    // 5. DELETE COMPLAINT IMAGE - ADMIN
     // ==========================================
 
     @DeleteMapping("/{complaintId}/images/{imageId}")
@@ -294,7 +282,10 @@ public class AdminComplaintController {
         if (complaintId == null || complaintId <= 0
                 || imageId == null || imageId <= 0) {
 
-            response.put("message", "Invalid complaint or image ID.");
+            response.put(
+                    "message",
+                    "Invalid complaint or image ID."
+            );
 
             return ResponseEntity.badRequest().body(response);
         }
@@ -303,7 +294,7 @@ public class AdminComplaintController {
 
             response.put("message", "Complaint not found.");
 
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(404).body(response);
         }
 
         try {
@@ -330,6 +321,8 @@ public class AdminComplaintController {
             return ResponseEntity.badRequest().body(response);
 
         } catch (RuntimeException e) {
+
+            e.printStackTrace();
 
             response.put(
                     "message",

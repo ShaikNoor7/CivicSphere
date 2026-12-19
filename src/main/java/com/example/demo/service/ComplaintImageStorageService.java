@@ -1,146 +1,161 @@
 package com.example.demo.service;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 
 @Service
 public class ComplaintImageStorageService {
 
-    @Value("${app.upload.dir}")
-    private String uploadDirectory;
+    private final Cloudinary cloudinary;
 
     private static final long MAX_FILE_SIZE = 5 * 1024 * 1024;
 
-    public List<String> storeImages(List<MultipartFile> images)
+    private static final int MAX_IMAGES = 5;
+
+    public ComplaintImageStorageService(Cloudinary cloudinary) {
+        this.cloudinary = cloudinary;
+    }
+
+    /*
+     * Store images in Cloudinary.
+     */
+    public List<StoredImage> storeImages(List<MultipartFile> images)
             throws IOException {
 
-        List<String> savedPaths = new ArrayList<>();
+        List<StoredImage> savedImages = new ArrayList<>();
 
         if (images == null || images.isEmpty()) {
-            return savedPaths;
+            return savedImages;
         }
 
-        if (images.size() > 5) {
+        if (images.size() > MAX_IMAGES) {
             throw new IllegalArgumentException(
                     "You can upload a maximum of 5 images.");
         }
 
-        Path uploadPath = Paths.get(uploadDirectory)
-                .toAbsolutePath()
-                .normalize();
+        try {
 
-        Files.createDirectories(uploadPath);
+            for (MultipartFile image : images) {
 
-        for (MultipartFile image : images) {
+                if (image == null || image.isEmpty()) {
+                    continue;
+                }
 
-            if (image == null || image.isEmpty()) {
-                continue;
+                // Validate file size
+                if (image.getSize() > MAX_FILE_SIZE) {
+                    throw new IllegalArgumentException(
+                            "Each image must be 5 MB or smaller.");
+                }
+
+                // Validate MIME type
+                String contentType = image.getContentType();
+
+                if (contentType == null ||
+                        !(contentType.equals("image/jpeg") ||
+                          contentType.equals("image/png") ||
+                          contentType.equals("image/webp"))) {
+
+                    throw new IllegalArgumentException(
+                            "Only JPG, JPEG, PNG and WEBP images are allowed.");
+                }
+
+                // Validate actual image signature
+                byte[] imageBytes = image.getBytes();
+
+                validateImageSignature(imageBytes, contentType);
+
+                // Generate unique Cloudinary public ID
+                String publicId = UUID.randomUUID().toString();
+
+                // Upload to Cloudinary
+                Map<?, ?> result = cloudinary.uploader().upload(
+                        imageBytes,
+                        ObjectUtils.asMap(
+                                "folder", "civicsphere/complaints",
+                                "public_id", publicId,
+                                "resource_type", "image",
+                                "overwrite", false,
+                                "unique_filename", false,
+                                "use_filename", false
+                        )
+                );
+
+                String imageUrl = (String) result.get("secure_url");
+
+                String cloudinaryPublicId =
+                        (String) result.get("public_id");
+
+                if (imageUrl == null || cloudinaryPublicId == null) {
+                    throw new IOException(
+                            "Cloudinary did not return the image details.");
+                }
+
+                savedImages.add(
+                        new StoredImage(imageUrl, cloudinaryPublicId)
+                );
             }
 
-            if (image.getSize() > MAX_FILE_SIZE) {
-                throw new IllegalArgumentException(
-                        "Each image must be 5 MB or smaller.");
+            return savedImages;
+
+        } catch (IOException | RuntimeException exception) {
+
+            // Roll back already uploaded images if another upload fails
+            for (StoredImage savedImage : savedImages) {
+
+                try {
+                    deleteImage(savedImage.getPublicId());
+                } catch (IOException cleanupException) {
+                    exception.addSuppressed(cleanupException);
+                }
             }
 
-            String contentType = image.getContentType();
-
-            if (contentType == null ||
-                    !(contentType.equals("image/jpeg") ||
-                      contentType.equals("image/png") ||
-                      contentType.equals("image/webp"))) {
-
-                throw new IllegalArgumentException(
-                        "Only JPG, JPEG, PNG and WEBP images are allowed.");
-            }
-
-            String extension;
-
-            if (contentType.equals("image/jpeg")) {
-                extension = ".jpg";
-            } else if (contentType.equals("image/png")) {
-                extension = ".png";
-            } else {
-                extension = ".webp";
-            }
-
-            validateImageSignature(image, contentType);
-
-            String fileName = UUID.randomUUID() + extension;
-
-            Path destination = uploadPath.resolve(fileName).normalize();
-
-            if (!destination.startsWith(uploadPath)) {
-                throw new IllegalArgumentException(
-                        "Invalid file path.");
-            }
-
-            try (InputStream inputStream = image.getInputStream()) {
-                Files.copy(inputStream, destination);
-            }
-
-            savedPaths.add(uploadDirectory + "/" + fileName);
+            throw exception;
         }
-
-        return savedPaths;
     }
 
-    // Securely delete an uploaded complaint image
-    public void deleteImage(String imagePath) throws IOException {
+    /*
+     * Delete an image from Cloudinary using its public ID.
+     */
+    public void deleteImage(String publicId) throws IOException {
 
-        if (imagePath == null || imagePath.isBlank()) {
+        if (publicId == null || publicId.isBlank()) {
             throw new IllegalArgumentException(
-                    "Invalid image path.");
+                    "Invalid Cloudinary public ID.");
         }
 
-        Path uploadRoot = Paths.get(uploadDirectory)
-                .toAbsolutePath()
-                .normalize();
+        Map<?, ?> result = cloudinary.uploader().destroy(
+                publicId,
+                ObjectUtils.asMap(
+                        "resource_type", "image",
+                        "invalidate", true
+                )
+        );
 
-        Path imageFile = Paths.get(imagePath)
-                .toAbsolutePath()
-                .normalize();
+        String deletionResult = (String) result.get("result");
 
-        if (!imageFile.startsWith(uploadRoot)) {
-            throw new IllegalArgumentException(
-                    "Image is outside the upload directory.");
+        if (!"ok".equals(deletionResult) &&
+                !"not found".equals(deletionResult)) {
+
+            throw new IOException(
+                    "Cloudinary image deletion failed.");
         }
-
-        if (!Files.exists(imageFile)) {
-            return;
-        }
-
-        // Resolve symbolic links before deletion checks
-        Path realUploadRoot = uploadRoot.toRealPath();
-        Path realImageFile = imageFile.toRealPath();
-
-        if (!realImageFile.startsWith(realUploadRoot)) {
-            throw new IllegalArgumentException(
-                    "Invalid image location.");
-        }
-
-        if (!Files.isRegularFile(realImageFile)) {
-            throw new IllegalArgumentException(
-                    "The specified image is not a regular file.");
-        }
-
-        Files.deleteIfExists(imageFile);
     }
 
+    /*
+     * Validate actual image file signatures.
+     */
     private void validateImageSignature(
-            MultipartFile image,
-            String contentType) throws IOException {
-
-        byte[] bytes = image.getBytes();
+            byte[] bytes,
+            String contentType) {
 
         boolean valid = false;
 
@@ -180,6 +195,28 @@ public class ComplaintImageStorageService {
         if (!valid) {
             throw new IllegalArgumentException(
                     "The uploaded file is not a valid image.");
+        }
+    }
+
+    /*
+     * Holds the uploaded image URL and Cloudinary public ID.
+     */
+    public static class StoredImage {
+
+        private final String imageUrl;
+        private final String publicId;
+
+        public StoredImage(String imageUrl, String publicId) {
+            this.imageUrl = imageUrl;
+            this.publicId = publicId;
+        }
+
+        public String getImageUrl() {
+            return imageUrl;
+        }
+
+        public String getPublicId() {
+            return publicId;
         }
     }
 }

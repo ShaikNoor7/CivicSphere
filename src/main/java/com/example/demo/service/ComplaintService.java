@@ -114,15 +114,20 @@ public class ComplaintService {
 
         Complaint savedComplaint = complaintRepository.save(complaint);
 
-        // Store complaint images
+        List<ComplaintImageStorageService.StoredImage> uploadedImages =
+                new ArrayList<>();
+
+        // ==========================================
+        // STORE COMPLAINT IMAGES IN CLOUDINARY
+        // ==========================================
+
         if (images != null && !images.isEmpty()) {
 
             try {
 
-                List<String> savedImagePaths =
-                        imageStorageService.storeImages(images);
+                uploadedImages = imageStorageService.storeImages(images);
 
-                int pathIndex = 0;
+                int imageIndex = 0;
 
                 for (MultipartFile image : images) {
 
@@ -130,25 +135,30 @@ public class ComplaintService {
                         continue;
                     }
 
-                    if (pathIndex >= savedImagePaths.size()) {
+                    if (imageIndex >= uploadedImages.size()) {
                         throw new IOException(
                                 "Image storage result is incomplete.");
                     }
 
+                    ComplaintImageStorageService.StoredImage storedImage =
+                            uploadedImages.get(imageIndex++);
+
                     ComplaintImage complaintImage =
                             new ComplaintImage();
 
+                    // Cloudinary secure URL
                     complaintImage.setImagePath(
-                            savedImagePaths.get(pathIndex++)
-                    );
+                            storedImage.getImageUrl());
+
+                    // Cloudinary public ID
+                    complaintImage.setPublicId(
+                            storedImage.getPublicId());
 
                     complaintImage.setOriginalFileName(
-                            image.getOriginalFilename()
-                    );
+                            image.getOriginalFilename());
 
                     complaintImage.setContentType(
-                            image.getContentType()
-                    );
+                            image.getContentType());
 
                     complaintImage.setComplaint(savedComplaint);
 
@@ -157,15 +167,30 @@ public class ComplaintService {
 
             } catch (IOException | RuntimeException exception) {
 
+                // Clean up uploaded Cloudinary images
+                for (ComplaintImageStorageService.StoredImage storedImage
+                        : uploadedImages) {
+
+                    try {
+                        imageStorageService.deleteImage(
+                                storedImage.getPublicId());
+
+                    } catch (IOException cleanupException) {
+                        exception.addSuppressed(cleanupException);
+                    }
+                }
+
                 throw new RuntimeException(
                         "Unable to upload complaint images: "
                                 + exception.getMessage(),
-                        exception
-                );
+                        exception);
             }
         }
 
-        // Save initial status history
+        // ==========================================
+        // SAVE INITIAL STATUS HISTORY
+        // ==========================================
+
         ComplaintStatusHistory history =
                 new ComplaintStatusHistory();
 
@@ -175,7 +200,10 @@ public class ComplaintService {
 
         historyRepository.save(history);
 
-        // Submission notification
+        // ==========================================
+        // SUBMISSION NOTIFICATION
+        // ==========================================
+
         notificationService.createNotification(
                 citizen,
                 savedComplaint,
@@ -206,10 +234,18 @@ public class ComplaintService {
             Map<String, Object> imageData = new LinkedHashMap<>();
 
             imageData.put("id", image.getId());
+
+            // Cloudinary secure URL
             imageData.put("imagePath", image.getImagePath());
-            imageData.put("originalFileName", image.getOriginalFileName());
-            imageData.put("contentType", image.getContentType());
-            imageData.put("uploadedAt", image.getUploadedAt());
+
+            imageData.put("originalFileName",
+                    image.getOriginalFileName());
+
+            imageData.put("contentType",
+                    image.getContentType());
+
+            imageData.put("uploadedAt",
+                    image.getUploadedAt());
 
             result.add(imageData);
         }
@@ -255,9 +291,18 @@ public class ComplaintService {
                         new RuntimeException(
                                 "Complaint image not found."));
 
+        String publicId = image.getPublicId();
+
+        if (publicId == null || publicId.isBlank()) {
+            throw new IllegalStateException(
+                    "This image does not have a Cloudinary public ID. "
+                    + "It may be an older locally stored image.");
+        }
+
         try {
 
-            imageStorageService.deleteImage(image.getImagePath());
+            imageStorageService.deleteImage(publicId);
+
             complaintImageRepository.delete(image);
 
         } catch (IOException exception) {
@@ -265,8 +310,7 @@ public class ComplaintService {
             throw new RuntimeException(
                     "Unable to delete complaint image: "
                             + exception.getMessage(),
-                    exception
-            );
+                    exception);
         }
     }
 
@@ -379,7 +423,6 @@ public class ComplaintService {
         } else {
 
             complaint.setRejectionReason(null);
-
         }
 
         Complaint updatedComplaint =
@@ -408,7 +451,6 @@ public class ComplaintService {
 
             notificationMessage +=
                     " Reason: " + finalRemarks;
-
         }
 
         notificationService.createNotification(
