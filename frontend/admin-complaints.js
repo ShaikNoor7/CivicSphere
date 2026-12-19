@@ -15,6 +15,9 @@ let pageSize = 10;
 
 let toastTimeout;
 
+let csrfTokenCache = null;
+let csrfRequestPromise = null;
+
 
 /* ==========================================
    DOM ELEMENTS
@@ -78,7 +81,8 @@ async function checkAdminAccess() {
             `${API_URL}/api/auth/status`,
             {
                 method: "GET",
-                credentials: "include"
+                credentials: "include",
+                cache: "no-store"
             }
         );
 
@@ -223,14 +227,6 @@ function setupEventListeners() {
 
     document.getElementById("logoutButton")
         ?.addEventListener("click", openLogoutModal);
-
-    /*
-       Use the form submit event only.
-
-       This avoids duplicate API requests that can occur
-       when both the button click and form submit events
-       call updateComplaint().
-    */
 
     document.getElementById("updateComplaintForm")
         ?.addEventListener("submit", function (event) {
@@ -556,6 +552,7 @@ async function loadComplaints() {
         );
 
     }
+
 }
 
 
@@ -772,35 +769,17 @@ function populateAssignmentDropdown(
 
 function clearFilters() {
 
-    if (searchInput) {
+    if (searchInput) searchInput.value = "";
 
-        searchInput.value = "";
-    }
+    if (statusFilter) statusFilter.value = "";
 
-    if (statusFilter) {
+    if (departmentFilter) departmentFilter.value = "";
 
-        statusFilter.value = "";
-    }
+    if (categoryFilter) categoryFilter.value = "";
 
-    if (departmentFilter) {
+    if (fromDateFilter) fromDateFilter.value = "";
 
-        departmentFilter.value = "";
-    }
-
-    if (categoryFilter) {
-
-        categoryFilter.value = "";
-    }
-
-    if (fromDateFilter) {
-
-        fromDateFilter.value = "";
-    }
-
-    if (toDateFilter) {
-
-        toDateFilter.value = "";
-    }
+    if (toDateFilter) toDateFilter.value = "";
 
     currentPage = 1;
 
@@ -812,15 +791,6 @@ function clearFilters() {
 /* ==========================================
    PARSE COMPLAINT DATE
 ========================================== */
-
-/*
-   Backend format:
-
-   17 Dec 2026, 04:23 pm
-
-   We parse it manually to avoid browser-dependent
-   date parsing problems.
-*/
 
 function parseComplaintDate(dateValue) {
 
@@ -844,23 +814,15 @@ function parseComplaintDate(dateValue) {
 
     const day = Number(match[1]);
 
-    const monthName = match[2].substring(0, 3).toLowerCase();
+    const monthName =
+        match[2].substring(0, 3).toLowerCase();
 
     const year = Number(match[3]);
 
     const monthMap = {
-        jan: 0,
-        feb: 1,
-        mar: 2,
-        apr: 3,
-        may: 4,
-        jun: 5,
-        jul: 6,
-        aug: 7,
-        sep: 8,
-        oct: 9,
-        nov: 10,
-        dec: 11
+        jan: 0, feb: 1, mar: 2, apr: 3,
+        may: 4, jun: 5, jul: 6, aug: 7,
+        sep: 8, oct: 9, nov: 10, dec: 11
     };
 
     const month = monthMap[monthName];
@@ -873,15 +835,9 @@ function parseComplaintDate(dateValue) {
 
     const period = (match[6] || "").toLowerCase();
 
-    if (period === "pm" && hours !== 12) {
+    if (period === "pm" && hours !== 12) hours += 12;
 
-        hours += 12;
-    }
-
-    if (period === "am" && hours === 12) {
-
-        hours = 0;
-    }
+    if (period === "am" && hours === 12) hours = 0;
 
     const date = new Date(
         year,
@@ -890,8 +846,6 @@ function parseComplaintDate(dateValue) {
         hours,
         minutes
     );
-
-    // Reject invalid calendar dates.
 
     if (
         date.getFullYear() !== year ||
@@ -941,42 +895,28 @@ function filterComplaints() {
     const searchValue =
         searchInput?.value.trim().toLowerCase() || "";
 
-    const selectedStatus =
-        statusFilter?.value || "";
+    const selectedStatus = statusFilter?.value || "";
 
-    const selectedDepartment =
-        departmentFilter?.value || "";
+    const selectedDepartment = departmentFilter?.value || "";
 
-    const selectedCategory =
-        categoryFilter?.value || "";
+    const selectedCategory = categoryFilter?.value || "";
 
-    const fromDate =
-        fromDateFilter?.value || "";
+    const fromDate = fromDateFilter?.value || "";
 
-    const toDate =
-        toDateFilter?.value || "";
+    const toDate = toDateFilter?.value || "";
 
     const filteredComplaints =
         allComplaints.filter(complaint => {
 
             const searchableText = [
-
                 complaint.id,
-
                 complaint.title,
-
                 complaint.citizenName,
-
                 complaint.citizenEmail,
-
                 complaint.category,
-
                 complaint.department,
-
                 complaint.address,
-
                 complaint.city
-
             ]
                 .join(" ")
                 .toLowerCase();
@@ -1002,17 +942,11 @@ function filterComplaints() {
 
             const matchesFromDate =
                 !fromDate ||
-                (
-                    complaintDate &&
-                    complaintDate >= fromDate
-                );
+                (complaintDate && complaintDate >= fromDate);
 
             const matchesToDate =
                 !toDate ||
-                (
-                    complaintDate &&
-                    complaintDate <= toDate
-                );
+                (complaintDate && complaintDate <= toDate);
 
             return (
                 matchesSearch &&
@@ -1025,15 +959,11 @@ function filterComplaints() {
 
         });
 
-    // Latest complaints first.
-
     filteredComplaints.sort((a, b) => {
 
-        const dateA =
-            parseComplaintDate(a.createdAt);
+        const dateA = parseComplaintDate(a.createdAt);
 
-        const dateB =
-            parseComplaintDate(b.createdAt);
+        const dateB = parseComplaintDate(b.createdAt);
 
         if (!dateA || !dateB) return 0;
 
@@ -1055,26 +985,20 @@ function getTotalPages() {
     const searchValue =
         searchInput?.value.trim().toLowerCase() || "";
 
-    const selectedStatus =
-        statusFilter?.value || "";
+    const selectedStatus = statusFilter?.value || "";
 
-    const selectedDepartment =
-        departmentFilter?.value || "";
+    const selectedDepartment = departmentFilter?.value || "";
 
-    const selectedCategory =
-        categoryFilter?.value || "";
+    const selectedCategory = categoryFilter?.value || "";
 
-    const fromDate =
-        fromDateFilter?.value || "";
+    const fromDate = fromDateFilter?.value || "";
 
-    const toDate =
-        toDateFilter?.value || "";
+    const toDate = toDateFilter?.value || "";
 
     const totalFiltered = allComplaints.filter(
         complaint => {
 
             const searchableText = [
-
                 complaint.id,
                 complaint.title,
                 complaint.citizenName,
@@ -1083,7 +1007,6 @@ function getTotalPages() {
                 complaint.department,
                 complaint.address,
                 complaint.city
-
             ].join(" ").toLowerCase();
 
             const matchesSearch =
@@ -1107,17 +1030,11 @@ function getTotalPages() {
 
             const matchesFromDate =
                 !fromDate ||
-                (
-                    complaintDate &&
-                    complaintDate >= fromDate
-                );
+                (complaintDate && complaintDate >= fromDate);
 
             const matchesToDate =
                 !toDate ||
-                (
-                    complaintDate &&
-                    complaintDate <= toDate
-                );
+                (complaintDate && complaintDate <= toDate);
 
             return (
                 matchesSearch &&
@@ -1159,82 +1076,54 @@ function renderComplaints(complaints) {
     const resultsCount =
         document.getElementById("resultsCount");
 
-    const totalComplaints =
-        complaints.length;
+    const totalComplaints = complaints.length;
 
     const totalPages = Math.max(
         1,
         Math.ceil(totalComplaints / pageSize)
     );
 
-    // Keep the page within valid boundaries.
-
     if (currentPage > totalPages) {
-
         currentPage = totalPages;
     }
 
-    const startIndex =
-        (currentPage - 1) * pageSize;
+    const startIndex = (currentPage - 1) * pageSize;
 
-    const endIndex =
-        Math.min(
-            startIndex + pageSize,
-            totalComplaints
-        );
+    const endIndex = Math.min(
+        startIndex + pageSize,
+        totalComplaints
+    );
 
     const pageComplaints =
         complaints.slice(startIndex, endIndex);
 
     if (resultsCount) {
-
         resultsCount.textContent =
             `${totalComplaints} complaints`;
     }
 
     complaintsTableBody.innerHTML = "";
 
-    // Empty state.
-
     if (totalComplaints === 0) {
 
-        if (tableContainer) {
+        if (tableContainer) tableContainer.hidden = true;
 
-            tableContainer.hidden = true;
-        }
-
-        if (emptyState) {
-
-            emptyState.hidden = false;
-        }
+        if (emptyState) emptyState.hidden = false;
 
         if (paginationContainer) {
-
             paginationContainer.hidden = true;
         }
 
-        updatePagination(
-            0,
-            0,
-            0,
-            1
-        );
+        updatePagination(0, 0, 0, 1);
 
         return;
     }
 
-    if (tableContainer) {
+    if (tableContainer) tableContainer.hidden = false;
 
-        tableContainer.hidden = false;
-    }
-
-    if (emptyState) {
-
-        emptyState.hidden = true;
-    }
+    if (emptyState) emptyState.hidden = true;
 
     if (paginationContainer) {
-
         paginationContainer.hidden = false;
     }
 
@@ -1245,96 +1134,53 @@ function renderComplaints(complaints) {
         row.innerHTML = `
 
             <td>
-
                 <div class="complaint-cell">
-
                     <strong>
                         #${Number(complaint.id)} -
-                        ${escapeHTML(
-                            complaint.title || "Untitled"
-                        )}
+                        ${escapeHTML(complaint.title || "Untitled")}
                     </strong>
-
                     <span>
-                        ${escapeHTML(
-                            complaint.category || "General"
-                        )}
+                        ${escapeHTML(complaint.category || "General")}
                     </span>
-
                 </div>
-
             </td>
 
             <td>
-
                 <div class="citizen-cell">
-
                     <strong>
-                        ${escapeHTML(
-                            complaint.citizenName || "Unknown"
-                        )}
+                        ${escapeHTML(complaint.citizenName || "Unknown")}
                     </strong>
-
                     <span>
-                        ${escapeHTML(
-                            complaint.citizenEmail || "Not available"
-                        )}
+                        ${escapeHTML(complaint.citizenEmail || "Not available")}
                     </span>
-
                 </div>
-
             </td>
 
             <td>
-
                 <div class="department-cell">
-                    ${escapeHTML(
-                        complaint.department || "Unassigned"
-                    )}
+                    ${escapeHTML(complaint.department || "Unassigned")}
                 </div>
-
             </td>
 
             <td>
-
-                <span class="priority-badge ${
-                    getPriorityClass(complaint.priority)
-                }">
-
-                    ${escapeHTML(
-                        formatPriority(complaint.priority)
-                    )}
-
+                <span class="priority-badge ${getPriorityClass(complaint.priority)}">
+                    ${escapeHTML(formatPriority(complaint.priority))}
                 </span>
-
             </td>
 
             <td>
-
                 <div class="date-cell">
-                    ${escapeHTML(
-                        complaint.createdAt || "Not available"
-                    )}
+                    ${escapeHTML(complaint.createdAt || "Not available")}
                 </div>
-
             </td>
 
             <td>
-
-                <span class="status-badge ${
-                    getStatusClass(complaint.status)
-                }">
-
-                    ${escapeHTML(
-                        formatStatus(complaint.status)
-                    )}
-
+                <span class="status-badge ${getStatusClass(complaint.status)}">
+                    ${escapeHTML(formatStatus(complaint.status))}
                 </span>
-
             </td>
 
             <td>
-
                 <button
                     type="button"
                     class="view-button"
@@ -1352,9 +1198,7 @@ function renderComplaints(complaints) {
                     </svg>
 
                     View
-
                 </button>
-
             </td>
 
         `;
@@ -1362,8 +1206,6 @@ function renderComplaints(complaints) {
         complaintsTableBody.appendChild(row);
 
     });
-
-    // Attach detail button events.
 
     complaintsTableBody
         .querySelectorAll(".view-button")
@@ -1394,12 +1236,7 @@ function renderComplaints(complaints) {
    UPDATE PAGINATION
 ========================================== */
 
-function updatePagination(
-    start,
-    end,
-    total,
-    totalPages
-) {
+function updatePagination(start, end, total, totalPages) {
 
     const paginationInfo =
         document.getElementById("paginationInfo");
@@ -1426,15 +1263,11 @@ function updatePagination(
     }
 
     if (previousButton) {
-
-        previousButton.disabled =
-            currentPage <= 1;
+        previousButton.disabled = currentPage <= 1;
     }
 
     if (nextButton) {
-
-        nextButton.disabled =
-            currentPage >= totalPages;
+        nextButton.disabled = currentPage >= totalPages;
     }
 
 }
@@ -1473,13 +1306,9 @@ function getStatusClass(status) {
 
 function getPriorityClass(priority) {
 
-    switch (
-        String(priority || "").toUpperCase()
-    ) {
+    switch (String(priority || "").toUpperCase()) {
 
         case "CRITICAL":
-            return "priority-urgent";
-
         case "URGENT":
             return "priority-urgent";
 
@@ -1547,85 +1376,40 @@ function openComplaintDetails(id) {
 
     if (!selectedComplaint) {
 
-        showToast(
-            "Complaint not found.",
-            "error"
-        );
+        showToast("Complaint not found.", "error");
 
         return;
     }
 
     const complaint = selectedComplaint;
 
-    setText(
-        "detailComplaintId",
-        `#${complaint.id}`
-    );
+    setText("detailComplaintId", `#${complaint.id}`);
 
-    setText(
-        "detailTitle",
-        complaint.title
-    );
+    setText("detailTitle", complaint.title);
 
-    setText(
-        "detailDescription",
-        complaint.description
-    );
+    setText("detailDescription", complaint.description);
 
-    setText(
-        "detailCategory",
-        complaint.category
-    );
+    setText("detailCategory", complaint.category);
 
-    setText(
-        "detailDepartment",
-        complaint.department || "Unassigned"
-    );
+    setText("detailDepartment", complaint.department || "Unassigned");
 
-    setText(
-        "detailPriority",
-        complaint.priority
-    );
+    setText("detailPriority", complaint.priority);
 
-    setText(
-        "detailStatus",
-        formatStatus(complaint.status)
-    );
+    setText("detailStatus", formatStatus(complaint.status));
 
-    setText(
-        "detailCitizenName",
-        complaint.citizenName
-    );
+    setText("detailCitizenName", complaint.citizenName);
 
-    setText(
-        "detailCitizenEmail",
-        complaint.citizenEmail
-    );
+    setText("detailCitizenEmail", complaint.citizenEmail);
 
-    setText(
-        "detailAddress",
-        complaint.address
-    );
+    setText("detailAddress", complaint.address);
 
-    setText(
-        "detailCity",
-        complaint.city
-    );
+    setText("detailCity", complaint.city);
 
-    setText(
-        "detailPincode",
-        complaint.pincode
-    );
+    setText("detailPincode", complaint.pincode);
 
-    setText(
-        "detailLandmark",
-        complaint.landmark
-    );
+    setText("detailLandmark", complaint.landmark);
 
-    setText(
-        "detailCreatedAt",
-        complaint.createdAt
-    );
+    setText("detailCreatedAt", complaint.createdAt);
 
     const updateComplaintId =
         document.getElementById("updateComplaintId");
@@ -1637,9 +1421,7 @@ function openComplaintDetails(id) {
         document.getElementById("updateRemarks");
 
     if (updateComplaintId) {
-
-        updateComplaintId.value =
-            complaint.id;
+        updateComplaintId.value = complaint.id;
     }
 
     populateAssignmentDropdown(
@@ -1647,9 +1429,7 @@ function openComplaintDetails(id) {
     );
 
     if (updateStatus) {
-
-        updateStatus.value =
-            complaint.status;
+        updateStatus.value = complaint.status;
     }
 
     if (updateRemarks) {
@@ -1685,13 +1465,9 @@ function openComplaintDetails(id) {
 
     showRejectionReason(complaint);
 
-    const modal =
-        document.getElementById("complaintModal");
+    const modal = document.getElementById("complaintModal");
 
-    if (modal) {
-
-        modal.hidden = false;
-    }
+    if (modal) modal.hidden = false;
 
     fetchAdminComplaintImages(complaint.id);
 
@@ -1714,16 +1490,13 @@ function showRejectionReason(complaint) {
 
         if (!statusElement) return;
 
-        const parent =
-            statusElement.closest(".detail-item");
+        const parent = statusElement.closest(".detail-item");
 
         if (!parent) return;
 
-        const wrapper =
-            document.createElement("div");
+        const wrapper = document.createElement("div");
 
-        wrapper.className =
-            "detail-item full-width";
+        wrapper.className = "detail-item full-width";
 
         wrapper.innerHTML = `
             <span>Rejection Reason</span>
@@ -1736,8 +1509,7 @@ function showRejectionReason(complaint) {
             document.getElementById("detailRejectionReason");
     }
 
-    const reason =
-        complaint.rejectionReason || "";
+    const reason = complaint.rejectionReason || "";
 
     const wrapper =
         reasonElement.closest(".detail-item");
@@ -1749,19 +1521,13 @@ function showRejectionReason(complaint) {
 
         reasonElement.textContent = reason;
 
-        if (wrapper) {
-
-            wrapper.hidden = false;
-        }
+        if (wrapper) wrapper.hidden = false;
 
     } else {
 
         reasonElement.textContent = "";
 
-        if (wrapper) {
-
-            wrapper.hidden = true;
-        }
+        if (wrapper) wrapper.hidden = true;
 
     }
 
@@ -1777,7 +1543,6 @@ function getImageURL(imageUrl) {
     if (!imageUrl) return "";
 
     if (/^https?:\/\//i.test(imageUrl)) {
-
         return imageUrl;
     }
 
@@ -1827,16 +1592,12 @@ async function fetchAdminComplaintImages(complaintId) {
             !selectedComplaint ||
             Number(selectedComplaint.id) !== Number(complaintId)
         ) {
-
             return;
         }
 
         container.innerHTML = "";
 
-        if (
-            !Array.isArray(images) ||
-            images.length === 0
-        ) {
+        if (!Array.isArray(images) || images.length === 0) {
 
             imageCount.textContent = "0 Images";
 
@@ -1850,26 +1611,19 @@ async function fetchAdminComplaintImages(complaintId) {
         }
 
         imageCount.textContent =
-            `${images.length} ${
-                images.length === 1 ? "Image" : "Images"
-            }`;
+            `${images.length} ${images.length === 1 ? "Image" : "Images"}`;
 
         images.forEach(image => {
 
-            const card =
-                document.createElement("div");
+            const card = document.createElement("div");
 
-            card.className =
-                "admin-image-card";
+            card.className = "admin-image-card";
 
-            const imageURL =
-                getImageURL(image.imageUrl);
+            const imageURL = getImageURL(image.imageUrl);
 
-            const link =
-                document.createElement("a");
+            const link = document.createElement("a");
 
-            link.className =
-                "admin-image-link";
+            link.className = "admin-image-link";
 
             link.href = imageURL;
 
@@ -1877,13 +1631,11 @@ async function fetchAdminComplaintImages(complaintId) {
 
             link.rel = "noopener noreferrer";
 
-            const img =
-                document.createElement("img");
+            const img = document.createElement("img");
 
             img.src = imageURL;
 
-            img.alt =
-                image.originalFileName || "Complaint image";
+            img.alt = image.originalFileName || "Complaint image";
 
             img.loading = "lazy";
 
@@ -1891,8 +1643,7 @@ async function fetchAdminComplaintImages(complaintId) {
 
                 this.style.display = "none";
 
-                const errorMessage =
-                    document.createElement("p");
+                const errorMessage = document.createElement("p");
 
                 errorMessage.className =
                     "admin-images-message admin-image-error";
@@ -1904,65 +1655,48 @@ async function fetchAdminComplaintImages(complaintId) {
 
             };
 
-            const fileName =
-                document.createElement("span");
+            const fileName = document.createElement("span");
 
-            fileName.className =
-                "admin-image-name";
+            fileName.className = "admin-image-name";
 
             fileName.textContent =
                 image.originalFileName || "Complaint image";
 
-            const deleteButton =
-                document.createElement("button");
+            const deleteButton = document.createElement("button");
 
             deleteButton.type = "button";
 
-            deleteButton.textContent =
-                "Delete Image";
+            deleteButton.textContent = "Delete Image";
 
-            deleteButton.className =
-                "delete-image-button";
+            deleteButton.className = "delete-image-button";
 
-            deleteButton.style.backgroundColor =
-                "#B42318";
+            deleteButton.style.backgroundColor = "#B42318";
 
-            deleteButton.style.color =
-                "#FFFFFF";
+            deleteButton.style.color = "#FFFFFF";
 
-            deleteButton.style.border =
-                "none";
+            deleteButton.style.border = "none";
 
-            deleteButton.style.padding =
-                "9px 14px";
+            deleteButton.style.padding = "9px 14px";
 
-            deleteButton.style.borderRadius =
-                "6px";
+            deleteButton.style.borderRadius = "6px";
 
-            deleteButton.style.cursor =
-                "pointer";
+            deleteButton.style.cursor = "pointer";
 
-            deleteButton.style.marginTop =
-                "10px";
+            deleteButton.style.marginTop = "10px";
 
-            deleteButton.style.fontWeight =
-                "600";
+            deleteButton.style.fontWeight = "600";
 
-            deleteButton.style.width =
-                "100%";
+            deleteButton.style.width = "100%";
 
-            deleteButton.addEventListener(
-                "click",
-                () => {
+            deleteButton.addEventListener("click", () => {
 
-                    deleteAdminComplaintImage(
-                        complaintId,
-                        image.id,
-                        deleteButton
-                    );
+                deleteAdminComplaintImage(
+                    complaintId,
+                    image.id,
+                    deleteButton
+                );
 
-                }
-            );
+            });
 
             link.appendChild(img);
 
@@ -1987,12 +1721,10 @@ async function fetchAdminComplaintImages(complaintId) {
             !selectedComplaint ||
             Number(selectedComplaint.id) !== Number(complaintId)
         ) {
-
             return;
         }
 
-        imageCount.textContent =
-            "Unavailable";
+        imageCount.textContent = "Unavailable";
 
         container.innerHTML = `
             <p class="admin-images-message admin-image-error">
@@ -2037,13 +1769,11 @@ async function deleteAdminComplaintImage(
 
     try {
 
-        const csrfToken =
-            await ensureCsrfToken();
+        const csrfToken = await ensureCsrfToken();
 
         button.disabled = true;
 
-        button.textContent =
-            "Deleting...";
+        button.textContent = "Deleting...";
 
         const response = await fetch(
             `${API_URL}/api/admin/complaints/${complaintId}/images/${imageId}`,
@@ -2098,8 +1828,7 @@ async function deleteAdminComplaintImage(
 
         button.disabled = false;
 
-        button.textContent =
-            "Delete Image";
+        button.textContent = "Delete Image";
 
     }
 
@@ -2112,13 +1841,10 @@ async function deleteAdminComplaintImage(
 
 function setText(id, value) {
 
-    const element =
-        document.getElementById(id);
+    const element = document.getElementById(id);
 
     if (element) {
-
-        element.textContent =
-            value ?? "Not provided";
+        element.textContent = value ?? "Not provided";
     }
 
 }
@@ -2130,13 +1856,9 @@ function setText(id, value) {
 
 function closeComplaintModal() {
 
-    const modal =
-        document.getElementById("complaintModal");
+    const modal = document.getElementById("complaintModal");
 
-    if (modal) {
-
-        modal.hidden = true;
-    }
+    if (modal) modal.hidden = true;
 
     selectedComplaint = null;
 
@@ -2151,8 +1873,7 @@ async function updateComplaint() {
 
     if (!selectedComplaint) return;
 
-    const complaintId =
-        selectedComplaint.id;
+    const complaintId = selectedComplaint.id;
 
     const newStatus =
         document.getElementById("updateStatus").value;
@@ -2182,8 +1903,7 @@ async function updateComplaint() {
 
     if (!newStatus) {
 
-        errorElement.textContent =
-            "Please select a status.";
+        errorElement.textContent = "Please select a status.";
 
         errorElement.hidden = false;
 
@@ -2192,8 +1912,7 @@ async function updateComplaint() {
 
     if (!newDepartment) {
 
-        errorElement.textContent =
-            "Please select a department.";
+        errorElement.textContent = "Please select a department.";
 
         errorElement.hidden = false;
 
@@ -2202,8 +1921,7 @@ async function updateComplaint() {
 
     const departmentIsActive =
         activeDepartments.some(
-            department =>
-                department.name === newDepartment
+            department => department.name === newDepartment
         );
 
     const oldDepartment =
@@ -2212,10 +1930,7 @@ async function updateComplaint() {
     const departmentChanged =
         newDepartment !== oldDepartment;
 
-    if (
-        departmentChanged &&
-        !departmentIsActive
-    ) {
+    if (departmentChanged && !departmentIsActive) {
 
         errorElement.textContent =
             "You can only assign complaints to active departments.";
@@ -2235,36 +1950,25 @@ async function updateComplaint() {
         return;
     }
 
-    const oldStatus =
-        selectedComplaint.status;
+    const oldStatus = selectedComplaint.status;
 
-    const statusChanged =
-        newStatus !== oldStatus;
+    const statusChanged = newStatus !== oldStatus;
 
-    if (
-        newStatus === "REJECTED" &&
-        !remarks
-    ) {
+    if (newStatus === "REJECTED" && !remarks) {
 
         errorElement.textContent =
             "Please provide a rejection reason before rejecting this complaint.";
 
         errorElement.hidden = false;
 
-        document.getElementById(
-            "updateRemarks"
-        ).focus();
+        document.getElementById("updateRemarks").focus();
 
         return;
     }
 
-    if (
-        !statusChanged &&
-        !departmentChanged
-    ) {
+    if (!statusChanged && !departmentChanged) {
 
-        errorElement.textContent =
-            "No changes were made.";
+        errorElement.textContent = "No changes were made.";
 
         errorElement.hidden = false;
 
@@ -2273,15 +1977,11 @@ async function updateComplaint() {
 
     submitButton.disabled = true;
 
-    submitButton.textContent =
-        "Updating...";
+    submitButton.textContent = "Updating...";
 
     try {
 
-        const csrfToken =
-            await ensureCsrfToken();
-
-        // UPDATE STATUS
+        const csrfToken = await ensureCsrfToken();
 
         if (statusChanged) {
 
@@ -2321,14 +2021,12 @@ async function updateComplaint() {
 
                 try {
 
-                    const result =
-                        await statusResponse.json();
+                    const result = await statusResponse.json();
 
                     errorMessage =
                         result.message || errorMessage;
 
                 } catch (error) {
-
                     // Keep default error.
                 }
 
@@ -2336,8 +2034,6 @@ async function updateComplaint() {
             }
 
         }
-
-        // UPDATE DEPARTMENT
 
         if (departmentChanged) {
 
@@ -2363,14 +2059,12 @@ async function updateComplaint() {
 
                 try {
 
-                    const result =
-                        await departmentResponse.json();
+                    const result = await departmentResponse.json();
 
                     errorMessage =
                         result.message || errorMessage;
 
                 } catch (error) {
-
                     // Keep default error.
                 }
 
@@ -2399,8 +2093,7 @@ async function updateComplaint() {
 
         if (updatedComplaint) {
 
-            selectedComplaint =
-                updatedComplaint;
+            selectedComplaint = updatedComplaint;
 
             setText(
                 "detailDepartment",
@@ -2416,27 +2109,20 @@ async function updateComplaint() {
                 updatedComplaint.department || ""
             );
 
-            showRejectionReason(
-                updatedComplaint
-            );
+            showRejectionReason(updatedComplaint);
 
         }
 
     } catch (error) {
 
-        console.error(
-            "Update error:",
-            error
-        );
+        console.error("Update error:", error);
 
-        errorElement.textContent =
-            error.message;
+        errorElement.textContent = error.message;
 
         errorElement.hidden = false;
 
         showToast(
-            error.message ||
-            "Unable to update complaint.",
+            error.message || "Unable to update complaint.",
             "error"
         );
 
@@ -2444,8 +2130,7 @@ async function updateComplaint() {
 
         submitButton.disabled = false;
 
-        submitButton.textContent =
-            "Save Changes";
+        submitButton.textContent = "Save Changes";
 
     }
 
@@ -2453,61 +2138,98 @@ async function updateComplaint() {
 
 
 /* ==========================================
-   GET CSRF TOKEN
-========================================== */
-
-function getCsrfToken() {
-
-    const cookie = document.cookie
-        .split("; ")
-        .find(row =>
-            row.startsWith("XSRF-TOKEN=")
-        );
-
-    return cookie
-        ? decodeURIComponent(
-            cookie.substring("XSRF-TOKEN=".length)
-        )
-        : null;
-
-}
-
-
-/* ==========================================
-   ENSURE CSRF TOKEN
+   CSRF TOKEN MANAGEMENT
+   CROSS-ORIGIN JSON TOKEN FIX
 ========================================== */
 
 async function ensureCsrfToken() {
 
-    let token = getCsrfToken();
+    // Return cached token if already available.
 
-    if (token) return token;
+    if (csrfTokenCache) {
 
-    const response = await fetch(
-        `${API_URL}/api/csrf`,
-        {
-            method: "GET",
-            credentials: "include"
+        return csrfTokenCache;
+    }
+
+    // Reuse an ongoing token request.
+
+    if (csrfRequestPromise) {
+
+        return csrfRequestPromise;
+    }
+
+    csrfRequestPromise = (async () => {
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/api/csrf`,
+                {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    `CSRF request failed. HTTP ${response.status}`
+                );
+            }
+
+            const csrfData = await response.json();
+
+            console.log(
+                "CSRF response received:",
+                {
+                    headerName: csrfData?.headerName,
+                    tokenExists: Boolean(csrfData?.token)
+                }
+            );
+
+            if (
+                !csrfData ||
+                typeof csrfData.token !== "string" ||
+                !csrfData.token.trim()
+            ) {
+
+                throw new Error(
+                    "Security token is missing. Please refresh the page."
+                );
+            }
+
+            csrfTokenCache = csrfData.token;
+
+            console.log(
+                "Admin CSRF token received successfully."
+            );
+
+            return csrfTokenCache;
+
+        } catch (error) {
+
+            csrfTokenCache = null;
+
+            console.error(
+                "Admin CSRF token error:",
+                error
+            );
+
+            throw error;
+
+        } finally {
+
+            csrfRequestPromise = null;
+
         }
-    );
 
-    if (!response.ok) {
+    })();
 
-        throw new Error(
-            "Unable to obtain security token."
-        );
-    }
-
-    token = getCsrfToken();
-
-    if (!token) {
-
-        throw new Error(
-            "Security token is missing. Please refresh the page."
-        );
-    }
-
-    return token;
+    return csrfRequestPromise;
 
 }
 
@@ -2518,13 +2240,9 @@ async function ensureCsrfToken() {
 
 function openLogoutModal() {
 
-    const modal =
-        document.getElementById("logoutModal");
+    const modal = document.getElementById("logoutModal");
 
-    if (modal) {
-
-        modal.hidden = false;
-    }
+    if (modal) modal.hidden = false;
 
 }
 
@@ -2535,13 +2253,9 @@ function openLogoutModal() {
 
 function closeLogoutModal() {
 
-    const modal =
-        document.getElementById("logoutModal");
+    const modal = document.getElementById("logoutModal");
 
-    if (modal) {
-
-        modal.hidden = true;
-    }
+    if (modal) modal.hidden = true;
 
 }
 
@@ -2554,8 +2268,7 @@ async function logoutAdmin() {
 
     try {
 
-        const csrfToken =
-            await ensureCsrfToken();
+        const csrfToken = await ensureCsrfToken();
 
         const response = await fetch(
             `${API_URL}/api/auth/logout`,
@@ -2570,20 +2283,16 @@ async function logoutAdmin() {
 
         if (!response.ok) {
 
-            throw new Error(
-                "Logout failed."
-            );
+            throw new Error("Logout failed.");
         }
 
-        window.location.href =
-            "login.html";
+        csrfTokenCache = null;
+
+        window.location.href = "login.html";
 
     } catch (error) {
 
-        console.error(
-            "Logout error:",
-            error
-        );
+        console.error("Logout error:", error);
 
         showToast(
             error.message ||
@@ -2616,10 +2325,7 @@ function escapeHTML(value) {
    TOAST MESSAGE
 ========================================== */
 
-function showToast(
-    message,
-    type = "success"
-) {
+function showToast(message, type = "success") {
 
     const toastContainer =
         document.getElementById("toastContainer");
@@ -2631,14 +2337,11 @@ function showToast(
         return;
     }
 
-    const toast =
-        document.createElement("div");
+    const toast = document.createElement("div");
 
-    toast.className =
-        `toast ${type}`;
+    toast.className = `toast ${type}`;
 
-    toast.textContent =
-        message;
+    toast.textContent = message;
 
     toastContainer.appendChild(toast);
 
