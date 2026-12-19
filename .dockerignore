@@ -1,0 +1,8 @@
+.git
+.gitignore
+target/
+*.sql
+*.pem
+uploads/
+src/main/resources/application.properties
+src/main/resources/application-tidb.properties
