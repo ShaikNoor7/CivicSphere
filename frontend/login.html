@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
 
     <link rel="stylesheet" href="login.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
@@ -30,7 +32,6 @@
         </a>
 
     </header>
-
 
     <!-- Main Login Section -->
     <main class="login-container">
@@ -90,7 +91,6 @@
 
         </section>
 
-
         <!-- Right Login Form -->
         <section class="form-section">
 
@@ -105,7 +105,6 @@
                     <p>Sign in to your CivicSphere account</p>
 
                 </div>
-
 
                 <form id="loginForm">
 
@@ -124,7 +123,6 @@
                         >
 
                     </div>
-
 
                     <!-- Password -->
                     <div class="form-group">
@@ -160,33 +158,33 @@
 
                     </div>
 
-
                     <!-- Remember Me -->
                     <div class="remember-section">
 
                         <label class="remember-label">
-
                             <input type="checkbox" id="remember">
-
                             <span>Remember me</span>
-
                         </label>
 
                     </div>
 
-
                     <!-- Login Button -->
-                    <button type="submit" class="login-button" id="loginButton">
-
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
                         Sign In to Your Account
                         <span>→</span>
-
                     </button>
 
-
                     <!-- Response Message -->
-                    <div id="message" class="message" role="status" aria-live="polite"></div>
-
+                    <div
+                        id="message"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
 
                     <!-- Registration Link -->
                     <div class="register-link">
@@ -203,7 +201,6 @@
 
             </div>
 
-
             <div class="security-note">
 
                 <span>🔒</span>
@@ -219,7 +216,6 @@
 
     </main>
 
-
     <!-- Footer -->
     <footer class="footer">
 
@@ -234,20 +230,16 @@
 
     </footer>
 
-
     <!-- Login JavaScript -->
     <script>
 
+        "use strict";
+
         const loginForm = document.getElementById("loginForm");
-
         const emailInput = document.getElementById("email");
-
         const passwordInput = document.getElementById("password");
-
         const message = document.getElementById("message");
-
         const togglePassword = document.getElementById("togglePassword");
-
         const loginButton = document.getElementById("loginButton");
 
         const API_URL = "https://civicsphere-sqfd.onrender.com";
@@ -257,18 +249,16 @@
         // 1. PASSWORD VISIBILITY
         // ==========================================
 
-        togglePassword.addEventListener("click", function() {
+        togglePassword.addEventListener("click", function () {
 
             if (passwordInput.type === "password") {
 
                 passwordInput.type = "text";
-
                 togglePassword.textContent = "Hide";
 
             } else {
 
                 passwordInput.type = "password";
-
                 togglePassword.textContent = "Show";
 
             }
@@ -282,185 +272,210 @@
 
         async function getCsrfToken() {
 
-            const response = await fetch(
-                API_URL + "/api/csrf",
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
+            const response = await fetch(API_URL + "/api/csrf", {
+                method: "GET",
+                credentials: "include",
+                cache: "no-store"
+            });
 
             if (!response.ok) {
 
-                throw new Error("Unable to obtain security token.");
+                throw new Error(
+                    "Unable to obtain security token. Status: " +
+                    response.status
+                );
 
             }
 
-            return await response.json();
+            const csrf = await response.json();
+
+            if (!csrf.token || !csrf.headerName) {
+
+                throw new Error("Invalid CSRF token response.");
+
+            }
+
+            return csrf;
 
         }
 
 
         // ==========================================
-        // 3. CHECK AUTHENTICATED USER ROLE
+        // 3. GET AUTHENTICATED USER ROLE
         // ==========================================
 
-        async function getCsrfToken() {
+        async function getUserRole() {
 
-    const response = await fetch(API_URL + "/api/csrf", {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store"
-    });
+            const response = await fetch(
+                API_URL + "/api/auth/status",
+                {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                }
+            );
 
-    if (!response.ok) {
-        throw new Error("Unable to obtain security token. Status: " + response.status);
-    }
+            if (!response.ok) {
 
-    const csrf = await response.json();
+                throw new Error(
+                    "Unable to retrieve authenticated user details. Status: " +
+                    response.status
+                );
 
-    if (!csrf.token || !csrf.headerName) {
-        throw new Error("Invalid CSRF token response.");
-    }
+            }
 
-    return csrf;
-}
+            const data = await response.json();
+
+            console.log("Authentication status:", data);
+
+            let role =
+                data.role ||
+                data.authority ||
+                data.userRole ||
+                (data.user && data.user.role);
+
+            // Support a roles array if the backend returns one.
+            if (!role && Array.isArray(data.roles)) {
+                role = data.roles[0];
+            }
+
+            if (!role && Array.isArray(data.authorities)) {
+                const authority = data.authorities[0];
+
+                role = typeof authority === "string"
+                    ? authority
+                    : authority?.authority;
+            }
+
+            if (typeof role !== "string" || !role.trim()) {
+
+                throw new Error(
+                    "User role is missing from the authentication response. " +
+                    "Check the browser console."
+                );
+
+            }
+
+            role = role.trim().toUpperCase();
+
+            return role.startsWith("ROLE_")
+                ? role
+                : "ROLE_" + role;
+
+        }
 
 
         // ==========================================
         // 4. LOGIN FORM SUBMISSION
         // ==========================================
 
-        loginForm.addEventListener("submit", async function(event) {
+        loginForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
             message.textContent = "";
-
             message.className = "message";
 
             const email = emailInput.value.trim();
-
             const password = passwordInput.value;
 
-
             const loginData = {
-
                 email: email,
-
                 password: password
-
             };
-
 
             try {
 
                 loginButton.disabled = true;
-
                 loginButton.textContent = "Verifying Account...";
 
-
-                // Get CSRF Token
-
+                // Get CSRF token
                 const csrf = await getCsrfToken();
 
-                console.log("CSRF token received:", !!csrf.token);
+                console.log(
+                    "CSRF token received:",
+                    Boolean(csrf.token)
+                );
 
-
-                // Send Login Request
-
+                // Send login request
                 const response = await fetch(
                     API_URL + "/api/citizens/login",
                     {
-
                         method: "POST",
-
                         credentials: "include",
 
                         headers: {
-
                             "Content-Type": "application/json",
-
                             [csrf.headerName]: csrf.token
-
                         },
 
                         body: JSON.stringify(loginData)
-
                     }
                 );
-
 
                 const result = await response.text();
 
                 console.log("Login status:", response.status);
-
                 console.log("Login response:", result);
 
-
-                // ==========================================
-                // LOGIN SUCCESSFUL
-                // ==========================================
-
-                if (response.ok) {
-
-                    message.textContent = "Login successful! Redirecting...";
-
-                    message.classList.add("success");
-
-                    // Get authenticated user's role
-
-                    const role = await getUserRole();
-
-                    console.log("Authenticated user role:", role);
-
-
-                    // Redirect based on role
-
-                    if (role === "ROLE_ADMIN") {
-
-                        window.location.href = "admin-dashboard.html";
-
-                    } else if (role === "ROLE_CITIZEN") {
-
-                        window.location.href = "dashboard.html";
-
-                    } else {
-
-                        throw new Error("Unauthorized user role.");
-
-                    }
-
-                }
-
-
-                // ==========================================
+                // ==================================
                 // LOGIN FAILED
-                // ==========================================
+                // ==================================
 
-                else {
+                if (!response.ok) {
 
-                    message.textContent = result || "Invalid email or password.";
+                    message.textContent =
+                        result || "Invalid email or password.";
 
                     message.classList.add("error");
 
+                    return;
+
                 }
 
+                // ==================================
+                // LOGIN SUCCESSFUL
+                // ==================================
 
-            } catch(error) {
+                message.textContent =
+                    "Login successful! Redirecting...";
+
+                message.classList.add("success");
+
+                // Get authenticated user's role
+                const role = await getUserRole();
+
+                console.log("Authenticated user role:", role);
+
+                // Redirect according to role
+                if (role === "ROLE_ADMIN") {
+
+                    window.location.replace("admin-dashboard.html");
+
+                } else if (role === "ROLE_CITIZEN") {
+
+                    window.location.replace("dashboard.html");
+
+                } else {
+
+                    throw new Error(
+                        "Unauthorized user role: " + role
+                    );
+
+                }
+
+            } catch (error) {
 
                 console.error("Login Error:", error);
 
                 message.textContent = error.message;
-
                 message.classList.add("error");
 
-            }
+            } finally {
 
-
-            finally {
-
-                if (window.location.pathname.endsWith("login.html")) {
+                if (
+                    window.location.pathname.endsWith("login.html")
+                ) {
 
                     loginButton.disabled = false;
 
