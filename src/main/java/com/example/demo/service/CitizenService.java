@@ -1,4 +1,3 @@
-
 package com.example.demo.service;
 
 import java.util.Map;
@@ -96,6 +95,13 @@ public class CitizenService {
         Optional<Citizen> optionalCitizen =
                 citizenRepository.findByEmail(request.getEmail());
 
+        // Temporary diagnostic message
+
+        System.out.println(
+                "LOGIN DEBUG: Account found = "
+                + optionalCitizen.isPresent()
+        );
+
         if (optionalCitizen.isEmpty()) {
 
             throw new IllegalArgumentException(
@@ -109,6 +115,13 @@ public class CitizenService {
         boolean passwordMatches = passwordEncoder.matches(
                 request.getPassword(),
                 citizen.getPasswordHash()
+        );
+
+        // Temporary diagnostic message
+
+        System.out.println(
+                "LOGIN DEBUG: Password matches = "
+                + passwordMatches
         );
 
         if (!passwordMatches) {
@@ -159,8 +172,6 @@ public class CitizenService {
             String email,
             ProfileUpdateRequest request) {
 
-        // Find logged-in citizen
-
         Citizen citizen = citizenRepository.findByEmail(email)
 
                 .orElseThrow(() ->
@@ -168,8 +179,6 @@ public class CitizenService {
                                 "Citizen profile not found!"
                         )
                 );
-
-        // Get and trim input values
 
         String fullName = request.getFullName() == null
                 ? ""
@@ -191,9 +200,7 @@ public class CitizenService {
                 ? ""
                 : request.getPincode().trim();
 
-        // =====================================
-        // VALIDATE FULL NAME
-        // =====================================
+        // Validate full name
 
         if (fullName.isEmpty() || fullName.length() > 80) {
 
@@ -203,9 +210,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // VALIDATE MOBILE NUMBER
-        // =====================================
+        // Validate mobile number
 
         if (!mobile.matches("[6-9][0-9]{9}")) {
 
@@ -215,9 +220,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // CHECK DUPLICATE MOBILE NUMBER
-        // =====================================
+        // Check duplicate mobile number
 
         if (citizenRepository.existsByMobile(mobile)
                 && !citizen.getMobile().equals(mobile)) {
@@ -228,9 +231,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // VALIDATE ADDRESS
-        // =====================================
+        // Validate address
 
         if (address.isEmpty() || address.length() > 250) {
 
@@ -240,9 +241,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // VALIDATE CITY
-        // =====================================
+        // Validate city
 
         if (city.isEmpty() || city.length() > 60) {
 
@@ -252,9 +251,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // VALIDATE PIN CODE
-        // =====================================
+        // Validate PIN code
 
         if (!pincode.matches("[0-9]{6}")) {
 
@@ -264,9 +261,7 @@ public class CitizenService {
 
         }
 
-        // =====================================
-        // UPDATE PERMITTED FIELDS ONLY
-        // =====================================
+        // Update permitted fields
 
         citizen.setFullName(fullName);
 
