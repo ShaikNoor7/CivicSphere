@@ -569,7 +569,7 @@
     <!-- PASSWORD VALIDATION -->
 
     
-                  <<script>
+                  <script>
 
 const form = document.getElementById("registrationForm");
 
@@ -587,15 +587,24 @@ async function getCsrfToken() {
         API_URL + "/api/csrf",
         {
             method: "GET",
-            credentials: "include"
+            credentials: "include",
+            cache: "no-store"
         }
     );
 
     if (!response.ok) {
-        throw new Error("Unable to obtain CSRF token.");
+        throw new Error(
+            "Unable to obtain CSRF token. Status: " + response.status
+        );
     }
 
-    return await response.json();
+    const csrf = await response.json();
+
+    if (!csrf.token || !csrf.headerName) {
+        throw new Error("CSRF token is missing.");
+    }
+
+    return csrf;
 }
 
 

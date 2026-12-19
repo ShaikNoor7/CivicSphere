@@ -305,33 +305,26 @@
         // 3. CHECK AUTHENTICATED USER ROLE
         // ==========================================
 
-        async function getUserRole() {
+        async function getCsrfToken() {
 
-            const response = await fetch(
-                API_URL + "/api/auth/status",
-                {
-                    method: "GET",
-                    credentials: "include"
-                }
-            );
+    const response = await fetch(API_URL + "/api/csrf", {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store"
+    });
 
-            if (!response.ok) {
+    if (!response.ok) {
+        throw new Error("Unable to obtain security token. Status: " + response.status);
+    }
 
-                throw new Error("Unable to verify account role.");
+    const csrf = await response.json();
 
-            }
+    if (!csrf.token || !csrf.headerName) {
+        throw new Error("Invalid CSRF token response.");
+    }
 
-            const user = await response.json();
-
-            if (!user.authenticated) {
-
-                throw new Error("User authentication failed.");
-
-            }
-
-            return user.role;
-
-        }
+    return csrf;
+}
 
 
         // ==========================================
